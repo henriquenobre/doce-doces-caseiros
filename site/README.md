@@ -15,7 +15,7 @@ Protótipo navegável do site da **Docê · doces caseiros** (Montes Claros), fe
 | `validacao.html` | Roteiro com as perguntas para a conversa com as sócias, com anotações e botão para copiar as respostas | — |
 | `identidade/` | Os guias da marca: paleta (05), manual da logo (07), redes sociais (08), design system (09) e as imagens para baixar | — |
 
-A pasta `identidade/` é uma cópia dos documentos `Docs/05`, `07`, `08` e `09` e de `Docs/marca/`. Esses documentos não têm dados pessoais nem a transcrição, por isso podem ficar públicos. Se um documento mudar em `Docs/`, copie de novo para cá.
+A pasta `identidade/` é uma cópia dos documentos `Docs/05`, `07`, `08` e `09`, da imagem `Docs/06-variacoes-do-logo.png`, dos PDFs de `Docs/docs da marca/` (em `identidade/pdf/`) e de `Docs/marca/`. Esses documentos não têm dados pessoais nem a transcrição, por isso podem ficar públicos. Se um documento mudar em `Docs/`, copie de novo para cá.
 
 ## Rodar no computador
 
