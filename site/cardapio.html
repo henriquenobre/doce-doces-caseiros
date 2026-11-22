@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio · Docê doces caseiros</title>
+  <meta name="description" content="Cardápio da Docê com preço, rendimento, validade e ingredientes de cada doce. Monte seu pedido e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#FFF8F5">
+  <meta property="og:title" content="Docê · doces caseiros">
+  <meta property="og:description" content="Doces feitos à mão, feitos pra cê. Veja o cardápio e peça pelo WhatsApp.">
+  <meta property="og:image" content="assets/img/redes/capa-facebook.png">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/componentes.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-raiz="">
+  <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca-topo" href="index.html" aria-label="Docê, página inicial">
+        <img class="logo-g" src="assets/img/logo-principal.png" alt="Docê, doces caseiros" width="1037" height="562">
+        <img class="logo-p" src="assets/img/logo-reduzida.png" alt="Docê" width="820" height="550">
+      </a>
+      <nav class="nav-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="cardapio.html" aria-current="page">Cardápio</a>
+        <a href="encomendas.html">Encomendas</a>
+        <a href="index.html#sobre">Sobre nós</a>
+        <a class="btn btn-primario btn-pequeno" href="cardapio.html"><i data-ic="shopping-bag"></i>Fazer pedido</a>
+      </nav>
+      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><i data-ic="menu"></i></button>
+    </div>
+    <div class="menu-movel" id="menu-movel" hidden>
+      <nav class="container" aria-label="Menu">
+        <a href="index.html">Início</a>
+        <a href="cardapio.html" aria-current="page">Cardápio</a>
+        <a href="encomendas.html">Encomendas</a>
+        <a href="index.html#sobre">Sobre nós</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="cabeca-pagina">
+      <div class="container">
+        <span class="rotulo">Cardápio</span>
+        <h1>O que tem na cozinha da Docê</h1>
+        <p>Escolha a quantidade e adicione ao pedido. No fim, o site monta a mensagem e cê envia pelo WhatsApp. Pagamento e retirada são combinados com a gente.</p>
+      </div>
+    </section>
+    <section class="secao" style="padding-top:var(--esp-5)">
+      <div class="container">
+        <div class="filtros" role="group" aria-label="Filtrar cardápio">
+          <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-filtro="pronta" aria-pressed="false">Pronta entrega</button>
+          <button class="chip" type="button" data-filtro="encomenda" aria-pressed="false">Por encomenda</button>
+          <button class="chip" type="button" data-filtro="datas" aria-pressed="false">Datas especiais</button>
+        </div>
+        <div class="alerta al-info aviso-sazonal"><i data-ic="gift"></i><div><b>Encomendas de Natal abertas</b>Travessa de bombom tamanho família. Peça com antecedência, as datas são limitadas.</div></div>
+        <div class="grade-produtos" id="lista-produtos" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/img/logo-branca.png" alt="Docê, doces caseiros" width="1037" height="562">
+      <div><b>Pedidos pelo WhatsApp</b><span data-cfg="whatsapp"></span><br>Retirada em <span data-cfg="cidade"></span>, com horário combinado.</div>
+      <div><b>Instagram</b><span data-cfg="instagram"></span><br><button class="btn btn-claro btn-pequeno" type="button" data-zap-geral style="margin-top:var(--esp-3)"><i data-ic="message-circle"></i>Tirar uma dúvida</button></div>
+      <p class="creditos">© <span data-cfg="ano"></span> Docê · doces caseiros. Feito à mão em Montes Claros. <a href="painel/index.html">Área das sócias</a> · <a href="identidade/index.html">Identidade visual</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/dados.js"></script>
+  <script src="assets/js/icones.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

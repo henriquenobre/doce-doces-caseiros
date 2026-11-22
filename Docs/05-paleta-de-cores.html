@@ -1,0 +1,340 @@
+<title>Paleta Docê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+<style>
+  /* Conceito: a bancada da confeiteira. As cores aparecem em três potes (rosas, marrons, brancos) mais o destaque, cada uma com a origem no logo ou nos doces. */
+  :root {
+    --bg: #FFF8F5; --surface: #FFFFFF; --fg: #4B2C26; --muted: #7B4B3A; --line: #F1DDE2;
+    --accent: #B53953; --accent-strong: #8E2B42; --soft: #FBEDF0;
+    --titulo: "Fredoka", "Nunito", system-ui, sans-serif;
+    --texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --afeto: "Sacramento", "Segoe Script", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --accent-strong: #F2B3C3; --soft: #3A2824; color-scheme: dark; }
+    :root:not([data-theme="light"]) .so-claro { display: none; }
+    :root:not([data-theme="light"]) .so-escuro { display: block; }
+  }
+  :root[data-theme="dark"] { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --accent-strong: #F2B3C3; --soft: #3A2824; color-scheme: dark; }
+  :root[data-theme="dark"] .so-claro { display: none; }
+  :root[data-theme="dark"] .so-escuro { display: block; }
+  .so-escuro { display: none; }
+
+  * { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--texto); font-size: 16px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 64px;
+  }
+  table { font: inherit; color: inherit; border-collapse: collapse; }
+  .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 62ch; }
+  .rotulo { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  section { display: grid; gap: 20px; }
+  .sec-head { display: grid; gap: 6px; }
+
+  header.topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  header.topo h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--accent); }
+  header.topo .marca img { width: clamp(140px, 24vw, 220px); }
+  header.topo .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .doc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .doc-nav a { font-size: .85rem; font-weight: 700; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; background: var(--surface); }
+  .doc-nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .doc-nav a:focus-visible, .sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Origem */
+  .origem { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .origem .palco { background: #FFFFFF; border-radius: 20px; padding: 28px; border: 1px solid var(--line); }
+  .origem ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .origem li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .origem .bolinha { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); }
+  .origem b { display: block; }
+  .origem span { color: var(--muted); font-size: .92rem; }
+
+  /* Potes de cor */
+  .familias { display: grid; gap: 28px; }
+  .familia { display: grid; gap: 10px; }
+  .familia-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .familia-head p { color: var(--muted); font-size: .92rem; }
+  .swatches { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
+  .sw { font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--line); border-radius: 16px; padding: 0; overflow: hidden; background: var(--surface); color: var(--fg); display: grid; min-width: 0; }
+  .sw .cor { height: 96px; display: flex; align-items: flex-end; padding: 10px 12px; font-family: var(--titulo); font-size: 1.05rem; font-weight: 600; }
+  .sw .info { padding: 10px 12px 12px; display: grid; gap: 2px; font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .sw .info b { font-size: .9rem; }
+  .sw .info .papel { color: var(--muted); }
+  .sw .copiado { color: var(--accent); font-weight: 800; min-height: 1.2em; }
+  @media (prefers-reduced-motion: no-preference) { .sw { transition: transform .15s ease; } .sw:hover { transform: translateY(-2px); } }
+
+  /* Proporção */
+  .proporcao { display: grid; gap: 12px; }
+  .barra { display: flex; height: 64px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .barra div { display: flex; align-items: flex-end; padding: 8px 10px; font-size: .78rem; font-weight: 800; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .legenda-barra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: .9rem; }
+  .legenda-barra b { display: block; font-family: var(--titulo); font-size: 1.4rem; color: var(--accent); }
+  .legenda-barra span { color: var(--muted); }
+
+  /* Combinações */
+  .combos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .combo { border-radius: 16px; padding: 16px; display: grid; gap: 6px; border: 1px solid var(--line); min-width: 0; }
+  .combo strong { font-family: var(--titulo); font-size: 1.3rem; font-weight: 600; line-height: 1.1; }
+  .combo small { font-size: .78rem; font-weight: 700; opacity: .9; }
+  .combo .nota { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .evitar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .evitar .combo { position: relative; }
+  .evitar .combo::after { content: "Evitar"; position: absolute; top: 10px; right: 10px; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: #FFFFFF; color: #B42318; border-radius: 99px; padding: 2px 8px; }
+
+  /* Aplicações */
+  .aplic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .aplic figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+  .aplic figcaption { font-size: .85rem; color: var(--muted); }
+  .mini { border-radius: 18px; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; display: grid; border: 1px solid var(--line); }
+  .mini-post { background: #B53953; color: #FFFFFF; padding: 20px; align-content: space-between; }
+  .mini-post .afeto { font-family: var(--afeto); font-size: 2.4rem; line-height: 1; color: #F5D3DB; }
+  .mini-post h4 { font-family: var(--titulo); font-weight: 600; font-size: 1.6rem; line-height: 1.05; margin: 0; }
+  .mini-post p { font-size: .85rem; }
+  .mini-post img { width: 70px; justify-self: end; }
+  .mini-card { background: #FFF8F5; padding: 14px; align-content: start; gap: 10px; color: #4B2C26; }
+  .mini-card .foto { border-radius: 12px; aspect-ratio: 4 / 3; background: radial-gradient(circle at 30% 35%, #9C6B55 0 9%, transparent 10%), radial-gradient(circle at 62% 58%, #8A5A47 0 11%, transparent 12%), radial-gradient(circle at 70% 25%, #A87A62 0 7%, transparent 8%), linear-gradient(160deg, #F5D3DB, #FBEDF0); }
+  .mini-card h4 { font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; margin: 0; }
+  .mini-card .linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; }
+  .mini-card .chip { background: #E6F0EA; color: #2F6B4F; font-weight: 800; border-radius: 99px; padding: 2px 8px; font-size: .7rem; }
+  .mini-card .preco { font-family: var(--titulo); font-weight: 600; font-size: 1.1rem; color: #B53953; }
+  .mini-card .btn { background: #B53953; color: #FFFFFF; border-radius: 99px; text-align: center; padding: 8px; font-weight: 800; font-size: .8rem; }
+  .mini-selo { background: #F5D3DB; place-items: center; }
+  .mini-selo .selo { width: 76%; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; border: 4px solid #B53953; display: grid; place-items: center; box-shadow: 0 8px 24px rgb(75 44 38 / .12); }
+  .mini-selo .selo img { width: 76%; }
+
+  /* Tabela gráfica */
+  .tabela-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  table.codigos { width: 100%; min-width: 620px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  table.codigos th, table.codigos td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  table.codigos th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.codigos tr:last-child td { border-bottom: 0; }
+  table.codigos .pt { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 8px; border: 1px solid var(--line); }
+  .aviso { background: var(--soft); border-radius: 14px; padding: 14px 16px; font-size: .9rem; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: .88rem; display: grid; gap: 6px; }
+
+  @media (max-width: 760px) {
+    .origem, .aplic { grid-template-columns: minmax(0, 1fr); }
+    .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .combos, .evitar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .legenda-barra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .aplic .mini { max-width: 340px; }
+  }
+  @media (max-width: 460px) {
+    header.topo { grid-template-columns: minmax(0, 1fr); }
+    header.topo .marca { order: -1; }
+    .combos, .evitar { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <p class="rotulo">Identidade visual · documento 05</p>
+      <h1>Paleta Docê</h1>
+      <p class="lead">A paleta oficial da marca, fechada em 22/11/2026 a partir do logo final. A Isabela pediu marrom, rosa e branco. As três famílias saem do próprio logo e dos doces, e um caramelo entra como destaque. Toque numa cor para copiar o código.</p>
+      <div class="meta"><span>Versão 1.0</span><span>Substitui as opções A a D de 21/11</span></div>
+      <nav class="doc-nav" aria-label="Documentos da identidade">
+        <a href="05-paleta-de-cores.html" data-web="https://claude.ai/artifact/2Q6y2LUixZ3NmxYq7ptnpD" aria-current="page">Paleta</a>
+        <a href="07-manual-da-logo.html" data-web="https://claude.ai/artifact/EwDkzX2jegj3mq9GrQDwFQ">Manual da logo</a>
+        <a href="08-identidade-redes-sociais.html" data-web="https://claude.ai/artifact/UCMAmysLazprjcFQfkUXzJ">Redes sociais</a>
+        <a href="09-design-system-site.html" data-web="https://claude.ai/artifact/YAC3HRaB5t6gzWzbSdnJsp">Design system do site</a>
+      </nav>
+    </div>
+    <div class="marca">
+      <img class="so-claro" src="marca/logo-principal.png" alt="Logo Docê, doces caseiros">
+      <img class="so-escuro" src="marca/logo-branca.png" alt="Logo Docê, doces caseiros, versão branca">
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">De onde vêm as cores</p>
+      <h2>Tudo sai do logo e da cozinha</h2>
+    </div>
+    <div class="origem">
+      <div class="palco"><img src="marca/logo-principal.png" alt="Logo final: Docê em letra cursiva, dois corações em aquarela e DOCES CASEIROS com um batedor entre as palavras"></div>
+      <ul>
+        <li><span class="bolinha" style="background:#B53953"></span><div><b>Framboesa</b><span>a cor exata da letra “Docê”, medida no arquivo do logo</span></div></li>
+        <li><span class="bolinha" style="background:#D4788F"></span><div><b>Rosa aquarela</b><span>o tom médio dos dois corações</span></div></li>
+        <li><span class="bolinha" style="background:#9F7377"></span><div><b>Batedor</b><span>o rosa amarronzado do batedor entre “doces” e “caseiros”. É a ponte entre o rosa e o marrom</span></div></li>
+        <li><span class="bolinha" style="background:#4B2C26"></span><div><b>Cacau e chocolate</b><span>os marrons dos doces: brigadeiro, bombom, palha italiana</span></div></li>
+        <li><span class="bolinha" style="background:#FFF8F5"></span><div><b>Leite e branco</b><span>o fundo do logo e o leite Ninho</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">As cores</p>
+      <h2>Três famílias e um destaque</h2>
+      <p class="lead">Cada cor tem um papel. Siga o papel e as peças ficam com a mesma cara, sem precisar de designer.</p>
+    </div>
+    <div class="familias">
+      <div class="familia">
+        <div class="familia-head"><h3>Rosas</h3><p>A personalidade da marca. A framboesa é a cor do logo e dos botões.</p></div>
+        <div class="swatches">
+          <button class="sw" data-hex="#B53953"><span class="cor" style="background:#B53953;color:#fff">Aa</span><span class="info"><b>Framboesa</b><span>#B53953</span><span class="papel">principal: logo, botões, títulos</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#8E2B42"><span class="cor" style="background:#8E2B42;color:#fff">Aa</span><span class="info"><b>Framboesa escura</b><span>#8E2B42</span><span class="papel">botão pressionado, texto sobre rosa</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#D4788F"><span class="cor" style="background:#D4788F;color:#4B2C26">Aa</span><span class="info"><b>Rosa aquarela</b><span>#D4788F</span><span class="papel">corações, ilustração, detalhes</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#F5D3DB"><span class="cor" style="background:#F5D3DB;color:#8E2B42">Aa</span><span class="info"><b>Rosa algodão-doce</b><span>#F5D3DB</span><span class="papel">fundo de destaque, selos</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#FBEDF0"><span class="cor" style="background:#FBEDF0;color:#B53953">Aa</span><span class="info"><b>Rosa névoa</b><span>#FBEDF0</span><span class="papel">fundo de seção e de post</span><span class="copiado" aria-live="polite"></span></span></button>
+        </div>
+      </div>
+      <div class="familia">
+        <div class="familia-head"><h3>Marrons</h3><p>O sabor. Dão peso e calor, e são a cor de todo texto.</p></div>
+        <div class="swatches" style="--n:5">
+          <button class="sw" data-hex="#4B2C26"><span class="cor" style="background:#4B2C26;color:#FBEDF0">Aa</span><span class="info"><b>Cacau</b><span>#4B2C26</span><span class="papel">texto principal, rodapé</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#7B4B3A"><span class="cor" style="background:#7B4B3A;color:#fff">Aa</span><span class="info"><b>Chocolate ao leite</b><span>#7B4B3A</span><span class="papel">texto secundário, ícones</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#9F7377"><span class="cor" style="background:#9F7377;color:#fff">Aa</span><span class="info"><b>Batedor</b><span>#9F7377</span><span class="papel">bordas, linhas, texto grande</span><span class="copiado" aria-live="polite"></span></span></button>
+        </div>
+      </div>
+      <div class="familia">
+        <div class="familia-head"><h3>Brancos</h3><p>O respiro. A maior parte de qualquer peça é branca ou leite.</p></div>
+        <div class="swatches">
+          <button class="sw" data-hex="#FFF8F5"><span class="cor" style="background:#FFF8F5;color:#B53953">Aa</span><span class="info"><b>Leite</b><span>#FFF8F5</span><span class="papel">fundo do site e das peças</span><span class="copiado" aria-live="polite"></span></span></button>
+          <button class="sw" data-hex="#FFFFFF"><span class="cor" style="background:#FFFFFF;color:#B53953">Aa</span><span class="info"><b>Branco</b><span>#FFFFFF</span><span class="papel">cartões, etiquetas, texto sobre framboesa</span><span class="copiado" aria-live="polite"></span></span></button>
+        </div>
+      </div>
+      <div class="familia">
+        <div class="familia-head"><h3>Destaque</h3><p>Uma pitada. Só para selo de promoção, “novidade”, “últimas unidades”.</p></div>
+        <div class="swatches">
+          <button class="sw" data-hex="#C9965F"><span class="cor" style="background:#C9965F;color:#4B2C26">Aa</span><span class="info"><b>Doce de leite</b><span>#C9965F</span><span class="papel">selos e promoções, sempre com texto cacau</span><span class="copiado" aria-live="polite"></span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proporcao">
+    <div class="sec-head">
+      <p class="rotulo">Quanto de cada</p>
+      <h2>A regra 60 · 25 · 10 · 5</h2>
+      <p class="lead">Numa peça qualquer (post, cartão, página do site), a área de cada família fica mais ou menos assim. Se o rosa passar muito disso, a peça perde a delicadeza.</p>
+    </div>
+    <div class="barra" role="img" aria-label="Barra de proporção: 60% brancos, 25% rosas, 10% marrons, 5% doce de leite">
+      <div style="flex:60;background:#FFF8F5;color:#7B4B3A">60% brancos</div>
+      <div style="flex:25;background:#F5D3DB;color:#8E2B42;border-left:1px solid #F1DDE2">25% rosas</div>
+      <div style="flex:10;background:#4B2C26;color:#FBEDF0">10%</div>
+      <div style="flex:5;background:#C9965F;color:#4B2C26"></div>
+    </div>
+    <div class="legenda-barra">
+      <div><b>60%</b><span>leite e branco: fundos e respiro</span></div>
+      <div><b>25%</b><span>rosas: logo, títulos, botões, fundos de destaque</span></div>
+      <div><b>10%</b><span>marrons: textos e detalhes</span></div>
+      <div><b>5%</b><span>doce de leite: um selo, uma etiqueta</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Combinações</p>
+      <h2>Texto e fundo que funcionam</h2>
+      <p class="lead">Todas abaixo passam no teste de leitura (contraste WCAG). O número mostra quantas vezes o texto é mais escuro ou mais claro que o fundo: a partir de 4,5 serve para qualquer texto, entre 3 e 4,5 só para título grande.</p>
+    </div>
+    <div class="combos">
+      <div class="combo" style="background:#FFF8F5;color:#4B2C26"><span class="nota">Texto do dia a dia</span><strong>Cacau no leite</strong><small>11,9 · qualquer texto</small></div>
+      <div class="combo" style="background:#B53953;color:#FFFFFF"><span class="nota">Botão e post</span><strong>Branco na framboesa</strong><small>5,7 · qualquer texto</small></div>
+      <div class="combo" style="background:#FFFFFF;color:#B53953"><span class="nota">Título e preço</span><strong>Framboesa no branco</strong><small>5,7 · qualquer texto</small></div>
+      <div class="combo" style="background:#F5D3DB;color:#8E2B42"><span class="nota">Selo e destaque</span><strong>Framboesa escura no algodão</strong><small>5,9 · qualquer texto</small></div>
+      <div class="combo" style="background:#4B2C26;color:#F5D3DB"><span class="nota">Rodapé e post escuro</span><strong>Algodão no cacau</strong><small>9,0 · qualquer texto</small></div>
+      <div class="combo" style="background:#C9965F;color:#4B2C26"><span class="nota">Promoção</span><strong>Cacau no doce de leite</strong><small>4,8 · qualquer texto</small></div>
+    </div>
+    <h3>Combinações a evitar</h3>
+    <div class="evitar">
+      <div class="combo" style="background:#FFFFFF;color:#C9965F"><span class="nota">Some no fundo</span><strong>Doce de leite no branco</strong><small>2,6 · ilegível em texto</small></div>
+      <div class="combo" style="background:#B53953;color:#D4788F"><span class="nota">Rosa sobre rosa</span><strong>Aquarela na framboesa</strong><small>não lê, e briga com o logo</small></div>
+      <div class="combo" style="background:#F5D3DB;color:#D4788F"><span class="nota">Muito claro</span><strong>Aquarela no algodão</strong><small>use só em ilustração</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Na prática</p>
+      <h2>A paleta em três peças</h2>
+    </div>
+    <div class="aplic">
+      <figure>
+        <div class="mini mini-post">
+          <span class="afeto">pra cê</span>
+          <div style="display:grid;gap:6px"><h4>Encomendas de Natal abertas</h4><p>Travessa de bombom, tamanho família. Peça pelo WhatsApp.</p></div>
+          <img src="marca/simbolo-coracoes-branco.png" alt="">
+        </div>
+        <figcaption>Post informativo: fundo framboesa, texto branco, um toque de rosa algodão.</figcaption>
+      </figure>
+      <figure>
+        <div class="mini mini-card">
+          <div class="foto" role="img" aria-label="Espaço para a foto do produto"></div>
+          <div class="linha"><h4>Palha italiana</h4><span class="chip">Pronta entrega</span></div>
+          <div class="linha"><span>[rendimento] · validade 1 semana</span></div>
+          <div class="linha"><span class="preco">R$ —</span></div>
+          <div class="btn">Pedir pelo WhatsApp</div>
+        </div>
+        <figcaption>Cartão do cardápio no site: fundo leite, preço em framboesa, texto cacau. Preço a definir.</figcaption>
+      </figure>
+      <figure>
+        <div class="mini mini-selo"><div class="selo"><img src="marca/logo-principal.png" alt="Selo redondo com o logo"></div></div>
+        <figcaption>Adesivo de embalagem: o mesmo selo redondo de hoje, agora com o logo novo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Para a gráfica e o Canva</p>
+      <h2>Todos os códigos</h2>
+    </div>
+    <div class="tabela-wrap">
+      <table class="codigos">
+        <thead><tr><th>Cor</th><th>HEX (Canva e site)</th><th>RGB</th><th>CMYK aproximado (gráfica)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pt" style="background:#B53953"></span>Framboesa</td><td>#B53953</td><td>181 57 83</td><td>0 69 54 29</td></tr>
+          <tr><td><span class="pt" style="background:#8E2B42"></span>Framboesa escura</td><td>#8E2B42</td><td>142 43 66</td><td>0 70 54 44</td></tr>
+          <tr><td><span class="pt" style="background:#D4788F"></span>Rosa aquarela</td><td>#D4788F</td><td>212 120 143</td><td>0 43 33 17</td></tr>
+          <tr><td><span class="pt" style="background:#F5D3DB"></span>Rosa algodão-doce</td><td>#F5D3DB</td><td>245 211 219</td><td>0 14 11 4</td></tr>
+          <tr><td><span class="pt" style="background:#FBEDF0"></span>Rosa névoa</td><td>#FBEDF0</td><td>251 237 240</td><td>0 6 4 2</td></tr>
+          <tr><td><span class="pt" style="background:#4B2C26"></span>Cacau</td><td>#4B2C26</td><td>75 44 38</td><td>0 41 49 71</td></tr>
+          <tr><td><span class="pt" style="background:#7B4B3A"></span>Chocolate ao leite</td><td>#7B4B3A</td><td>123 75 58</td><td>0 39 53 52</td></tr>
+          <tr><td><span class="pt" style="background:#9F7377"></span>Batedor</td><td>#9F7377</td><td>159 115 119</td><td>0 28 25 38</td></tr>
+          <tr><td><span class="pt" style="background:#FFF8F5"></span>Leite</td><td>#FFF8F5</td><td>255 248 245</td><td>0 3 4 0</td></tr>
+          <tr><td><span class="pt" style="background:#FFFFFF"></span>Branco</td><td>#FFFFFF</td><td>255 255 255</td><td>0 0 0 0</td></tr>
+          <tr><td><span class="pt" style="background:#C9965F"></span>Doce de leite</td><td>#C9965F</td><td>201 150 95</td><td>0 25 53 21</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aviso">O CMYK é uma conversão automática. Antes de imprimir adesivo ou embalagem em quantidade, peça uma prova à gráfica e compare com a cor do logo na tela. Papel kraft escurece todas as cores; nele, use a versão cacau do logo (ver manual da logo).</p>
+  </section>
+
+  <footer>
+    <p>Docê · doces caseiros. Paleta definida com base no logo final (foto de 21/11/2026, 20h12) e no pedido da Isabela por marrom, rosa e branco.</p>
+    <p>Arquivo de cores para o site: <code>marca/tokens.css</code>. As opções A a D de 21/11 estão registradas em 04-achados.md.</p>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var hex = b.getAttribute('data-hex');
+      var out = b.querySelector('.copiado');
+      var show = function (msg) { out.textContent = msg; setTimeout(function () { out.textContent = ''; }, 1600); };
+      try {
+        navigator.clipboard.writeText(hex).then(function () { show('Copiado'); }, function () { show(hex); });
+      } catch (e) { show(hex); }
+    });
+  });
+</script>
+
+<script>
+  /* Fora do computador (página publicada), os links entre documentos apontam para as versões publicadas. */
+  if (location.protocol !== "file:") {
+    document.querySelectorAll("a[data-web]").forEach(function (a) { a.href = a.getAttribute("data-web"); a.target = "_top"; });
+  }
+</script>

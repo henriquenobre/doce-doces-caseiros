@@ -1,0 +1,636 @@
+<title>Docê nas Redes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+<style>
+  /* Conceito: o celular da Isabela. Os modelos aparecem em telas e quadros do tamanho certo, prontos para copiar no Canva. */
+  :root {
+    --bg: #FFF8F5; --surface: #FFFFFF; --fg: #4B2C26; --muted: #7B4B3A; --line: #F1DDE2;
+    --accent: #B53953; --accent-strong: #8E2B42; --soft: #FBEDF0; --ok: #2F6B4F; --nao: #B42318;
+    --titulo: "Fredoka", "Nunito", system-ui, sans-serif;
+    --texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --afeto: "Sacramento", "Segoe Script", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --accent-strong: #F2B3C3; --soft: #3A2824; --ok: #8CC7A6; --nao: #F49B8F; color-scheme: dark; }
+    :root:not([data-theme="light"]) .so-claro { display: none; }
+    :root:not([data-theme="light"]) .so-escuro { display: block; }
+  }
+  :root[data-theme="dark"] { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --accent-strong: #F2B3C3; --soft: #3A2824; --ok: #8CC7A6; --nao: #F49B8F; color-scheme: dark; }
+  :root[data-theme="dark"] .so-claro { display: none; }
+  :root[data-theme="dark"] .so-escuro { display: block; }
+  .so-escuro { display: none; }
+
+  * { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--texto); font-size: 16px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 64px;
+  }
+  table { font: inherit; color: inherit; border-collapse: collapse; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .85em; background: var(--soft); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 64px; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0; }
+  ul { margin: 0; padding-left: 1.2em; }
+  .lead { color: var(--muted); max-width: 62ch; }
+  .rotulo { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  section { display: grid; gap: 22px; }
+  .sec-head { display: grid; gap: 6px; }
+  .nota { font-size: .85rem; color: var(--muted); }
+
+  header.topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  header.topo h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--accent); }
+  header.topo .marca img { width: clamp(140px, 24vw, 220px); }
+  header.topo .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .doc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .doc-nav a { font-size: .85rem; font-weight: 700; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; background: var(--surface); }
+  .doc-nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .cartao { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .cartao b.t { font-family: var(--titulo); font-weight: 600; font-size: 1.1rem; line-height: 1.2; }
+  .cartao p, .cartao li { font-size: .93rem; color: var(--muted); }
+  .grade-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+  /* Foto de exemplo desenhada (troque pela foto real) */
+  .foto { position: relative; background-color: #F3E3DA;
+    background-image:
+      radial-gradient(circle, rgb(255 255 255 / .55) 1.2px, transparent 1.6px),
+      linear-gradient(#7B4B3A, #7B4B3A), linear-gradient(#8A5A47, #8A5A47), linear-gradient(#6E4334, #6E4334), linear-gradient(#8A5A47, #8A5A47),
+      radial-gradient(ellipse at 50% 60%, #FFFFFF 0 46%, transparent 47%),
+      linear-gradient(160deg, #FBEDF0, #EBD5CB);
+    background-size: 9px 9px, 22% 18%, 22% 18%, 22% 18%, 22% 18%, 100% 100%, 100% 100%;
+    background-position: 0 0, 30% 48%, 58% 44%, 44% 66%, 72% 66%, 0 0, 0 0;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat; }
+  .foto .ph { position: absolute; left: 8px; top: 8px; font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgb(255 255 255 / .85); color: #7B4B3A; border-radius: 99px; padding: 1px 7px; }
+
+  /* Perfil do Instagram */
+  .perfil { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .tela { background: #FFFFFF; color: #262626; border-radius: 28px; border: 8px solid #2B1C19; overflow: hidden; font-family: var(--texto); max-width: 100%; }
+  .ig { padding: 14px 12px 0; display: grid; gap: 10px; font-size: .78rem; }
+  .ig-top { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .ig-top img { width: 76px; height: 76px; border-radius: 50%; border: 1px solid #EEE; }
+  .ig-user { font-weight: 800; font-size: .9rem; }
+  .ig-bio { line-height: 1.4; white-space: pre-line; }
+  .ig-bio a { color: #00376B; font-weight: 700; text-decoration: none; }
+  .ig-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ig-btns span { background: #EFEFEF; border-radius: 8px; text-align: center; font-weight: 800; padding: 6px; }
+  .ig-dest { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .ig-dest figure { margin: 0; display: grid; gap: 3px; justify-items: center; flex: 0 0 auto; }
+  .ig-dest img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid #DDD; padding: 2px; background: #FFF; }
+  .ig-dest figcaption { font-size: .62rem; }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 0 -12px; }
+  .ig-grid > div { aspect-ratio: 3 / 4; max-width: 100%; display: grid; place-items: center; overflow: hidden; text-align: center; padding: 6px; }
+  .g-info { background: #B53953; color: #FFFFFF; font-family: var(--titulo); font-weight: 600; font-size: .78rem; line-height: 1.1; }
+  .g-cardapio { background: #FFF8F5; color: #4B2C26; font-family: var(--titulo); font-weight: 600; font-size: .72rem; line-height: 1.15; }
+  .g-cardapio span { color: #B53953; display: block; }
+  .g-bastidor { background: linear-gradient(150deg, #EBD5CB, #C9A27A); color: #4B2C26; font-size: .62rem; font-weight: 800; }
+  .g-depo { background: #FBEDF0; color: #8E2B42; font-family: var(--afeto); font-size: 1.4rem; line-height: 1; }
+  .bio-copiar { display: grid; gap: 10px; }
+  .bio-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; white-space: pre-line; font-size: .93rem; }
+  .btn-copiar { justify-self: start; font: inherit; font-weight: 800; font-size: .85rem; border: 0; border-radius: 99px; padding: 8px 16px; background: var(--accent); color: var(--bg); cursor: pointer; }
+  .feedback { font-size: .8rem; color: var(--accent); font-weight: 800; min-height: 1.2em; }
+
+  /* Foto de perfil e capa */
+  .avatares { display: flex; flex-wrap: wrap; gap: 22px; align-items: end; }
+  .avatares figure { margin: 0; display: grid; gap: 6px; justify-items: center; text-align: center; font-size: .82rem; color: var(--muted); }
+  .avatares img { border-radius: 50%; border: 1px solid var(--line); }
+  .capa { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .capa img { display: block; width: 100%; }
+  .capa .seguro { position: absolute; top: 0; bottom: 0; left: 12.5%; right: 12.5%; border-left: 2px dashed #D4788F; border-right: 2px dashed #D4788F; }
+  .capa .seguro span { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); font-size: .7rem; font-weight: 800; background: #FFFFFF; color: #8E2B42; border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+
+  .destaques { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .destaques figure { margin: 0; display: grid; gap: 6px; justify-items: center; text-align: center; }
+  .destaques img { width: 100%; max-width: 96px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--line); }
+  .destaques figcaption { font-size: .82rem; font-weight: 700; }
+  .destaques figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: .74rem; }
+
+  /* Tamanhos */
+  .tabela-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  table.tam { width: 100%; min-width: 640px; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  table.tam th, table.tam td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.tam th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.tam tr:last-child td { border-bottom: 0; }
+  table.tam td:first-child { font-weight: 700; white-space: nowrap; }
+  .forma { display: inline-block; border: 2px solid var(--accent); border-radius: 3px; vertical-align: middle; margin-right: 8px; }
+
+  /* Modelos de post */
+  .modelos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .modelo { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .modelo .peca { aspect-ratio: 3 / 4; max-width: 100%; border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 6px 20px rgb(75 44 38 / .12); }
+  .modelo b { font-family: var(--titulo); font-weight: 600; }
+  .modelo p { font-size: .85rem; color: var(--muted); }
+  .p-produto .foto { position: absolute; inset: 0; }
+  .p-produto .chip { position: absolute; left: 10px; bottom: 12px; background: #FFFFFF; color: #2F6B4F; font-size: .68rem; font-weight: 800; border-radius: 99px; padding: 3px 10px; }
+  .p-produto img { position: absolute; right: 10px; bottom: 10px; width: 34px; }
+  .p-info { background: #B53953; color: #FFFFFF; padding: 16px; display: grid; align-content: space-between; }
+  .p-info .afeto { font-family: var(--afeto); color: #F5D3DB; font-size: 2rem; line-height: 1; }
+  .p-info h4 { margin: 0; font-family: var(--titulo); font-weight: 600; font-size: 1.35rem; line-height: 1.05; }
+  .p-info ul { font-size: .72rem; padding-left: 1em; display: grid; gap: 2px; }
+  .p-info .cta { justify-self: start; background: #FFFFFF; color: #8E2B42; font-weight: 800; font-size: .7rem; border-radius: 99px; padding: 5px 10px; }
+  .p-cardapio { background: #FFF8F5; color: #4B2C26; padding: 16px; display: grid; align-content: space-between; }
+  .p-cardapio .topo-p { display: flex; justify-content: space-between; align-items: center; }
+  .p-cardapio .topo-p img { width: 64px; }
+  .p-cardapio h4 { margin: 0; font-family: var(--titulo); font-weight: 600; font-size: 1.3rem; line-height: 1.05; color: #B53953; }
+  .p-cardapio dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 8px; font-size: .7rem; }
+  .p-cardapio dt { font-weight: 800; }
+  .p-cardapio dd { margin: 0; }
+  .p-cardapio .preco { font-family: var(--titulo); font-weight: 600; font-size: 1.5rem; color: #B53953; line-height: 1; }
+  .p-depo { background: #FBEDF0; color: #4B2C26; padding: 16px; display: grid; align-content: center; gap: 10px; }
+  .p-depo .aspas { font-family: var(--titulo); font-size: 3.4rem; line-height: .6; color: #D4788F; }
+  .p-depo q { font-family: var(--titulo); font-weight: 500; font-size: 1rem; line-height: 1.3; quotes: none; }
+  .p-depo small { font-size: .7rem; font-weight: 800; color: #8E2B42; letter-spacing: .06em; text-transform: uppercase; }
+  .p-depo img { width: 30px; }
+
+  /* Stories */
+  .stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .story { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .story .peca { aspect-ratio: 9 / 16; max-width: 100%; border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 6px 20px rgb(75 44 38 / .12); }
+  .story b { font-family: var(--titulo); font-weight: 600; }
+  .story p { font-size: .85rem; color: var(--muted); }
+  .zona { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(45deg, rgb(180 35 24 / .12) 0 6px, transparent 6px 12px); border-color: rgb(180 35 24 / .45); border-style: dashed; border-width: 0; font-size: .58rem; font-weight: 800; color: #B42318; display: grid; place-items: center; }
+  .zona.cima { top: 0; height: 13%; border-bottom-width: 1.5px; }
+  .zona.baixo { bottom: 0; height: 18%; border-top-width: 1.5px; }
+  .s-hoje .foto { position: absolute; inset: 0; }
+  .s-hoje .escurece { position: absolute; inset: 0; background: linear-gradient(rgb(75 44 38 / .62), rgb(75 44 38 / .25) 38%, transparent 55%); }
+  .s-hoje .titulo { position: absolute; top: 17%; left: 8%; right: 8%; font-family: var(--titulo); font-weight: 600; color: #FFFFFF; font-size: 1.5rem; line-height: 1.05; text-shadow: 0 1px 10px rgb(75 44 38 / .35); }
+  .s-hoje .titulo span { font-family: var(--afeto); font-weight: 400; font-size: 2.1rem; display: block; color: #FFFFFF; }
+  .sticker { position: absolute; left: 50%; transform: translateX(-50%); background: #FFFFFF; color: #8E2B42; font-weight: 800; font-size: .72rem; border-radius: 10px; padding: 6px 12px; white-space: nowrap; box-shadow: 0 4px 12px rgb(75 44 38 / .2); }
+  .s-hoje .sticker { bottom: 23%; }
+  .s-enquete { background: #FBEDF0; color: #4B2C26; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 0 10%; text-align: center; }
+  .s-enquete h4 { margin: 0; font-family: var(--titulo); font-weight: 600; font-size: 1.25rem; line-height: 1.1; color: #8E2B42; }
+  .poll { width: 100%; background: #FFFFFF; border-radius: 12px; padding: 8px; display: grid; gap: 6px; box-shadow: 0 4px 12px rgb(75 44 38 / .12); }
+  .poll span { border: 1.5px solid #F5D3DB; border-radius: 99px; padding: 4px; font-size: .72rem; font-weight: 800; }
+  .s-enquete img { width: 38px; }
+  .s-encomenda { background: #4B2C26; color: #FFF8F5; display: grid; align-content: center; gap: 12px; padding: 0 10%; }
+  .s-encomenda .afeto { font-family: var(--afeto); font-size: 2.2rem; line-height: 1; color: #F5D3DB; }
+  .s-encomenda h4 { margin: 0; font-family: var(--titulo); font-weight: 600; font-size: 1.3rem; line-height: 1.1; }
+  .s-encomenda p { font-size: .74rem; color: #F5D3DB; }
+  .s-encomenda .sticker { position: static; transform: none; justify-self: start; background: #C9965F; color: #4B2C26; }
+  .s-encomenda img { width: 110px; }
+
+  /* Ritmo do feed */
+  .ritmo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .ritmo-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; border-radius: 12px; overflow: hidden; }
+  .ritmo-grade div { aspect-ratio: 3 / 4; max-width: 100%; display: grid; place-items: center; font-size: .7rem; font-weight: 800; text-align: center; padding: 4px; }
+  .r-p { background: #E9D4C9; color: #4B2C26; }
+  .r-i { background: #B53953; color: #FFFFFF; }
+  .r-b { background: #FBEDF0; color: #8E2B42; }
+  .legenda-ritmo { display: grid; gap: 12px; }
+  .legenda-ritmo div { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .legenda-ritmo i { width: 22px; height: 22px; border-radius: 6px; display: block; }
+  .legenda-ritmo span { font-size: .93rem; color: var(--muted); }
+  .legenda-ritmo b { color: var(--fg); }
+
+  /* Tipografia */
+  .tipos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tipo { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .tipo .amostra { color: var(--accent); line-height: 1.05; }
+  .tipo small { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tipo p { font-size: .9rem; color: var(--muted); }
+
+  /* Voz */
+  .voz { display: grid; gap: 10px; }
+  .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .par > div { border-radius: 14px; padding: 12px 14px; font-size: .93rem; border: 1px solid var(--line); background: var(--surface); }
+  .par .sim { border-left: 4px solid var(--ok); }
+  .par .nao { border-left: 4px solid var(--nao); color: var(--muted); }
+  .par small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+  .par .sim small { color: var(--ok); }
+  .par .nao small { color: var(--nao); }
+  .legenda-ex { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .estrutura { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: passo; }
+  .estrutura li { counter-increment: passo; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; font-size: .93rem; }
+  .estrutura li::before { content: counter(passo); width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; }
+  .estrutura b { display: block; }
+  .estrutura span { color: var(--muted); }
+  .legenda-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; white-space: pre-line; font-size: .93rem; }
+
+  /* WhatsApp */
+  .zap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .balao { background: #DCF8C6; color: #1F2D1F; border-radius: 12px 12px 12px 2px; padding: 10px 12px; font-size: .88rem; white-space: pre-line; max-width: 100%; }
+  .msgs { display: grid; gap: 14px; }
+  .msg { display: grid; gap: 6px; }
+  .msg b { font-size: .85rem; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .etiquetas span { font-size: .82rem; font-weight: 800; border-radius: 99px; padding: 4px 12px; background: var(--soft); color: var(--fg); border: 1px solid var(--line); }
+
+  /* Checklist */
+  .check { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+  .check li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: .95rem; }
+  .check li::before { content: ""; width: 18px; height: 18px; border: 2px solid var(--accent); border-radius: 5px; margin-top: 3px; }
+  .passos { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .95rem; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: .88rem; display: grid; gap: 6px; }
+
+  @media (max-width: 880px) {
+    .modelos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .destaques { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .perfil, .ritmo, .legenda-ex, .zap { grid-template-columns: minmax(0, 1fr); }
+    .perfil .tela { max-width: 340px; }
+    .ritmo-grade { max-width: 300px; }
+    .tipos, .grade-3 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    header.topo { grid-template-columns: minmax(0, 1fr); }
+    header.topo .marca { order: -1; }
+    .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .par, .check, .grade-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <p class="rotulo">Identidade visual · documento 08</p>
+      <h1>Docê nas redes</h1>
+      <p class="lead">Como a marca aparece no Instagram, no WhatsApp e no Facebook: perfil, destaques, tamanhos, modelos de post e story, fotos, jeito de escrever e um checklist para usar antes de postar.</p>
+      <div class="meta"><span>Versão 1.0 · 22/11/2026</span><span>Para Isabela e Gabriela</span></div>
+      <nav class="doc-nav" aria-label="Documentos da identidade">
+        <a href="05-paleta-de-cores.html" data-web="https://claude.ai/artifact/2Q6y2LUixZ3NmxYq7ptnpD">Paleta</a>
+        <a href="07-manual-da-logo.html" data-web="https://claude.ai/artifact/EwDkzX2jegj3mq9GrQDwFQ">Manual da logo</a>
+        <a href="08-identidade-redes-sociais.html" data-web="https://claude.ai/artifact/UCMAmysLazprjcFQfkUXzJ" aria-current="page">Redes sociais</a>
+        <a href="09-design-system-site.html" data-web="https://claude.ai/artifact/YAC3HRaB5t6gzWzbSdnJsp">Design system do site</a>
+      </nav>
+    </div>
+    <div class="marca">
+      <img class="so-claro" src="marca/logo-principal.png" alt="Logo Docê, doces caseiros">
+      <img class="so-escuro" src="marca/logo-branca.png" alt="Logo Docê, doces caseiros, versão branca">
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Três combinados</p>
+      <h2>O que vale para toda peça</h2>
+    </div>
+    <div class="grade-3">
+      <div class="cartao"><b class="t">O doce é a estrela</b><p>A foto do produto vem primeiro. Logo, texto e enfeite entram pequenos e nunca cobrem o doce.</p></div>
+      <div class="cartao"><b class="t">Responda antes da pergunta</b><p>O cliente sempre quer saber o que é, quanto custa, quanto rende, quanto dura e como pede. Se a peça vende algo, ela traz isso.</p></div>
+      <div class="cartao"><b class="t">Mesma cara em todo lugar</b><p>Mesma foto de perfil, mesmas cores e mesmas fontes no Instagram, no WhatsApp e no Facebook. O cliente reconhece a Docê sem ler o nome.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Perfil</p>
+      <h2>Como o perfil fica montado</h2>
+      <p class="lead">Exemplo do Instagram com a foto de perfil, a bio, os destaques e a grade. O Facebook segue o mesmo texto e a mesma foto.</p>
+    </div>
+    <div class="perfil">
+      <div class="tela" aria-label="Exemplo de perfil no Instagram">
+        <div class="ig">
+          <div class="ig-top"><img src="marca/redes/perfil-redes.png" alt="Foto de perfil"><div><div class="ig-user">doce.docescaseiros</div><div>Docê · doces caseiros</div></div></div>
+          <div class="ig-bio">Doces feitos à mão, feitos pra cê 💗
+Palha italiana, bombom e encomendas
+📍 [cidade] · só retirada
+Peça pelo WhatsApp 👇
+<a href="#bio">[link do cardápio]</a></div>
+          <div class="ig-btns"><span>Seguir</span><span>WhatsApp</span></div>
+          <div class="ig-dest">
+            <figure><img src="marca/redes/destaque-cardapio.png" alt=""><figcaption>Cardápio</figcaption></figure>
+            <figure><img src="marca/redes/destaque-encomendas.png" alt=""><figcaption>Encomendas</figcaption></figure>
+            <figure><img src="marca/redes/destaque-pronta-entrega.png" alt=""><figcaption>Pronta entrega</figcaption></figure>
+            <figure><img src="marca/redes/destaque-como-pedir.png" alt=""><figcaption>Como pedir</figcaption></figure>
+            <figure><img src="marca/redes/destaque-datas-especiais.png" alt=""><figcaption>Datas</figcaption></figure>
+          </div>
+          <div class="ig-grid">
+            <div class="foto"></div><div class="g-info">Encomendas de Natal abertas</div><div class="foto"></div>
+            <div class="g-cardapio"><span>Palha italiana</span>4 sabores</div><div class="foto"></div><div class="g-depo">obrigada!</div>
+            <div class="foto"></div><div class="g-bastidor">bastidores</div><div class="foto"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bio-copiar" id="bio">
+        <h3>Bio para copiar</h3>
+        <div class="bio-box" id="bio-texto">Doces feitos à mão, feitos pra cê 💗
+Palha italiana, bombom e encomendas
+📍 [cidade] · só retirada
+Peça pelo WhatsApp 👇</div>
+        <button class="btn-copiar" type="button" data-copiar="bio-texto">Copiar bio</button>
+        <span class="feedback" aria-live="polite"></span>
+        <ul class="nota" style="display:grid;gap:6px">
+          <li><b>Nome no perfil:</b> “Docê · doces caseiros”. O campo nome entra na busca, então “doces caseiros” ajuda quem procura sem saber o nome.</li>
+          <li><b>@ do perfil:</b> o do exemplo é só ilustração. Verifique qual está livre (pendência do documento 04). Prefira um @ sem acento, porque ninguém digita “ê” na busca.</li>
+          <li><b>Link:</b> enquanto o site não existe, use o link direto do WhatsApp (wa.me/55DDDNÚMERO). Depois, o link do cardápio.</li>
+          <li><b>Frase “feito à mão, feito pra cê”:</b> é uma sugestão de assinatura que brinca com o nome. Validar com as sócias.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Foto de perfil e capa</p>
+      <h2>Uma foto só para os três aplicativos</h2>
+      <p class="lead">A foto de perfil aparece redonda e pequena. Por isso ela usa o logo reduzido, sem o “doces caseiros”, que ficaria ilegível. Se a Isabela preferir algo ainda mais simples, a alternativa são os corações brancos no framboesa.</p>
+    </div>
+    <div class="avatares">
+      <figure><img src="marca/redes/perfil-redes.png" alt="Foto de perfil recomendada, tamanho grande" width="150" height="150">Recomendada<br><code>perfil-redes.png</code></figure>
+      <figure><img src="marca/redes/perfil-redes.png" alt="Foto de perfil no tamanho do Instagram" width="77" height="77">Tamanho real<br>no Instagram</figure>
+      <figure><img src="marca/redes/perfil-redes.png" alt="Foto de perfil no tamanho da lista de conversas do WhatsApp" width="49" height="49">Lista do<br>WhatsApp</figure>
+      <figure><img src="marca/redes/perfil-redes-simbolo.png" alt="Foto de perfil alternativa com corações" width="150" height="150">Alternativa<br><code>perfil-redes-simbolo.png</code></figure>
+    </div>
+    <h3>Capa do Facebook</h3>
+    <div class="capa">
+      <img src="marca/redes/capa-facebook.png" alt="Capa do Facebook com o logo, a frase feito à mão, feito pra cê e Encomendas pelo WhatsApp">
+      <div class="seguro"><span>área que aparece no celular</span></div>
+    </div>
+    <p class="nota">Arquivo <code>redes/capa-facebook.png</code> (1640 × 624 px). No celular o Facebook corta as laterais, então logo e texto ficam sempre entre as linhas tracejadas.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Destaques do Instagram</p>
+      <h2>Seis capas, uma para cada dúvida do cliente</h2>
+      <p class="lead">Os destaques funcionam como o cardápio enquanto o site não fica pronto. Cada um responde uma pergunta que hoje chega no WhatsApp.</p>
+    </div>
+    <div class="destaques">
+      <figure><img src="marca/redes/destaque-cardapio.png" alt=""><figcaption>Cardápio<span>produtos, sabores e preços</span></figcaption></figure>
+      <figure><img src="marca/redes/destaque-encomendas.png" alt=""><figcaption>Encomendas<span>prazo, quantidade mínima</span></figcaption></figure>
+      <figure><img src="marca/redes/destaque-pronta-entrega.png" alt=""><figcaption>Pronta entrega<span>o que tem hoje</span></figcaption></figure>
+      <figure><img src="marca/redes/destaque-como-pedir.png" alt=""><figcaption>Como pedir<span>WhatsApp, pagamento, retirada</span></figcaption></figure>
+      <figure><img src="marca/redes/destaque-datas-especiais.png" alt=""><figcaption>Datas<span>Natal, Páscoa, festas</span></figcaption></figure>
+      <figure><img src="marca/redes/destaque-bastidores.png" alt=""><figcaption>Bastidores<span>a cozinha, o preparo</span></figcaption></figure>
+    </div>
+    <p class="nota">Arquivos <code>redes/destaque-*.png</code> (1080 × 1920 px). Para trocar a capa: abra o destaque, “Editar destaque”, “Editar capa” e escolha a imagem da galeria.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Tamanhos</p>
+      <h2>Medidas de cada formato</h2>
+      <p class="lead">Crie a peça já no tamanho certo no Canva. Assim nada é cortado na hora de postar.</p>
+    </div>
+    <div class="tabela-wrap">
+      <table class="tam">
+        <thead><tr><th>Formato</th><th>Tamanho (px)</th><th>Proporção</th><th>Cuidado</th></tr></thead>
+        <tbody>
+          <tr><td><span class="forma" style="width:15px;height:20px"></span>Post do Instagram</td><td>1080 × 1440</td><td>3:4</td><td>É o formato da grade do perfil, então aparece inteiro. 1080 × 1350 (4:5) também funciona, mas a grade corta as laterais.</td></tr>
+          <tr><td><span class="forma" style="width:11px;height:20px"></span>Story e Reels</td><td>1080 × 1920</td><td>9:16</td><td>Deixe livres os 250 px de cima e os 340 px de baixo: ali ficam o nome, a barra e os botões.</td></tr>
+          <tr><td><span class="forma" style="width:20px;height:20px"></span>Foto de perfil</td><td>1080 × 1080</td><td>1:1</td><td>Aparece redonda. Use o arquivo pronto.</td></tr>
+          <tr><td><span class="forma" style="width:15px;height:20px"></span>Post do Facebook</td><td>1080 × 1440 ou 1080 × 1080</td><td>3:4 ou 1:1</td><td>Pode repetir o post do Instagram.</td></tr>
+          <tr><td><span class="forma" style="width:26px;height:10px"></span>Capa do Facebook</td><td>1640 × 624</td><td>≈ 2,6:1</td><td>O celular corta as laterais. Use o arquivo pronto.</td></tr>
+          <tr><td><span class="forma" style="width:11px;height:20px"></span>Status do WhatsApp</td><td>1080 × 1920</td><td>9:16</td><td>Pode repetir o story do Instagram.</td></tr>
+          <tr><td><span class="forma" style="width:20px;height:20px"></span>Catálogo do WhatsApp</td><td>1080 × 1080</td><td>1:1</td><td>Só a foto do doce, fundo claro, sem texto por cima.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Modelos de post</p>
+      <h2>Quatro modelos para o feed</h2>
+      <p class="lead">Com esses quatro dá para fazer quase tudo. As fotos estão desenhadas só para mostrar onde a foto real entra. Preços e sabores dos exemplos ainda serão confirmados com a Isabela.</p>
+    </div>
+    <div class="modelos">
+      <div class="modelo">
+        <div class="peca p-produto"><div class="foto"><span class="ph">sua foto</span></div><span class="chip">Pronta entrega</span><img src="marca/simbolo-coracoes-branco.png" alt=""></div>
+        <b>Produto</b>
+        <p>Foto ocupando tudo, símbolo pequeno no canto e no máximo uma etiqueta. As informações vão na legenda.</p>
+      </div>
+      <div class="modelo">
+        <div class="peca p-info"><span class="afeto">pra cê</span><div style="display:grid;gap:8px"><h4>Encomendas de Natal abertas</h4><ul><li>Travessa de bombom, tamanho família</li><li>Pedidos até [data]</li><li>Retirada a combinar</li></ul></div><span class="cta">Peça pelo WhatsApp</span></div>
+        <b>Informativo</b>
+        <p>Fundo framboesa, título branco, uma palavra afetiva em letra cursiva. Para avisos, datas e encomendas.</p>
+      </div>
+      <div class="modelo">
+        <div class="peca p-cardapio"><div class="topo-p"><h4>Palha italiana</h4><img src="marca/logo-reduzida.png" alt=""></div><dl><dt>Sabores</dt><dd>[4 sabores]</dd><dt>Rende</dt><dd>[rendimento]</dd><dt>Validade</dt><dd>1 semana</dd></dl><span class="preco">R$ [preço]</span></div>
+        <b>Cardápio</b>
+        <p>Um produto por post, com sabores, rendimento, validade e preço. Vira também o destaque “Cardápio”.</p>
+      </div>
+      <div class="modelo">
+        <div class="peca p-depo"><span class="aspas">“</span><q>[mensagem do cliente, copiada do WhatsApp com autorização]</q><small>[nome do cliente]</small><img src="marca/simbolo-coracoes.png" alt=""></div>
+        <b>Depoimento</b>
+        <p>Fundo rosa névoa e a fala do cliente. Peça autorização antes de postar o print ou o nome.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Modelos de story</p>
+      <h2>Stories e status</h2>
+      <p class="lead">O mesmo story serve para o Instagram e para o status do WhatsApp. As faixas listradas mostram onde não colocar texto.</p>
+    </div>
+    <div class="stories">
+      <div class="story">
+        <div class="peca s-hoje"><div class="foto"><span class="ph" style="top:auto;bottom:32%">sua foto</span></div><div class="escurece"></div><div class="zona cima">não escrever aqui</div><div class="titulo"><span>tem hoje!</span>Palha italiana fresquinha</div><span class="sticker">Link: pedir no WhatsApp</span><div class="zona baixo">não escrever aqui</div></div>
+        <b>Tem hoje</b>
+        <p>Foto do dia, frase curta e figurinha de link para o WhatsApp.</p>
+      </div>
+      <div class="story">
+        <div class="peca s-enquete"><div class="zona cima">não escrever aqui</div><img src="marca/simbolo-coracoes.png" alt=""><h4>Qual sabor sai na próxima fornada?</h4><div class="poll"><span>[sabor 1]</span><span>[sabor 2]</span></div><div class="zona baixo">não escrever aqui</div></div>
+        <b>Enquete</b>
+        <p>Fundo rosa névoa e figurinha de enquete. Ajuda a decidir a produção da semana.</p>
+      </div>
+      <div class="story">
+        <div class="peca s-encomenda"><div class="zona cima">não escrever aqui</div><img src="marca/logo-reduzida-branca.png" alt=""><span class="afeto">encomendas</span><h4>Datas abertas para dezembro</h4><p>Peça com antecedência. Vagas limitadas por semana.</p><span class="sticker">Últimas datas</span><div class="zona baixo">não escrever aqui</div></div>
+        <b>Aviso de encomenda</b>
+        <p>Fundo cacau, logo branco, selo doce de leite. Para prazos e vagas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Grade do feed</p>
+      <h2>Um ritmo simples</h2>
+    </div>
+    <div class="ritmo">
+      <div class="ritmo-grade" role="img" aria-label="Grade de 9 posts alternando produto, informativo e bastidores">
+        <div class="r-p">produto</div><div class="r-i">info</div><div class="r-p">produto</div>
+        <div class="r-b">bastidor ou depoimento</div><div class="r-p">produto</div><div class="r-i">cardápio</div>
+        <div class="r-p">produto</div><div class="r-b">bastidor ou depoimento</div><div class="r-p">produto</div>
+      </div>
+      <div class="legenda-ritmo">
+        <div><i style="background:#E9D4C9"></i><span><b>Metade da grade é foto de doce.</b> É o que dá vontade de comprar.</span></div>
+        <div><i style="background:#B53953"></i><span><b>Um a cada três ou quatro posts é framboesa.</b> Avisos, cardápio, datas. Mais que isso deixa a grade pesada.</span></div>
+        <div><i style="background:#FBEDF0"></i><span><b>O resto é gente e cozinha.</b> Bastidores e depoimentos mostram que é caseiro de verdade.</span></div>
+        <p class="nota">Como o Instagram mostra os posts mais novos primeiro, não precisa planejar a grade toda. Basta não postar dois framboesas seguidos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Fotos</p>
+      <h2>Como fotografar os doces com o celular</h2>
+    </div>
+    <div class="grade-3">
+      <div class="cartao"><b class="t">Luz de janela</b><p>Fotografe perto da janela, de dia, com a luz vindo de lado. Desligue a luz do teto e o flash: eles deixam o doce amarelado.</p></div>
+      <div class="cartao"><b class="t">Fundo claro e liso</b><p>Mesa branca, pano rosa claro, tábua de madeira clara ou papel manteiga. Tire da cena tudo que não for o doce.</p></div>
+      <div class="cartao"><b class="t">Três ângulos</b><p>De cima para travessas e caixas. Em 45° para palha e bombom. Bem de perto para mostrar o corte e o recheio.</p></div>
+      <div class="cartao"><b class="t">Objetos com as cores da marca</b><p>Guardanapo rosa, fita framboesa, o adesivo redondo, um batedor como o do logo. Um ou dois objetos por foto.</p></div>
+      <div class="cartao"><b class="t">Edição leve e sempre igual</b><p>Um pouco mais de brilho, um toque mais quente. Use o mesmo ajuste em todas as fotos e evite filtros prontos.</p></div>
+      <div class="cartao"><b class="t">Gente aparece</b><p>Mãos cortando, embalando, entregando. Mostra o “caseiro” do nome melhor que qualquer texto.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Letras</p>
+      <h2>Três fontes, todas grátis no Canva</h2>
+    </div>
+    <div class="tipos">
+      <div class="tipo"><small>Títulos e preços</small><span class="amostra" style="font-family:var(--titulo);font-weight:600;font-size:2rem">Fredoka</span><p>Arredondada, conversa com o “doces caseiros” do logo. Use no peso SemiBold.</p></div>
+      <div class="tipo"><small>Textos</small><span class="amostra" style="font-family:var(--texto);font-weight:700;font-size:1.7rem;color:var(--fg)">Nunito</span><p>Para listas, sabores, detalhes e tudo que tem mais de uma linha. Regular para texto, Bold para destacar.</p></div>
+      <div class="tipo"><small>Toque afetivo</small><span class="amostra" style="font-family:var(--afeto);font-size:2.6rem">pra cê</span><p>Sacramento, só para uma a quatro palavras (“tem hoje!”, “obrigada”). Nunca em frase longa, nunca para escrever “Docê”.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Jeito de escrever</p>
+      <h2>Como a Docê fala</h2>
+      <p class="lead">Carinhosa e próxima, como a Isabela já conversa com os clientes no WhatsApp. Mineira na medida: um “cê” aqui e ali, sem forçar sotaque. E sempre clara sobre preço, validade e como pedir.</p>
+    </div>
+    <div class="voz">
+      <div class="par"><div class="sim"><small>Assim</small>Palha italiana fresquinha, saiu hoje! Validade de 1 semana. Chama no WhatsApp que a gente separa pra cê.</div><div class="nao"><small>Assim não</small>PROMOÇÃO!!! CORRE QUE ACABA!!! 🔥🔥🔥</div></div>
+      <div class="par"><div class="sim"><small>Assim</small>Palha italiana: R$ [preço] a unidade. Para encomendas acima de [quantidade], fale com a gente.</div><div class="nao"><small>Assim não</small>Valores no privado.</div></div>
+      <div class="par"><div class="sim"><small>Assim</small>O bombom de uva é feito na hora da sua encomenda e dura até 3 dias.</div><div class="nao"><small>Assim não</small>Bombom artesanal gourmet premium.</div></div>
+    </div>
+    <div class="legenda-ex">
+      <div style="display:grid;gap:12px">
+        <h3>Estrutura da legenda</h3>
+        <ol class="estrutura">
+          <li><div><b>Primeira linha que chama</b><span>É o que aparece antes do “mais”.</span></div></li>
+          <li><div><b>O que é</b><span>Sabores, rendimento, validade, preço.</span></div></li>
+          <li><div><b>Como pedir</b><span>WhatsApp, prazo de encomenda, retirada.</span></div></li>
+          <li><div><b>Três a cinco hashtags</b><span>Da cidade e do produto, no fim.</span></div></li>
+        </ol>
+      </div>
+      <div style="display:grid;gap:10px">
+        <h3>Exemplo</h3>
+        <div class="legenda-box" id="legenda-texto">Travessa de bombom pra ceia de Natal 💗
+
+Tamanho família, feita na hora da sua encomenda. Serve [número] pessoas e dura até [dias].
+R$ [preço]
+
+Encomendas até [data], pelo WhatsApp (link na bio). Retirada combinada com a gente.
+
+#docescaseiros #[cidade]doces #travessadebombom #natal</div>
+        <button class="btn-copiar" type="button" data-copiar="legenda-texto">Copiar legenda</button>
+        <span class="feedback" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">WhatsApp Business</p>
+      <h2>O WhatsApp com a cara da marca</h2>
+      <p class="lead">O WhatsApp é onde a venda acontece (decisão D01). O aplicativo Business é gratuito e deixa o atendimento mais organizado sem perder o jeito pessoal.</p>
+    </div>
+    <div class="zap">
+      <div class="cartao">
+        <b class="t">Perfil comercial</b>
+        <ul style="display:grid;gap:6px">
+          <li><b>Foto:</b> a mesma do Instagram (<code>perfil-redes.png</code>).</li>
+          <li><b>Nome:</b> Docê · doces caseiros.</li>
+          <li><b>Descrição:</b> “Doces feitos à mão, feitos pra cê. Palha italiana, bombom e encomendas. Só retirada.”</li>
+          <li><b>Horário:</b> o horário em que vocês respondem, para o cliente saber quando esperar resposta.</li>
+          <li><b>Catálogo:</b> um item por doce, foto quadrada em fundo claro, preço e descrição curta com rendimento e validade.</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <b class="t">Etiquetas para organizar os pedidos</b>
+        <p>As mesmas etapas que o painel do site vai ter (ENC-02). Assim a mudança para o sistema fica natural.</p>
+        <div class="etiquetas"><span>Novo pedido</span><span>Confirmado</span><span>Em produção</span><span>Pronto para retirar</span><span>Retirado</span><span>Aguardando pagamento</span></div>
+      </div>
+    </div>
+    <div class="msgs">
+      <h3>Mensagens prontas</h3>
+      <div class="grade-2">
+        <div class="msg"><b>Saudação (primeira conversa)</b><div class="balao">Oi! Aqui é a Docê 💗 Que bom que cê chegou!
+Nosso cardápio com preços está no catálogo aqui do WhatsApp. Me conta o que cê quer e para quando, que eu já te respondo.</div></div>
+        <div class="msg"><b>Ausência (fora do horário)</b><div class="balao">Oi! Agora estamos na cozinha ou descansando 😊 Deixa sua mensagem com o doce, a quantidade e a data, que a gente responde no próximo horário de atendimento.</div></div>
+        <div class="msg"><b>Resposta rápida /encomenda</b><div class="balao">Para encomendar, me manda:
+1. Doce e sabor
+2. Quantidade
+3. Data e horário de retirada
+Encomendas com pelo menos [prazo] de antecedência.</div></div>
+        <div class="msg"><b>Resposta rápida /pronto</b><div class="balao">Seu pedido está pronto! 🎉 Pode retirar [local e horário]. Obrigada por escolher a Docê 💗</div></div>
+      </div>
+      <p class="nota">Os campos entre colchetes dependem de pendências do documento 04: prazo mínimo (Q3) e regras de pagamento (Q4).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Canva</p>
+      <h2>Monte o kit da marca uma vez só</h2>
+      <p class="lead">O Canva guarda cores, fontes e logos num “Kit de marca”. Depois, todo modelo novo já abre com tudo à mão.</p>
+    </div>
+    <div class="grade-2">
+      <div class="cartao">
+        <b class="t">Passo a passo</b>
+        <ol class="passos">
+          <li>No Canva, abra “Marca” (ou “Kit de marca”) e crie o kit “Docê”.</li>
+          <li>Em Logos, envie os arquivos da pasta <code>marca</code>: principal, reduzida, símbolo, branca e cacau.</li>
+          <li>Em Cores, cole os códigos da paleta (documento 05).</li>
+          <li>Em Fontes, defina Título: Fredoka SemiBold, Subtítulo: Nunito Bold, Corpo: Nunito Regular.</li>
+          <li>Crie os quatro modelos de post e os três de story desta página e salve como modelo.</li>
+        </ol>
+      </div>
+      <div class="cartao">
+        <b class="t">Cores para colar no Canva</b>
+        <p style="font-variant-numeric:tabular-nums;color:var(--fg)">#B53953 framboesa<br>#8E2B42 framboesa escura<br>#D4788F rosa aquarela<br>#F5D3DB rosa algodão-doce<br>#FBEDF0 rosa névoa<br>#4B2C26 cacau<br>#7B4B3A chocolate ao leite<br>#9F7377 batedor<br>#FFF8F5 leite<br>#FFFFFF branco<br>#C9965F doce de leite</p>
+        <p class="nota">O Kit de marca com várias cores e fontes faz parte do Canva Pro. No plano grátis, salve as cores na paleta do próprio design.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Antes de postar</p>
+      <h2>Checklist</h2>
+    </div>
+    <ul class="check">
+      <li>A foto está clara, com luz natural e fundo limpo?</li>
+      <li>O tamanho está certo para o formato (tabela acima)?</li>
+      <li>O logo é um arquivo da pasta marca, sem esticar nem trocar cor?</li>
+      <li>As cores são da paleta e o rosa não passou de um quarto da peça?</li>
+      <li>Títulos em Fredoka, texto em Nunito, letra cursiva só numa palavra?</li>
+      <li>Tem preço, rendimento, validade e como pedir (se for venda)?</li>
+      <li>Nada de texto nas faixas de cima e de baixo do story?</li>
+      <li>Dá para ler no celular, com o braço esticado?</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Docê · doces caseiros. Identidade nas redes sociais, versão 1.0. Arquivos prontos em <code>Docs/marca/redes</code>. Logo: documento 07. Cores: documento 05.</p>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('[data-copiar]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var alvo = document.getElementById(btn.getAttribute('data-copiar'));
+      var fb = btn.nextElementSibling;
+      var texto = alvo.innerText;
+      var avisa = function (msg) { if (fb) { fb.textContent = msg; setTimeout(function () { fb.textContent = ''; }, 2000); } };
+      var seleciona = function () {
+        try { var r = document.createRange(); r.selectNodeContents(alvo); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); avisa('Texto selecionado, copie com Ctrl+C'); } catch (e) {}
+      };
+      try {
+        navigator.clipboard.writeText(texto).then(function () { avisa('Copiado'); }, seleciona);
+      } catch (e) { seleciona(); }
+    });
+  });
+</script>
+
+<script>
+  /* Fora do computador (página publicada), os links entre documentos apontam para as versões publicadas. */
+  if (location.protocol !== "file:") {
+    document.querySelectorAll("a[data-web]").forEach(function (a) { a.href = a.getAttribute("data-web"); a.target = "_top"; });
+  }
+</script>

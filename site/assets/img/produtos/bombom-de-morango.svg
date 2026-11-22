@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração provisória: bombom-de-morango">
+<defs><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#fff" opacity=".5"/></pattern>
+<radialGradient id="pr" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F3E7E3"/></radialGradient></defs>
+<rect width="800" height="600" fill="#FBE7E9"/><rect width="800" height="600" fill="url(#p)"/>
+<ellipse cx="400" cy="360" rx="300" ry="190" fill="#000" opacity=".06"/><ellipse cx="400" cy="340" rx="290" ry="180" fill="url(#pr)"/>
+<circle cx="330" cy="328" r="72" fill="#000" opacity=".12"/><circle cx="330" cy="320" r="72" fill="#4B2C26"/><path d="M286.8 298.4 q43.199999999999996 -36.0 86.39999999999999 0" stroke="#FBEDF0" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="480" cy="328" r="72" fill="#000" opacity=".12"/><circle cx="480" cy="320" r="72" fill="#5A342C"/><path d="M436.8 298.4 q43.199999999999996 -36.0 86.39999999999999 0" stroke="#FBEDF0" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M560 170 q40 0 40 45 q0 40 -40 70 q-40 -30 -40 -70 q0 -45 40 -45z" fill="#C8414F"/><path d="M540 170 l20 -18 l20 18" stroke="#6E8A55" stroke-width="8" fill="none" stroke-linecap="round"/></svg>

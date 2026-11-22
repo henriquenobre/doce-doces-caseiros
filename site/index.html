@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docê · doces caseiros em Montes Claros</title>
+  <meta name="description" content="Palha italiana, bombom de uva, alfajor e travessas por encomenda. Doces caseiros feitos à mão em Montes Claros. Peça pelo WhatsApp.">
+  <meta name="theme-color" content="#FFF8F5">
+  <meta property="og:title" content="Docê · doces caseiros">
+  <meta property="og:description" content="Doces feitos à mão, feitos pra cê. Veja o cardápio e peça pelo WhatsApp.">
+  <meta property="og:image" content="assets/img/redes/capa-facebook.png">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/componentes.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-raiz="">
+  <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca-topo" href="index.html" aria-label="Docê, página inicial">
+        <img class="logo-g" src="assets/img/logo-principal.png" alt="Docê, doces caseiros" width="1037" height="562">
+        <img class="logo-p" src="assets/img/logo-reduzida.png" alt="Docê" width="820" height="550">
+      </a>
+      <nav class="nav-principal" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="encomendas.html">Encomendas</a>
+        <a href="index.html#sobre">Sobre nós</a>
+        <a class="btn btn-primario btn-pequeno" href="cardapio.html"><i data-ic="shopping-bag"></i>Fazer pedido</a>
+      </nav>
+      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><i data-ic="menu"></i></button>
+    </div>
+    <div class="menu-movel" id="menu-movel" hidden>
+      <nav class="container" aria-label="Menu">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="encomendas.html">Encomendas</a>
+        <a href="index.html#sobre">Sobre nós</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <img class="hero-coracoes" src="assets/img/simbolo-coracoes.png" alt="">
+      <div class="container">
+        <div class="hero-texto">
+          <span class="afeto">feito pra cê</span>
+          <h1>Doces caseiros feitos à mão, do jeito que cê gosta</h1>
+          <p>Palha italiana, bombom de uva, alfajor e travessas para a sua festa. Escolha no cardápio, veja preço, rendimento e validade, e peça pelo WhatsApp.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-primario btn-grande" href="cardapio.html"><i data-ic="clipboard-list"></i>Ver o cardápio</a>
+            <a class="btn btn-secundario btn-grande" href="encomendas.html">Como encomendar</a>
+          </div>
+        </div>
+        <div class="hero-foto">
+          <img src="assets/img/produtos/palha-italiana.svg" alt="Palha italiana cortada em quadradinhos" width="800" height="600">
+          <div class="selo-flutuante"><span class="suave">Carro-chefe da casa</span><b>Palha italiana</b><span class="suave">4 sabores · pronta entrega</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="rotulo">Os queridinhos</span>
+          <h2>Mais pedidos da semana</h2>
+          <p>Tudo feito em casa, em lotes pequenos. Os de pronta entrega têm toda semana; os outros fazemos sob encomenda.</p>
+        </div>
+        <div class="grade-produtos" id="destaques"></div>
+        <p style="margin-top:var(--esp-5)"><a class="btn btn-secundario" href="cardapio.html">Ver o cardápio completo</a></p>
+      </div>
+    </section>
+
+    <section class="secao secao-destaque" id="como-pedir">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="rotulo">Como pedir</span>
+          <h2>Três passos e o doce é seu</h2>
+        </div>
+        <ol class="passos">
+          <li class="passo"><h3>Escolha no cardápio</h3><p>Veja o que é cada doce, os ingredientes, quanto rende e quanto dura. Monte o seu pedido com as quantidades.</p></li>
+          <li class="passo"><h3>Envie pelo WhatsApp</h3><p>O site monta a mensagem com tudo escrito. Cê só aperta enviar e a gente confirma, combina o pagamento e a data.</p></li>
+          <li class="passo"><h3>Retire fresquinho</h3><p>Preparamos perto da data e cê busca no horário combinado. Encomendas com pelo menos <span data-cfg="prazo">2 dias</span> de antecedência.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" id="sobre">
+      <div class="container sobre">
+        <div class="sobre-foto"><img src="assets/img/logo-principal.png" alt="Logo Docê, doces caseiros" width="1037" height="562"></div>
+        <div class="sobre-texto">
+          <span class="rotulo">Sobre nós</span>
+          <h2>Doce de cozinha de casa, feito pra você</h2>
+          <p>A Docê é a doceria da Isabela e da Gabriela, em <span data-cfg="cidade">Montes Claros</span>. Tudo começa na panela da nossa cozinha: a base de brigadeiro mexida com calma, o corte um por um, a embalagem com carinho.</p>
+          <p>O nome junta “doce” com “cê”, o jeito mineiro de dizer você. É isso que a gente faz: doce caseiro pensado pra quem vai comer.</p>
+          <ul class="valores">
+            <li><i data-ic="heart"></i><span><b>Feito à mão</b>, em lotes pequenos, na nossa cozinha.</span></li>
+            <li><i data-ic="calendar-heart"></i><span><b>Por encomenda</b>, para chegar fresquinho no dia que cê precisa.</span></li>
+            <li><i data-ic="message-circle"></i><span><b>Conversa direta</b> com a gente no WhatsApp, do pedido à retirada.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:0">
+      <div class="container">
+        <div class="chamada">
+          <span class="afeto">encomendas</span>
+          <h2>Natal, aniversário, casamento?</h2>
+          <p>Fazemos travessas, caixas e quantidades maiores para a sua data. Conte o que cê precisa que a gente monta junto.</p>
+          <a class="btn btn-claro btn-grande" href="encomendas.html"><i data-ic="gift"></i>Ver encomendas especiais</a>
+          <img src="assets/img/simbolo-coracoes-branco.png" alt="">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/img/logo-branca.png" alt="Docê, doces caseiros" width="1037" height="562">
+      <div><b>Pedidos pelo WhatsApp</b><span data-cfg="whatsapp"></span><br>Retirada em <span data-cfg="cidade"></span>, com horário combinado.</div>
+      <div><b>Instagram</b><span data-cfg="instagram"></span><br><button class="btn btn-claro btn-pequeno" type="button" data-zap-geral style="margin-top:var(--esp-3)"><i data-ic="message-circle"></i>Tirar uma dúvida</button></div>
+      <p class="creditos">© <span data-cfg="ano"></span> Docê · doces caseiros. Feito à mão em Montes Claros. <a href="painel/index.html">Área das sócias</a> · <a href="identidade/index.html">Identidade visual</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/dados.js"></script>
+  <script src="assets/js/icones.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

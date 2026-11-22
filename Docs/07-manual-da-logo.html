@@ -1,0 +1,412 @@
+<title>Manual da Logo Docê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  /* Conceito: um caderno de regras simples. Cada regra mostra o logo de verdade, no tamanho e no fundo em que ele vai aparecer. */
+  :root {
+    --bg: #FFF8F5; --surface: #FFFFFF; --fg: #4B2C26; --muted: #7B4B3A; --line: #F1DDE2;
+    --accent: #B53953; --accent-strong: #8E2B42; --soft: #FBEDF0; --ok: #2F6B4F; --nao: #B42318;
+    --titulo: "Fredoka", "Nunito", system-ui, sans-serif;
+    --texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --accent-strong: #F2B3C3; --soft: #3A2824; --ok: #8CC7A6; --nao: #F49B8F; color-scheme: dark; }
+    :root:not([data-theme="light"]) .so-claro { display: none; }
+    :root:not([data-theme="light"]) .so-escuro { display: block; }
+  }
+  :root[data-theme="dark"] { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --accent-strong: #F2B3C3; --soft: #3A2824; --ok: #8CC7A6; --nao: #F49B8F; color-scheme: dark; }
+  :root[data-theme="dark"] .so-claro { display: none; }
+  :root[data-theme="dark"] .so-escuro { display: block; }
+  .so-escuro { display: none; }
+
+  * { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--texto); font-size: 16px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 64px;
+  }
+  table { font: inherit; color: inherit; border-collapse: collapse; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .85em; background: var(--soft); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 64px; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 62ch; }
+  .rotulo { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  section { display: grid; gap: 22px; }
+  .sec-head { display: grid; gap: 6px; }
+
+  header.topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  header.topo h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--accent); }
+  header.topo .marca img { width: clamp(140px, 24vw, 220px); }
+  header.topo .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .doc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .doc-nav a { font-size: .85rem; font-weight: 700; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; background: var(--surface); }
+  .doc-nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Palco: fundo fixo da marca, igual nos dois temas */
+  .palco { border-radius: 18px; display: grid; place-items: center; padding: 24px; border: 1px solid var(--line); min-width: 0; }
+  .palco img { max-width: 100%; }
+
+  /* Anatomia */
+  .anatomia { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+  .anatomia .palco { background: #FFFFFF; padding: 40px 28px; }
+  .fig-marcada { position: relative; width: 100%; }
+  .fig-marcada img { width: 100%; display: block; }
+  .marcador { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: #4B2C26; color: #FFFFFF; font-weight: 800; font-size: .85rem; display: grid; place-items: center; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #FFFFFF; }
+  .partes { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .partes li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+  .partes .n { width: 28px; height: 28px; border-radius: 50%; background: var(--fg); color: var(--bg); font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+  .partes b { display: block; }
+  .partes span { color: var(--muted); font-size: .92rem; }
+
+  /* Versões */
+  .versoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .versao { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .versao .palco { aspect-ratio: 4 / 3; max-width: 100%; }
+  .versao h3 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+  .versao p { font-size: .9rem; color: var(--muted); }
+  .versao .arq { font-size: .78rem; }
+
+  /* Onde usar */
+  .tabela-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  table.onde { width: 100%; min-width: 600px; font-size: .92rem; }
+  table.onde th, table.onde td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.onde th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.onde tr:last-child td { border-bottom: 0; }
+  table.onde td:first-child { font-weight: 700; }
+
+  /* Área de proteção */
+  .protecao { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+  .protecao .palco { background: #FFFFFF; padding: 32px; }
+  .area { position: relative; width: min(100%, 460px); padding: 9.3%; outline: 2px dashed #D4788F; outline-offset: -2px; background: repeating-linear-gradient(45deg, rgb(212 120 143 / .10) 0 6px, transparent 6px 12px); }
+  .area-interna { background: #FFFFFF; position: relative; }
+  .area-interna img { display: block; width: 100%; }
+  .cota { position: absolute; font-size: .72rem; font-weight: 800; color: #8E2B42; background: #FFFFFF; padding: 0 4px; border-radius: 4px; }
+  .cota.top { top: 2%; left: 50%; transform: translateX(-50%); }
+  .cota.esq { left: 1%; top: 50%; transform: translateY(-50%); }
+  .regras { display: grid; gap: 12px; }
+  .regra { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
+  .regra b { font-family: var(--titulo); font-weight: 600; font-size: 1.05rem; }
+  .regra span { color: var(--muted); font-size: .92rem; }
+
+  /* Tamanho mínimo */
+  .minimos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .minimo { display: grid; gap: 10px; align-content: start; }
+  .minimo .palco { background: #FFFFFF; min-height: 150px; }
+  .minimo .medida { font-family: var(--titulo); font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1; }
+  .minimo p { font-size: .9rem; color: var(--muted); }
+
+  /* Fundos */
+  .fundos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .fundo { display: grid; gap: 8px; min-width: 0; }
+  .fundo .palco { aspect-ratio: 1; max-width: 100%; padding: 16px; position: relative; overflow: hidden; }
+  .fundo .palco img { position: relative; }
+  .fundo small { font-size: .84rem; line-height: 1.35; }
+  .fundo small b { display: block; }
+  .selo-ok, .selo-nao { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 800; color: #FFFFFF; z-index: 1; }
+  .selo-ok { background: #2F6B4F; }
+  .selo-nao { background: #B42318; }
+  .kraft { background-color: #C9A27A; background-image: radial-gradient(rgb(75 44 38 / .10) 1px, transparent 1px), radial-gradient(rgb(255 255 255 / .12) 1px, transparent 1px); background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 4px; }
+  .foto-clara { background: radial-gradient(circle at 78% 82%, #8A5A47 0 12%, transparent 13%), radial-gradient(circle at 92% 64%, #9C6B55 0 9%, transparent 10%), linear-gradient(160deg, #FFFFFF 0 55%, #F5D3DB); }
+  .foto-escura { background: linear-gradient(rgb(75 44 38 / .55), rgb(75 44 38 / .55)), radial-gradient(circle at 30% 70%, #A87A62 0 16%, transparent 17%), radial-gradient(circle at 70% 40%, #8A5A47 0 20%, transparent 21%), linear-gradient(140deg, #6B4234, #3A221D); }
+
+  /* Erros */
+  .erros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .erro { display: grid; gap: 8px; min-width: 0; }
+  .erro .palco { aspect-ratio: 4 / 3; max-width: 100%; background: #FFFFFF; position: relative; overflow: hidden; padding: 18px; }
+  .erro .palco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), rgb(180 35 24 / .75) calc(50% - 1.5px), rgb(180 35 24 / .75) calc(50% + 1.5px), transparent calc(50% + 1.5px)); pointer-events: none; }
+  .erro small { font-size: .84rem; line-height: 1.35; }
+  .erro small b { display: block; color: var(--nao); }
+  .falso { text-align: center; color: #B53953; line-height: 1; }
+  .falso .a { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 2.4rem; }
+  .falso .b { font-family: Impact, "Arial Black", sans-serif; font-size: .8rem; letter-spacing: .02em; display: block; margin-top: 4px; }
+  .poluido { background: repeating-linear-gradient(45deg, #F5D3DB 0 10px, #C9965F 10px 20px, #FFFFFF 20px 30px, #9F7377 30px 40px) !important; }
+
+  /* Aplicações */
+  .aplic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .aplic figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+  .aplic figcaption { font-size: .88rem; color: var(--muted); }
+  .cena { border-radius: 18px; aspect-ratio: 1; max-width: 100%; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+  .cena-pote { background: #FBEDF0; }
+  .pote { width: 62%; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; box-shadow: 0 14px 30px rgb(75 44 38 / .16); }
+  .pote img { width: 92%; }
+  .cena-etiqueta { background: #F3ECEA; }
+  .etiqueta { width: 78%; background: #FFFFFF; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; box-shadow: 0 10px 24px rgb(75 44 38 / .12); color: #4B2C26; }
+  .etiqueta img { width: 56px; }
+  .etiqueta b { font-family: var(--titulo); font-weight: 600; font-size: 1.05rem; display: block; line-height: 1.1; }
+  .etiqueta span { font-size: .75rem; display: block; color: #7B4B3A; }
+  .etiqueta .val { margin-top: 6px; border-top: 1px dashed #D4788F; padding-top: 6px; font-weight: 800; color: #8E2B42; }
+  .cena-sacola { background: #FFF8F5; }
+  .sacola { width: 60%; aspect-ratio: 4 / 5; position: relative; border-radius: 6px 6px 10px 10px; display: grid; place-items: center; box-shadow: 0 14px 30px rgb(75 44 38 / .18); }
+  .sacola::before { content: ""; position: absolute; top: -16%; left: 30%; width: 40%; height: 26%; border: 5px solid #9C7A55; border-bottom: 0; border-radius: 40px 40px 0 0; }
+  .sacola img { width: 78%; }
+
+  /* Arquivos */
+  .arquivos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .arquivo { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .arquivo .thumb { width: 64px; height: 48px; border-radius: 8px; display: grid; place-items: center; padding: 4px; }
+  .arquivo .thumb img { max-height: 40px; }
+  .arquivo b { display: block; font-size: .9rem; overflow-wrap: anywhere; }
+  .arquivo span { font-size: .82rem; color: var(--muted); }
+  .aviso { background: var(--soft); border-radius: 14px; padding: 14px 16px; font-size: .92rem; display: grid; gap: 4px; }
+  .aviso b { font-family: var(--titulo); font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: .88rem; display: grid; gap: 6px; }
+
+  @media (max-width: 820px) {
+    .versoes, .aplic, .minimos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fundos, .erros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .anatomia, .protecao { grid-template-columns: minmax(0, 1fr); }
+    .arquivos { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    header.topo { grid-template-columns: minmax(0, 1fr); }
+    header.topo .marca { order: -1; }
+    .versoes, .aplic, .minimos { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <p class="rotulo">Identidade visual · documento 07</p>
+      <h1>Manual da logo</h1>
+      <p class="lead">Como usar o logo da Docê sem errar: qual versão escolher, quanto espaço deixar, o menor tamanho, em que fundo aplicar e o que nunca fazer. Vale para Instagram, WhatsApp, Facebook, site, adesivo e embalagem.</p>
+      <div class="meta"><span>Versão 1.0 · 22/11/2026</span><span>Logo final: foto de 21/11/2026, 20h12</span></div>
+      <nav class="doc-nav" aria-label="Documentos da identidade">
+        <a href="05-paleta-de-cores.html" data-web="https://claude.ai/artifact/2Q6y2LUixZ3NmxYq7ptnpD">Paleta</a>
+        <a href="07-manual-da-logo.html" data-web="https://claude.ai/artifact/EwDkzX2jegj3mq9GrQDwFQ" aria-current="page">Manual da logo</a>
+        <a href="08-identidade-redes-sociais.html" data-web="https://claude.ai/artifact/UCMAmysLazprjcFQfkUXzJ">Redes sociais</a>
+        <a href="09-design-system-site.html" data-web="https://claude.ai/artifact/YAC3HRaB5t6gzWzbSdnJsp">Design system do site</a>
+      </nav>
+    </div>
+    <div class="marca">
+      <img class="so-claro" src="marca/logo-principal.png" alt="Logo Docê, doces caseiros">
+      <img class="so-escuro" src="marca/logo-branca.png" alt="Logo Docê, doces caseiros, versão branca">
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">O logo</p>
+      <h2>Três partes que andam juntas</h2>
+    </div>
+    <div class="anatomia">
+      <div class="palco">
+        <div class="fig-marcada">
+          <img src="marca/logo-principal.png" alt="Logo final da Docê">
+          <span class="marcador" style="left:6%;top:22%">1</span>
+          <span class="marcador" style="left:84%;top:9%">2</span>
+          <span class="marcador" style="left:54%;top:99%">3</span>
+        </div>
+      </div>
+      <ol class="partes">
+        <li><span class="n">1</span><div><b>Assinatura “Docê”</b><span>Letra cursiva em framboesa. É o nome da marca: doce + “cê”, o jeito mineiro de dizer você.</span></div></li>
+        <li><span class="n">2</span><div><b>Corações em aquarela</b><span>O elemento que a Isabela já usa em tudo. Sozinhos, viram o símbolo da marca.</span></div></li>
+        <li><span class="n">3</span><div><b>Descritor “doces caseiros” com batedor</b><span>Diz o que a marca faz. Letra arredondada, sem sombra, com o batedor entre as palavras.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Versões</p>
+      <h2>Seis versões, uma para cada situação</h2>
+      <p class="lead">Use sempre os arquivos da pasta <code>Docs/marca</code>. Eles têm fundo transparente, então ficam bem em qualquer fundo permitido.</p>
+    </div>
+    <div class="versoes">
+      <div class="versao">
+        <div class="palco" style="background:#FFFFFF"><img src="marca/logo-principal.png" alt="Versão principal" style="width:88%"></div>
+        <h3>Principal</h3>
+        <p>A primeira escolha. Site, cardápio, capa do Facebook, qualquer lugar com espaço.</p>
+        <span class="arq"><code>logo-principal.png</code></span>
+      </div>
+      <div class="versao">
+        <div class="palco" style="background:#FBEDF0"><img src="marca/logo-reduzida.png" alt="Versão reduzida, sem o descritor" style="width:74%"></div>
+        <h3>Reduzida</h3>
+        <p>Sem “doces caseiros”. Para espaços pequenos onde o descritor ficaria ilegível: foto de perfil, canto de post.</p>
+        <span class="arq"><code>logo-reduzida.png</code></span>
+      </div>
+      <div class="versao">
+        <div class="palco" style="background:#FFFFFF"><img src="marca/simbolo-coracoes.png" alt="Símbolo: os dois corações" style="width:38%"></div>
+        <h3>Símbolo</h3>
+        <p>Só os corações. Ícone do site, marca d’água, adesivo pequeno, detalhe em post.</p>
+        <span class="arq"><code>simbolo-coracoes.png</code></span>
+      </div>
+      <div class="versao">
+        <div class="palco" style="background:#F5D3DB"><img src="marca/selo-redondo.png" alt="Selo redondo com contorno framboesa" style="width:62%"></div>
+        <h3>Selo redondo</h3>
+        <p>O adesivo que a Isabela já usa, com o logo novo. Embalagem, pote, sacola. Há também o selo só com corações.</p>
+        <span class="arq"><code>selo-redondo.png</code> · <code>selo-coracoes.png</code></span>
+      </div>
+      <div class="versao">
+        <div class="palco kraft"><img src="marca/logo-cacau.png" alt="Versão monocromática em cacau" style="width:88%"></div>
+        <h3>Cacau (uma cor)</h3>
+        <p>Para papel kraft, carimbo e impressão em uma cor só.</p>
+        <span class="arq"><code>logo-cacau.png</code></span>
+      </div>
+      <div class="versao">
+        <div class="palco" style="background:#B53953"><img src="marca/logo-branca.png" alt="Versão branca, negativa" style="width:88%"></div>
+        <h3>Branca</h3>
+        <p>Sobre framboesa, cacau, chocolate ou foto escura. Há também a reduzida e o símbolo em branco.</p>
+        <span class="arq"><code>logo-branca.png</code></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Onde usar cada uma</p>
+      <h2>Guia rápido</h2>
+    </div>
+    <div class="tabela-wrap">
+      <table class="onde">
+        <thead><tr><th>Onde</th><th>Versão</th><th>Arquivo pronto</th></tr></thead>
+        <tbody>
+          <tr><td>Foto de perfil (Instagram, WhatsApp, Facebook)</td><td>Reduzida em fundo rosa névoa, a mesma nos três</td><td><code>redes/perfil-redes.png</code></td></tr>
+          <tr><td>Capa do Facebook</td><td>Principal no centro</td><td><code>redes/capa-facebook.png</code></td></tr>
+          <tr><td>Post e story</td><td>Símbolo ou reduzida pequena num canto, sem competir com a foto</td><td><code>simbolo-coracoes.png</code></td></tr>
+          <tr><td>Cabeçalho do site</td><td>Principal (no celular, reduzida se ficar com menos de 160 px)</td><td><code>logo-principal.png</code></td></tr>
+          <tr><td>Ícone da aba do site</td><td>Símbolo</td><td><code>simbolo-coracoes.png</code></td></tr>
+          <tr><td>Adesivo de pote e embalagem</td><td>Selo redondo (grande) ou selo de corações (pequeno)</td><td><code>selo-redondo.png</code></td></tr>
+          <tr><td>Etiqueta de validade</td><td>Símbolo ao lado do texto</td><td><code>simbolo-coracoes.png</code></td></tr>
+          <tr><td>Sacola ou caixa kraft</td><td>Cacau</td><td><code>logo-cacau.png</code></td></tr>
+          <tr><td>Fundo framboesa ou foto escura</td><td>Branca</td><td><code>logo-branca.png</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Espaço e tamanho</p>
+      <h2>Deixe o logo respirar</h2>
+    </div>
+    <div class="protecao">
+      <div class="palco">
+        <div class="area">
+          <span class="cota top">2x</span><span class="cota esq">2x</span>
+          <div class="area-interna"><img src="marca/logo-principal.png" alt="Logo com área de proteção marcada em volta"></div>
+        </div>
+      </div>
+      <div class="regras">
+        <div class="regra"><b>A medida x</b><span>x é a altura das letras de “DOCES CASEIROS”. Ela cresce e diminui junto com o logo, então a regra vale em qualquer tamanho.</span></div>
+        <div class="regra"><b>Área livre: 2x em volta</b><span>Nenhum texto, borda, foto ou figurinha entra na área listrada. Na prática, é cerca de 10% da largura do logo de cada lado.</span></div>
+        <div class="regra"><b>Na dúvida, mais espaço</b><span>Logo apertado parece improvisado. Se a peça está cheia, use a reduzida ou o símbolo.</span></div>
+      </div>
+    </div>
+    <h3>Tamanho mínimo</h3>
+    <div class="minimos">
+      <div class="minimo">
+        <div class="palco"><img src="marca/logo-principal.png" alt="Logo principal com 160 pixels" style="width:160px"></div>
+        <span class="medida">160 px · 3 cm</span>
+        <p><b>Principal.</b> Abaixo disso o “doces caseiros” deixa de ser lido.</p>
+      </div>
+      <div class="minimo">
+        <div class="palco"><img src="marca/logo-reduzida.png" alt="Logo reduzido com 80 pixels" style="width:80px"></div>
+        <span class="medida">80 px · 1,5 cm</span>
+        <p><b>Reduzida.</b> O “Docê” ainda é reconhecível.</p>
+      </div>
+      <div class="minimo">
+        <div class="palco"><img src="marca/simbolo-coracoes.png" alt="Símbolo com 24 pixels" style="width:24px"></div>
+        <span class="medida">24 px · 0,8 cm</span>
+        <p><b>Símbolo.</b> Ícone da aba do navegador, adesivo mini.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Fundos</p>
+      <h2>Em que fundo aplicar</h2>
+      <p class="lead">Colorido nos fundos claros da paleta, branco nos escuros, cacau no kraft. Em foto, só onde a área atrás do logo for lisa.</p>
+    </div>
+    <div class="fundos">
+      <div class="fundo"><div class="palco" style="background:#FFFFFF"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-principal.png" alt=""></div><small><b>Branco</b>colorido</small></div>
+      <div class="fundo"><div class="palco" style="background:#FFF8F5"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-principal.png" alt=""></div><small><b>Leite</b>colorido</small></div>
+      <div class="fundo"><div class="palco" style="background:#FBEDF0"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-principal.png" alt=""></div><small><b>Rosa névoa</b>colorido</small></div>
+      <div class="fundo"><div class="palco" style="background:#F5D3DB"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-principal.png" alt=""></div><small><b>Rosa algodão-doce</b>colorido, o fundo mais forte permitido</small></div>
+      <div class="fundo"><div class="palco" style="background:#B53953"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-branca.png" alt=""></div><small><b>Framboesa</b>branco</small></div>
+      <div class="fundo"><div class="palco" style="background:#4B2C26"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-branca.png" alt=""></div><small><b>Cacau</b>branco</small></div>
+      <div class="fundo"><div class="palco kraft"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-cacau.png" alt=""></div><small><b>Kraft</b>cacau</small></div>
+      <div class="fundo"><div class="palco foto-escura"><span class="selo-ok" aria-label="Pode">✓</span><img src="marca/logo-branca.png" alt=""></div><small><b>Foto escura</b>branco, com a foto escurecida</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">O que não fazer</p>
+      <h2>Oito erros comuns</h2>
+      <p class="lead">Quase todo erro de logo acontece no Canva ou no editor do Instagram, na pressa. Confira antes de postar.</p>
+    </div>
+    <div class="erros">
+      <div class="erro"><div class="palco"><img src="marca/logo-principal.png" alt="" style="transform:scaleX(1.45) scaleY(.8);width:66%"></div><small><b>Esticar ou achatar</b>Redimensione sempre pelo canto, nunca pela lateral.</small></div>
+      <div class="erro"><div class="palco"><img src="marca/logo-principal.png" alt="" style="transform:rotate(-14deg);width:86%"></div><small><b>Girar</b>O logo fica sempre na horizontal.</small></div>
+      <div class="erro"><div class="palco"><img src="marca/logo-principal.png" alt="" style="filter:hue-rotate(150deg) saturate(1.4);width:86%"></div><small><b>Trocar as cores</b>Só as versões colorida, cacau e branca.</small></div>
+      <div class="erro"><div class="palco"><img src="marca/logo-principal.png" alt="" style="filter:drop-shadow(4px 4px 0 #F5D3DB) drop-shadow(0 0 2px #4B2C26);width:86%"></div><small><b>Sombra, contorno ou brilho</b>Nada de efeitos. Foi a sombra que a Isabela não gostou no logo anterior.</small></div>
+      <div class="erro"><div class="palco" style="background:#B53953"><img src="marca/logo-principal.png" alt="" style="width:86%"></div><small><b>Colorido sobre framboesa</b>Some. Nesse fundo, use a versão branca.</small></div>
+      <div class="erro"><div class="palco poluido"><img src="marca/logo-principal.png" alt="" style="width:86%"></div><small><b>Fundo carregado</b>Estampa ou foto com muitos detalhes atrás do logo.</small></div>
+      <div class="erro"><div class="palco"><div class="falso"><span class="a">Docê</span><span class="b">DOCES CASEIROS</span></div></div><small><b>Redigitar com outra fonte</b>O logo é imagem. Nunca reescreva “Docê” com fonte do Canva.</small></div>
+      <div class="erro"><div class="palco"><img src="data:image/jpeg;base64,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" alt="" style="width:92%;mix-blend-mode:multiply"></div><small><b>Usar versões antigas</b>A versão com sombra rosa e o “Doces / caseiros” antigo saem de circulação.</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Na embalagem</p>
+      <h2>Aplicações</h2>
+    </div>
+    <div class="aplic">
+      <figure>
+        <div class="cena cena-pote"><div class="pote"><img src="marca/selo-redondo.png" alt="Tampa de pote com o selo redondo"></div></div>
+        <figcaption>Tampa de pote ou caixinha com o selo redondo. Adesivo de 5 a 6 cm.</figcaption>
+      </figure>
+      <figure>
+        <div class="cena cena-etiqueta">
+          <div class="etiqueta"><img src="marca/simbolo-coracoes.png" alt=""><div><b>Palha italiana</b><span>Sabor: Ninho</span><span class="val">Validade: __/__</span></div></div>
+        </div>
+        <figcaption>Etiqueta de sabor e validade: símbolo + texto em cacau. Ajuda a cumprir a validade de cada doce.</figcaption>
+      </figure>
+      <figure>
+        <div class="cena cena-sacola"><div class="sacola kraft"><img src="marca/logo-cacau.png" alt="Sacola kraft com o logo em cacau"></div></div>
+        <figcaption>Sacola ou caixa kraft: versão cacau, com carimbo ou adesivo transparente.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Arquivos</p>
+      <h2>Pasta Docs/marca</h2>
+    </div>
+    <div class="arquivos">
+      <div class="arquivo"><span class="thumb" style="background:#FFFFFF"><img src="marca/logo-principal.png" alt=""></span><div><b>logo-principal.png</b><span>colorida, fundo transparente, 1037 × 562 px</span></div></div>
+      <div class="arquivo"><span class="thumb" style="background:#FBEDF0"><img src="marca/logo-reduzida.png" alt=""></span><div><b>logo-reduzida.png · logo-reduzida-branca.png</b><span>sem o descritor</span></div></div>
+      <div class="arquivo"><span class="thumb" style="background:#FFFFFF"><img src="marca/simbolo-coracoes.png" alt=""></span><div><b>simbolo-coracoes.png · simbolo-coracoes-branco.png</b><span>só os corações</span></div></div>
+      <div class="arquivo"><span class="thumb kraft"><img src="marca/logo-cacau.png" alt=""></span><div><b>logo-cacau.png</b><span>uma cor, para kraft e carimbo</span></div></div>
+      <div class="arquivo"><span class="thumb" style="background:#B53953"><img src="marca/logo-branca.png" alt=""></span><div><b>logo-branca.png</b><span>negativa, para fundos escuros</span></div></div>
+      <div class="arquivo"><span class="thumb" style="background:#F5D3DB"><img src="marca/selo-redondo.png" alt=""></span><div><b>selo-redondo.png · selo-coracoes.png</b><span>adesivos, 1200 × 1200 px</span></div></div>
+    </div>
+    <div class="aviso">
+      <b>Falta o arquivo original</b>
+      <span>Estes arquivos foram recortados da imagem do logo que chegou pelo WhatsApp (1600 px). Servem bem para redes sociais, site e adesivos pequenos. Para impressão grande (banner, fachada, caixa personalizada), peça a quem criou o logo o arquivo original em PDF, SVG ou PNG em alta resolução.</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Docê · doces caseiros. Manual da logo, versão 1.0. Cores: documento 05. Redes sociais: documento 08. Site: documento 09.</p>
+  </footer>
+</div>
+
+<script>
+  /* Fora do computador (página publicada), os links entre documentos apontam para as versões publicadas. */
+  if (location.protocol !== "file:") {
+    document.querySelectorAll("a[data-web]").forEach(function (a) { a.href = a.getAttribute("data-web"); a.target = "_top"; });
+  }
+</script>

@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<title>Design System Docê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+<style>
+  /* Conceito: uma vitrine de componentes. A documentação acompanha o tema de quem lê; as amostras ficam sempre na cor real do site (fundo leite), porque o site é só claro. */
+  :root {
+    --bg: #FFF8F5; --surface: #FFFFFF; --fg: #4B2C26; --muted: #7B4B3A; --line: #F1DDE2;
+    --accent: #B53953; --soft: #FBEDF0; --code-bg: #2B1C19; --code-fg: #F7E9E6;
+    --titulo: "Fredoka", "Nunito", system-ui, sans-serif;
+    --texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --soft: #3A2824; --code-bg: #1A110F; color-scheme: dark; }
+    :root:not([data-theme="light"]) .so-claro { display: none; }
+    :root:not([data-theme="light"]) .so-escuro { display: block; }
+  }
+  :root[data-theme="dark"] { --bg: #241816; --surface: #2F201D; --fg: #F7E9E6; --muted: #C9ABA4; --line: #4A3430; --accent: #E48DA3; --soft: #3A2824; --code-bg: #1A110F; color-scheme: dark; }
+  :root[data-theme="dark"] .so-claro { display: none; }
+  :root[data-theme="dark"] .so-escuro { display: block; }
+  .so-escuro { display: none; }
+
+  /* Tokens do site (cópia de marca/tokens.css) */
+  /* ==========================================================================
+   Docê · doces caseiros: tokens de design do site e do painel
+   Fonte única de cores, tipografia, espaçamento e formas.
+   Documentação e exemplos: Docs/09-design-system-site.html
+   Versão 1.0 · 22/11/2026
+   ========================================================================== */
+
+/* Fontes (Google Fonts). Coloque no <head> do site:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+*/
+
+:root {
+  /* ---------- 1. Cores primitivas (a paleta da marca) ---------- */
+  /* Rosas: vêm da letra "Docê" e dos corações em aquarela */
+  --doce-framboesa-700: #8E2B42; /* framboesa escura: hover, pressionado, texto sobre rosa */
+  --doce-framboesa-500: #B53953; /* framboesa: cor do logo, cor principal */
+  --doce-rosa-300:      #D4788F; /* rosa aquarela: corações, ilustração, nunca texto pequeno */
+  --doce-rosa-100:      #F5D3DB; /* rosa algodão-doce: fundos de destaque, chips */
+  --doce-rosa-50:       #FBEDF0; /* rosa névoa: fundos de seção */
+
+  /* Marrons: cacau e chocolate dos doces, batedor do logo */
+  --doce-cacau-800:     #4B2C26; /* cacau: texto principal, rodapé */
+  --doce-chocolate-600: #7B4B3A; /* chocolate ao leite: texto secundário, ícones */
+  --doce-batedor-400:   #9F7377; /* batedor (cor do batedor do logo): bordas, detalhes, texto grande */
+
+  /* Brancos */
+  --doce-branco:        #FFFFFF; /* cartões e superfícies */
+  --doce-leite:         #FFF8F5; /* fundo da página */
+
+  /* Destaque (usar pouco: até 5% da tela) */
+  --doce-doce-de-leite: #C9965F; /* selos, promoções; sempre com texto cacau */
+  --doce-doce-de-leite-100: #F8EBDA;
+  --doce-doce-de-leite-700: #8A5A24;
+
+  /* Neutros quentes (puxados para o marrom, nunca cinza puro) */
+  --doce-neutro-100: #F3ECEA;
+  --doce-neutro-200: #EDE6E4;
+  --doce-neutro-300: #D9CCC8;
+  --doce-neutro-600: #7A6662;
+  --doce-neutro-700: #5E4F4C;
+
+  /* Estados (não fazem parte da marca, só da interface) */
+  --doce-verde-700: #2F6B4F;  --doce-verde-100: #E6F0EA;
+  --doce-erro-700:  #B42318;  --doce-erro-100:  #FBE7E4;
+
+  /* ---------- 2. Tokens semânticos (use estes nos componentes) ---------- */
+  --cor-fundo:            var(--doce-leite);
+  --cor-fundo-destaque:   var(--doce-rosa-50);
+  --cor-superficie:       var(--doce-branco);
+  --cor-texto:            var(--doce-cacau-800);
+  --cor-texto-suave:      var(--doce-chocolate-600);
+  --cor-texto-desativado: var(--doce-neutro-600);
+  --cor-titulo:           var(--doce-cacau-800);
+  --cor-marca:            var(--doce-framboesa-500);
+  --cor-marca-forte:      var(--doce-framboesa-700);
+  --cor-marca-suave:      var(--doce-rosa-100);
+  --cor-borda:            var(--doce-rosa-100);
+  --cor-borda-forte:      var(--doce-batedor-400);
+  --cor-foco:             var(--doce-framboesa-500);
+
+  --cor-acao:             var(--doce-framboesa-500); /* botão principal */
+  --cor-acao-hover:       var(--doce-framboesa-700);
+  --cor-acao-texto:       var(--doce-branco);
+
+  --cor-sucesso:       var(--doce-verde-700);         --cor-sucesso-fundo: var(--doce-verde-100);
+  --cor-aviso:         var(--doce-doce-de-leite-700); --cor-aviso-fundo:   var(--doce-doce-de-leite-100);
+  --cor-erro:          var(--doce-erro-700);          --cor-erro-fundo:    var(--doce-erro-100);
+  --cor-info:          var(--doce-framboesa-700);     --cor-info-fundo:    var(--doce-rosa-50);
+
+  /* ---------- 3. Tipografia ---------- */
+  --fonte-titulo: "Fredoka", "Nunito", system-ui, sans-serif;     /* títulos, preços, botões grandes */
+  --fonte-texto:  "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; /* todo o resto */
+  --fonte-afeto:  "Sacramento", "Segoe Script", cursive;           /* 1 a 4 palavras afetivas, nunca frase longa */
+
+  /* Escala (celular primeiro; telas >= 960px usam os valores --lg) */
+  --texto-display: 2.25rem;  --texto-display-lg: 3rem;     /* 36 / 48 */
+  --texto-h1:      1.75rem;  --texto-h1-lg:      2.25rem;  /* 28 / 36 */
+  --texto-h2:      1.375rem; --texto-h2-lg:      1.75rem;  /* 22 / 28 */
+  --texto-h3:      1.125rem; --texto-h3-lg:      1.25rem;  /* 18 / 20 */
+  --texto-corpo:   1rem;                                   /* 16, nunca menor no celular */
+  --texto-pequeno: .875rem;                                /* 14 */
+  --texto-legenda: .75rem;                                 /* 12, só rótulos em caixa alta */
+  --entrelinha-titulo: 1.15;
+  --entrelinha-texto:  1.6;
+  --peso-normal: 400; --peso-medio: 600; --peso-forte: 800;
+  --espacamento-rotulo: .08em;
+
+  /* ---------- 4. Espaçamento (base 4px) ---------- */
+  --esp-1: 4px;  --esp-2: 8px;  --esp-3: 12px; --esp-4: 16px;
+  --esp-5: 24px; --esp-6: 32px; --esp-7: 48px; --esp-8: 64px;
+
+  /* ---------- 5. Formas ---------- */
+  --raio-p: 8px;      /* campos, chips quadrados */
+  --raio-m: 14px;     /* cartões */
+  --raio-g: 24px;     /* blocos de destaque, modais */
+  --raio-pilula: 999px; /* botões, chips de status */
+  --borda: 1px solid var(--cor-borda);
+
+  /* Sombras quentes (cacau transparente, nunca preto) */
+  --sombra-1: 0 1px 2px rgb(75 44 38 / .06), 0 2px 8px rgb(75 44 38 / .06);
+  --sombra-2: 0 4px 12px rgb(75 44 38 / .08), 0 12px 32px rgb(75 44 38 / .08);
+  --anel-foco: 0 0 0 3px var(--doce-leite), 0 0 0 5px var(--cor-foco);
+
+  /* ---------- 6. Layout ---------- */
+  --largura-max: 1120px;
+  --largura-texto: 65ch;
+  --margem-lateral: 16px;   /* 24px a partir de 600px, 32px a partir de 960px */
+  --alvo-toque: 44px;       /* altura mínima de qualquer botão ou item clicável */
+  --duracao: 160ms;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Pontos de quebra: 600px (tablet) e 960px (computador). */
+@media (min-width: 600px) { :root { --margem-lateral: 24px; } }
+@media (min-width: 960px) { :root { --margem-lateral: 32px; } }
+
+
+  * { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--texto); font-size: 16px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 64px;
+  }
+  table { font: inherit; color: inherit; border-collapse: collapse; }
+  .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 64px; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding-left: 1.2em; }
+  .lead { color: var(--muted); max-width: 64ch; }
+  .rotulo { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  section { display: grid; gap: 22px; }
+  .sec-head { display: grid; gap: 6px; }
+  .sub { display: grid; gap: 12px; }
+  .nota { font-size: .86rem; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .84em; background: var(--soft); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: .82rem; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .ic { width: 1.15em; height: 1.15em; flex: 0 0 auto; vertical-align: -.2em; }
+
+  header.topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  header.topo h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--accent); }
+  header.topo .marca img { width: clamp(140px, 24vw, 220px); }
+  header.topo .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .doc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .doc-nav a { font-size: .85rem; font-weight: 700; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; background: var(--surface); }
+  .doc-nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .indice { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; }
+  .indice a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+  .principios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .principio { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .principio b { font-family: var(--titulo); font-weight: 600; font-size: 1.05rem; line-height: 1.2; }
+  .principio p { font-size: .88rem; color: var(--muted); }
+  .principio small { font-size: .72rem; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+
+  /* Cores */
+  .primitivas { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .prim { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: grid; min-width: 0; }
+  .prim i { display: block; height: 56px; }
+  .prim span { padding: 8px 10px; font-size: .74rem; font-family: var(--mono); display: grid; gap: 1px; overflow-wrap: anywhere; }
+  .prim span b { font-family: var(--texto); font-size: .82rem; }
+  .tabela-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  table.tok { width: 100%; min-width: 640px; font-size: .88rem; }
+  table.tok th, table.tok td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.tok th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.tok tr:last-child td { border-bottom: 0; }
+  table.tok td:first-child { font-family: var(--mono); font-size: .8rem; white-space: nowrap; }
+  .pt { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); vertical-align: -3px; margin-right: 8px; }
+
+  /* Tipografia */
+  .escala { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--cor-fundo); color: var(--cor-texto); }
+  .escala > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--cor-borda); }
+  .escala > div:last-child { border-bottom: 0; }
+  .escala small { font-family: var(--mono); font-size: .72rem; color: var(--cor-texto-suave); line-height: 1.4; }
+  .escala .amostra { min-width: 0; overflow-wrap: anywhere; }
+
+  /* Espaço, raio, sombra */
+  .medidas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .medida { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .barras { display: grid; gap: 6px; }
+  .barras div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; align-items: center; font-family: var(--mono); font-size: .74rem; }
+  .barras i { display: block; height: 10px; background: var(--doce-rosa-300); border-radius: 3px; }
+  .raios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .raios div { display: grid; gap: 4px; justify-items: center; font-family: var(--mono); font-size: .7rem; }
+  .raios i { width: 100%; max-width: 56px; aspect-ratio: 1; background: var(--doce-rosa-100); border: 2px solid var(--doce-framboesa-500); }
+  .sombras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: var(--cor-fundo); border-radius: 12px; padding: 14px; }
+  .sombras div { background: #FFFFFF; border-radius: 12px; height: 64px; display: grid; place-items: center; font-family: var(--mono); font-size: .72rem; color: var(--doce-cacau-800); }
+
+  /* Vitrine: sempre nas cores reais do site */
+  .vitrine { background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-texto); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 18px; min-width: 0; }
+  .vitrine .rot { font-size: var(--texto-legenda); font-weight: 800; letter-spacing: var(--espacamento-rotulo); text-transform: uppercase; color: var(--cor-texto-suave); }
+  .linha { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .comp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .comp .regras { display: grid; gap: 8px; font-size: .92rem; }
+  .comp .regras li { color: var(--muted); }
+  .comp .regras li b { color: var(--fg); }
+
+  /* ===== Componentes do site (usam só tokens semânticos) ===== */
+  .btn { font-family: var(--fonte-texto); font-weight: var(--peso-forte); font-size: var(--texto-corpo); min-height: var(--alvo-toque); padding: 0 var(--esp-5); border-radius: var(--raio-pilula); border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2); cursor: pointer; text-decoration: none; transition: background var(--duracao) var(--curva), color var(--duracao) var(--curva), border-color var(--duracao) var(--curva); }
+  .btn:focus-visible { outline: none; box-shadow: var(--anel-foco); }
+  .btn-primario { background: var(--cor-acao); color: var(--cor-acao-texto); }
+  .btn-primario:hover { background: var(--cor-acao-hover); }
+  .btn-secundario { background: transparent; color: var(--cor-marca); border-color: var(--cor-marca); }
+  .btn-secundario:hover { background: var(--cor-fundo-destaque); color: var(--cor-marca-forte); border-color: var(--cor-marca-forte); }
+  .btn-texto { background: transparent; color: var(--cor-marca); padding: 0 var(--esp-3); }
+  .btn-texto:hover { color: var(--cor-marca-forte); text-decoration: underline; }
+  .btn-grande { min-height: 52px; font-size: 1.0625rem; padding: 0 var(--esp-6); }
+  .btn-bloco { width: 100%; }
+  .btn[disabled] { background: var(--doce-neutro-200); color: var(--cor-texto-desativado); border-color: transparent; cursor: not-allowed; }
+  .btn.foco-demo { box-shadow: var(--anel-foco); }
+
+  .selo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--texto-pequeno); font-weight: var(--peso-forte); line-height: 1; padding: 6px 12px; border-radius: var(--raio-pilula); white-space: nowrap; }
+  .selo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .selo-pronta { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+  .selo-encomenda { background: var(--cor-aviso-fundo); color: var(--cor-aviso); }
+  .selo-esgotado { background: var(--doce-neutro-200); color: var(--doce-neutro-700); }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: var(--texto-pequeno); font-weight: var(--peso-medio); color: var(--cor-texto-suave); }
+  .tag .ic { color: var(--doce-batedor-400); }
+  .etq { display: inline-block; font-size: var(--texto-legenda); font-weight: var(--peso-forte); letter-spacing: var(--espacamento-rotulo); text-transform: uppercase; padding: 4px 10px; border-radius: var(--raio-p); }
+  .etq-novidade { background: var(--doce-doce-de-leite); color: var(--doce-cacau-800); }
+  .etq-sazonal { background: var(--cor-marca-suave); color: var(--cor-marca-forte); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-4); }
+  .card { background: var(--cor-superficie); border-radius: var(--raio-m); box-shadow: var(--sombra-1); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+  .card .foto { aspect-ratio: 4 / 3; max-width: 100%; position: relative; background-color: #F3E3DA;
+    background-image: radial-gradient(circle, rgb(255 255 255 / .55) 1.2px, transparent 1.6px), linear-gradient(#7B4B3A, #7B4B3A), linear-gradient(#8A5A47, #8A5A47), linear-gradient(#6E4334, #6E4334), radial-gradient(ellipse at 50% 62%, #FFFFFF 0 44%, transparent 45%), linear-gradient(160deg, #FBEDF0, #EBD5CB);
+    background-size: 9px 9px, 20% 22%, 20% 22%, 20% 22%, 100% 100%, 100% 100%;
+    background-position: 0 0, 32% 50%, 58% 46%, 46% 72%, 0 0, 0 0;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat; }
+  .card .foto.uva { background-image: radial-gradient(circle, rgb(255 255 255 / .35) 1px, transparent 1.4px), radial-gradient(circle at 38% 52%, #4B2C26 0 9%, transparent 9.5%), radial-gradient(circle at 56% 48%, #5A342C 0 9%, transparent 9.5%), radial-gradient(circle at 47% 66%, #4B2C26 0 9%, transparent 9.5%), radial-gradient(ellipse at 50% 62%, #FFFFFF 0 44%, transparent 45%), linear-gradient(160deg, #FBEDF0, #E6D2E0); background-size: 11px 11px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%; background-position: 0 0; }
+  .card .foto.esgotado { filter: grayscale(.7) opacity(.75); }
+  .card .foto .selo, .card .foto .etq { position: absolute; left: var(--esp-3); top: var(--esp-3); }
+  .card .foto .ph { position: absolute; right: 8px; bottom: 8px; font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgb(255 255 255 / .85); color: #7B4B3A; border-radius: 99px; padding: 1px 7px; }
+  .card .corpo { padding: var(--esp-4); display: grid; gap: var(--esp-3); align-content: start; }
+  .card h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; font-size: var(--texto-h3); line-height: var(--entrelinha-titulo); color: var(--cor-titulo); }
+  .card .desc { font-size: var(--texto-pequeno); color: var(--cor-texto-suave); line-height: 1.5; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); }
+  .card .rodape-card { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); flex-wrap: wrap; margin-top: auto; }
+  .preco { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.375rem; color: var(--cor-marca); line-height: 1; font-variant-numeric: tabular-nums; }
+  .preco small { font-family: var(--fonte-texto); font-size: var(--texto-pequeno); font-weight: var(--peso-medio); color: var(--cor-texto-suave); }
+  .card .acoes { display: grid; gap: var(--esp-2); }
+
+  .qtd { display: inline-flex; align-items: center; border: 1.5px solid var(--cor-borda-forte); border-radius: var(--raio-pilula); height: var(--alvo-toque); background: var(--cor-superficie); }
+  .qtd button { font: inherit; width: var(--alvo-toque); height: 100%; border: 0; background: transparent; color: var(--cor-marca); cursor: pointer; border-radius: var(--raio-pilula); display: grid; place-items: center; }
+  .qtd button:focus-visible { outline: none; box-shadow: var(--anel-foco); }
+  .qtd output { min-width: 2.2ch; text-align: center; font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; }
+
+  /* Cabeçalho do site */
+  .site-header { background: var(--cor-superficie); border-radius: var(--raio-m); box-shadow: var(--sombra-1); padding: var(--esp-2) var(--esp-4); display: flex; align-items: center; gap: var(--esp-4); }
+  .site-header img { height: 88px; width: auto; }
+  .site-header .logo-p { display: none; height: 56px; }
+  .site-header nav { display: flex; gap: var(--esp-5); margin-left: auto; font-weight: var(--peso-medio); }
+  .site-header nav a { color: var(--cor-texto); text-decoration: none; }
+  .site-header nav a[aria-current] { color: var(--cor-marca); box-shadow: inset 0 -2px 0 var(--cor-marca); }
+  .site-header .menu { display: none; margin-left: auto; width: var(--alvo-toque); height: var(--alvo-toque); border-radius: var(--raio-pilula); place-items: center; color: var(--cor-texto); }
+  .hero-site { background: var(--cor-fundo-destaque); border-radius: var(--raio-g); padding: var(--esp-6) var(--esp-5); display: grid; gap: var(--esp-3); justify-items: start; position: relative; overflow: hidden; }
+  .hero-site .afeto { font-family: var(--fonte-afeto); font-size: 2.6rem; line-height: 1; color: var(--cor-marca); }
+  .hero-site h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; font-size: var(--texto-display); line-height: var(--entrelinha-titulo); color: var(--cor-titulo); max-width: 16ch; }
+  .hero-site p { max-width: 44ch; color: var(--cor-texto-suave); }
+  .hero-site img.coracoes { position: absolute; right: -24px; bottom: -30px; width: 200px; opacity: .25; }
+  .barra-fixa { background: var(--cor-superficie); box-shadow: 0 -4px 20px rgb(75 44 38 / .10); border-radius: var(--raio-m) var(--raio-m) 0 0; padding: var(--esp-3) var(--esp-4); display: flex; align-items: center; gap: var(--esp-3); }
+  .barra-fixa .resumo { display: grid; line-height: 1.25; font-size: var(--texto-pequeno); color: var(--cor-texto-suave); }
+  .barra-fixa .resumo b { font-size: var(--texto-corpo); color: var(--cor-texto); }
+  .barra-fixa .btn { margin-left: auto; }
+  .site-footer { background: var(--doce-cacau-800); color: var(--doce-rosa-100); border-radius: var(--raio-m); padding: var(--esp-6) var(--esp-5); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--esp-5); align-items: center; font-size: var(--texto-pequeno); }
+  .site-footer img { width: 150px; }
+  .site-footer b { color: var(--doce-branco); display: block; font-size: var(--texto-corpo); }
+
+  /* Painel */
+  .campo { display: grid; gap: 6px; min-width: 0; }
+  .campo label { font-weight: var(--peso-forte); font-size: var(--texto-pequeno); color: var(--cor-texto); }
+  .campo input, .campo select { font: inherit; font-size: var(--texto-corpo); color: var(--cor-texto); background: var(--cor-superficie); border: 1.5px solid var(--cor-borda-forte); border-radius: var(--raio-p); min-height: var(--alvo-toque); padding: 0 var(--esp-3); width: 100%; }
+  .campo input::placeholder { color: var(--cor-texto-desativado); }
+  .campo input:focus-visible, .campo select:focus-visible { outline: none; border-color: var(--cor-foco); box-shadow: 0 0 0 3px var(--cor-marca-suave); }
+  .campo .ajuda { font-size: var(--texto-pequeno); color: var(--cor-texto-suave); }
+  .campo.erro input { border-color: var(--cor-erro); }
+  .campo.erro .ajuda { color: var(--cor-erro); font-weight: var(--peso-medio); display: flex; gap: 6px; align-items: center; }
+  .form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-4); }
+
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--texto-pequeno); font-weight: var(--peso-forte); padding: 5px 12px; border-radius: var(--raio-pilula); white-space: nowrap; }
+  .st-recebida { background: var(--cor-info-fundo); color: var(--cor-info); }
+  .st-confirmada { background: var(--doce-neutro-100); color: var(--doce-chocolate-600); }
+  .st-producao { background: var(--cor-aviso-fundo); color: var(--cor-aviso); }
+  .st-pronta { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+  .st-retirada { background: var(--doce-neutro-200); color: var(--doce-neutro-700); }
+  .st-cancelada { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+
+  .alerta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--esp-3); align-items: start; padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-m); font-size: var(--texto-pequeno); }
+  .alerta b { display: block; font-size: var(--texto-corpo); }
+  .alerta .ic { width: 22px; height: 22px; margin-top: 2px; }
+  .alerta a { font-weight: var(--peso-forte); color: inherit; white-space: nowrap; }
+  .al-aviso { background: var(--cor-aviso-fundo); color: var(--cor-aviso); }
+  .al-sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+  .al-erro { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+  .al-aviso b, .al-sucesso b, .al-erro b { color: var(--cor-texto); }
+  .toast { justify-self: start; display: inline-flex; align-items: center; gap: var(--esp-3); background: var(--doce-cacau-800); color: var(--doce-branco); border-radius: var(--raio-m); padding: var(--esp-3) var(--esp-4); box-shadow: var(--sombra-2); font-weight: var(--peso-medio); font-size: var(--texto-pequeno); }
+  .toast .ic { color: #8CC7A6; }
+  .toast a { color: var(--doce-rosa-100); font-weight: var(--peso-forte); }
+
+  .lista-enc { background: var(--cor-superficie); border-radius: var(--raio-m); box-shadow: var(--sombra-1); overflow-x: auto; }
+  .lista-enc table { width: 100%; min-width: 620px; font-size: var(--texto-pequeno); }
+  .lista-enc th, .lista-enc td { text-align: left; padding: var(--esp-3) var(--esp-4); border-bottom: 1px solid var(--cor-borda); }
+  .lista-enc th { font-size: var(--texto-legenda); letter-spacing: var(--espacamento-rotulo); text-transform: uppercase; color: var(--cor-texto-suave); font-weight: var(--peso-forte); }
+  .lista-enc tr:last-child td { border-bottom: 0; }
+  .lista-enc td.valor { font-variant-numeric: tabular-nums; font-weight: var(--peso-forte); }
+  .lista-enc td small { display: block; color: var(--cor-texto-suave); }
+  .vazio { background: var(--cor-superficie); border: 1.5px dashed var(--cor-borda-forte); border-radius: var(--raio-g); padding: var(--esp-6) var(--esp-5); display: grid; justify-items: center; gap: var(--esp-3); text-align: center; }
+  .vazio img { width: 64px; }
+  .vazio b { font-family: var(--fonte-titulo); font-weight: 600; font-size: var(--texto-h3); }
+  .vazio p { color: var(--cor-texto-suave); max-width: 36ch; font-size: var(--texto-pequeno); }
+
+  .icones { display: flex; flex-wrap: wrap; gap: 14px; }
+  .icones figure { margin: 0; display: grid; gap: 4px; justify-items: center; font-size: .7rem; font-family: var(--mono); color: var(--cor-texto-suave); width: 84px; text-align: center; }
+  .icones .ic { width: 28px; height: 28px; color: var(--cor-marca); }
+
+  .grid-demo { display: grid; gap: 12px; }
+  .grid-demo div { display: grid; gap: 6px; }
+  .grid-demo .cols { display: grid; gap: 6px; }
+  .grid-demo .cols i { height: 36px; background: var(--doce-rosa-100); border-radius: 6px; display: block; }
+  .grid-demo small { font-size: .78rem; color: var(--cor-texto-suave); font-family: var(--mono); }
+
+  .check { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+  .check li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: .94rem; }
+  .check li .ic { color: var(--accent); margin-top: 3px; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: .88rem; display: grid; gap: 6px; }
+
+  @media (max-width: 900px) {
+    .principios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .comp, .medidas { grid-template-columns: minmax(0, 1fr); }
+    .site-footer { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    header.topo { grid-template-columns: minmax(0, 1fr); }
+    header.topo .marca { order: -1; }
+    .principios, .cards, .form, .check { grid-template-columns: minmax(0, 1fr); }
+    .escala > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .site-header nav { display: none; }
+    .site-header .menu { display: grid; }
+    .site-header .logo-g { display: none; }
+    .site-header .logo-p { display: block; }
+    .vitrine { padding: 16px; }
+    .barra-fixa { flex-wrap: wrap; }
+    .barra-fixa .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <p class="rotulo">Identidade visual · documento 09</p>
+      <h1>Design system do site</h1>
+      <p class="lead">As regras e os componentes para construir o cardápio digital e o painel da Docê com a mesma cara da marca. Cores, letras, espaços e peças de interface prontas, todas ligadas ao arquivo <code>marca/tokens.css</code>.</p>
+      <div class="meta"><span>Versão 1.0 · 22/11/2026</span><span>Base: escopo 02 e paleta 05</span></div>
+      <nav class="doc-nav" aria-label="Documentos da identidade">
+        <a href="index.html">← Identidade</a>
+        <a href="05-paleta-de-cores.html">Paleta</a>
+        <a href="07-manual-da-logo.html">Manual da logo</a>
+        <a href="08-identidade-redes-sociais.html">Redes sociais</a>
+        <a href="09-design-system-site.html" aria-current="page">Design system do site</a>
+      </nav>
+    </div>
+    <div class="marca">
+      <img class="so-claro" src="marca/logo-principal.png" alt="Logo Docê, doces caseiros">
+      <img class="so-escuro" src="marca/logo-branca.png" alt="Logo Docê, doces caseiros, versão branca">
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Nesta página">
+    <a href="#principios">Princípios</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#medidas">Espaço e forma</a><a href="#icones">Ícones</a><a href="#botoes">Botões</a><a href="#selos">Selos</a><a href="#produto">Card de produto</a><a href="#estrutura">Estrutura do site</a><a href="#whatsapp">Mensagem do WhatsApp</a><a href="#painel">Painel</a><a href="#layout">Layout</a><a href="#acessibilidade">Acessibilidade</a>
+  </nav>
+
+  <section id="principios">
+    <div class="sec-head">
+      <p class="rotulo">Princípios</p>
+      <h2>Quatro regras antes de qualquer tela</h2>
+    </div>
+    <div class="principios">
+      <div class="principio"><small>A5</small><b>Celular primeiro</b><p>As sócias e os clientes usam o celular. Toda tela nasce com 360 px de largura e cresce depois.</p></div>
+      <div class="principio"><small>A4 · PUB-02</small><b>Preço sempre à vista</b><p>Preço, rendimento e validade aparecem no card, sem clique. É a dúvida que hoje vira mensagem.</p></div>
+      <div class="principio"><small>D01 · PUB-05</small><b>Um só caminho de compra</b><p>O botão principal de toda página leva ao WhatsApp com a mensagem pronta. Não existe carrinho nem checkout.</p></div>
+      <div class="principio"><small>Paleta 05</small><b>Marca no detalhe</b><p>Fundo leite, texto cacau, framboesa só onde se clica ou se lê o preço. A foto do doce é a cor mais forte da tela.</p></div>
+    </div>
+  </section>
+
+  <section id="cores">
+    <div class="sec-head">
+      <p class="rotulo">Cores</p>
+      <h2>Primitivas e tokens semânticos</h2>
+      <p class="lead">As primitivas são a paleta da marca. Os componentes usam só os tokens semânticos (<code>--cor-*</code>). Se um dia a cor de um botão mudar, muda num lugar só.</p>
+    </div>
+    <div class="primitivas">
+      <div class="prim"><i style="background:#B53953"></i><span><b>framboesa-500</b>#B53953</span></div>
+      <div class="prim"><i style="background:#8E2B42"></i><span><b>framboesa-700</b>#8E2B42</span></div>
+      <div class="prim"><i style="background:#D4788F"></i><span><b>rosa-300</b>#D4788F</span></div>
+      <div class="prim"><i style="background:#F5D3DB"></i><span><b>rosa-100</b>#F5D3DB</span></div>
+      <div class="prim"><i style="background:#FBEDF0"></i><span><b>rosa-50</b>#FBEDF0</span></div>
+      <div class="prim"><i style="background:#4B2C26"></i><span><b>cacau-800</b>#4B2C26</span></div>
+      <div class="prim"><i style="background:#7B4B3A"></i><span><b>chocolate-600</b>#7B4B3A</span></div>
+      <div class="prim"><i style="background:#9F7377"></i><span><b>batedor-400</b>#9F7377</span></div>
+      <div class="prim"><i style="background:#FFF8F5"></i><span><b>leite</b>#FFF8F5</span></div>
+      <div class="prim"><i style="background:#FFFFFF"></i><span><b>branco</b>#FFFFFF</span></div>
+      <div class="prim"><i style="background:#C9965F"></i><span><b>doce-de-leite</b>#C9965F</span></div>
+      <div class="prim"><i style="background:#7A6662"></i><span><b>neutro-600</b>#7A6662</span></div>
+    </div>
+    <div class="tabela-wrap">
+      <table class="tok">
+        <thead><tr><th>Token</th><th>Valor</th><th>Onde usar</th><th>Contraste</th></tr></thead>
+        <tbody>
+          <tr><td>--cor-fundo</td><td><span class="pt" style="background:#FFF8F5"></span>leite</td><td>Fundo de todas as páginas</td><td>base</td></tr>
+          <tr><td>--cor-fundo-destaque</td><td><span class="pt" style="background:#FBEDF0"></span>rosa-50</td><td>Faixa de destaque, hero, seção sazonal</td><td>base</td></tr>
+          <tr><td>--cor-superficie</td><td><span class="pt" style="background:#FFFFFF"></span>branco</td><td>Cards, cabeçalho, campos</td><td>base</td></tr>
+          <tr><td>--cor-texto</td><td><span class="pt" style="background:#4B2C26"></span>cacau-800</td><td>Todo texto e títulos</td><td>11,9 no leite</td></tr>
+          <tr><td>--cor-texto-suave</td><td><span class="pt" style="background:#7B4B3A"></span>chocolate-600</td><td>Descrição, legenda, rótulo</td><td>6,9 no leite</td></tr>
+          <tr><td>--cor-marca</td><td><span class="pt" style="background:#B53953"></span>framboesa-500</td><td>Preço, link, item ativo, contorno do botão secundário</td><td>5,4 no leite</td></tr>
+          <tr><td>--cor-acao / -hover</td><td><span class="pt" style="background:#B53953"></span>framboesa-500 → 700</td><td>Fundo do botão principal (texto branco)</td><td>5,7 / 8,2</td></tr>
+          <tr><td>--cor-marca-suave</td><td><span class="pt" style="background:#F5D3DB"></span>rosa-100</td><td>Fundo de etiqueta, halo de foco em campo</td><td>só fundo</td></tr>
+          <tr><td>--cor-borda / -forte</td><td><span class="pt" style="background:#F5D3DB"></span>rosa-100 · <span class="pt" style="background:#9F7377"></span>batedor-400</td><td>Divisórias / borda de campo e seletor</td><td>forte: 3,9 (borda de controle, mínimo 3)</td></tr>
+          <tr><td>--cor-sucesso</td><td><span class="pt" style="background:#2F6B4F"></span>#2F6B4F em #E6F0EA</td><td>Pronta entrega, pedido pronto, salvo</td><td>5,4</td></tr>
+          <tr><td>--cor-aviso</td><td><span class="pt" style="background:#8A5A24"></span>#8A5A24 em #F8EBDA</td><td>Só por encomenda, em produção, estoque baixo</td><td>5,0</td></tr>
+          <tr><td>--cor-erro</td><td><span class="pt" style="background:#B42318"></span>#B42318 em #FBE7E4</td><td>Erro de campo, cancelada. Sempre com ícone, porque é parecido com a framboesa</td><td>5,5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">O site tem só tema claro: a marca é leite, rosa e cacau. Um tema escuro pode vir depois, para o painel, trocando apenas os tokens semânticos.</p>
+  </section>
+
+  <section id="tipografia">
+    <div class="sec-head">
+      <p class="rotulo">Tipografia</p>
+      <h2>Fredoka para títulos, Nunito para o resto</h2>
+      <p class="lead">Fredoka é arredondada como o “doces caseiros” do logo. Nunito é fácil de ler em tela pequena. Sacramento aparece só como toque afetivo, uma palavra por tela, nunca em botão nem em informação.</p>
+    </div>
+    <div class="escala">
+      <div><small>display<br>36 → 48 px · Fredoka 600</small><span class="amostra" style="font-family:var(--fonte-titulo);font-weight:600;font-size:clamp(2.25rem,5vw,3rem);line-height:1.1">Doces feitos pra cê</span></div>
+      <div><small>h1<br>28 → 36 px · Fredoka 600</small><span class="amostra" style="font-family:var(--fonte-titulo);font-weight:600;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.15">Cardápio</span></div>
+      <div><small>h2<br>22 → 28 px · Fredoka 600</small><span class="amostra" style="font-family:var(--fonte-titulo);font-weight:600;font-size:clamp(1.375rem,3vw,1.75rem);line-height:1.15">Pronta entrega</span></div>
+      <div><small>h3<br>18 → 20 px · Fredoka 600</small><span class="amostra" style="font-family:var(--fonte-titulo);font-weight:600;font-size:1.25rem">Bombom de uva</span></div>
+      <div><small>corpo<br>16 px / 1,6 · Nunito 400</small><span class="amostra">Feito na hora da sua encomenda, para chegar fresquinho na sua mesa. Dura até 3 dias.</span></div>
+      <div><small>pequeno<br>14 px · Nunito 600</small><span class="amostra" style="font-size:.875rem;font-weight:600;color:var(--cor-texto-suave)">Retirada combinada pelo WhatsApp</span></div>
+      <div><small>legenda<br>12 px · Nunito 800 · caixa alta</small><span class="amostra" style="font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cor-texto-suave)">Validade</span></div>
+      <div><small>afeto<br>36 px+ · Sacramento</small><span class="amostra" style="font-family:var(--fonte-afeto);font-size:2.6rem;line-height:1;color:var(--cor-marca)">tem hoje!</span></div>
+    </div>
+  </section>
+
+  <section id="medidas">
+    <div class="sec-head">
+      <p class="rotulo">Espaço e forma</p>
+      <h2>Espaçamento, cantos e sombras</h2>
+    </div>
+    <div class="medidas">
+      <div class="medida">
+        <h3>Espaçamento (base 4)</h3>
+        <div class="barras">
+          <div>esp-1 4<i style="width:4px"></i></div><div>esp-2 8<i style="width:8px"></i></div><div>esp-3 12<i style="width:12px"></i></div><div>esp-4 16<i style="width:16px"></i></div>
+          <div>esp-5 24<i style="width:24px"></i></div><div>esp-6 32<i style="width:32px"></i></div><div>esp-7 48<i style="width:48px"></i></div><div>esp-8 64<i style="width:64px"></i></div>
+        </div>
+        <p class="nota">16 dentro de card, 24 entre cards, 48 entre seções no celular e 64 no computador.</p>
+      </div>
+      <div class="medida">
+        <h3>Cantos arredondados</h3>
+        <div class="raios">
+          <div><i style="border-radius:8px"></i>raio-p 8</div><div><i style="border-radius:14px"></i>raio-m 14</div><div><i style="border-radius:24px"></i>raio-g 24</div><div><i style="border-radius:999px"></i>pílula</div>
+        </div>
+        <p class="nota">Campos 8, cards 14, blocos de destaque 24, botões e selos em pílula. Cantos macios, como o “doces caseiros” do logo.</p>
+      </div>
+      <div class="medida">
+        <h3>Sombras quentes</h3>
+        <div class="sombras"><div style="box-shadow:var(--sombra-1)">sombra-1</div><div style="box-shadow:var(--sombra-2)">sombra-2</div></div>
+        <p class="nota">Feitas com cacau transparente, nunca preto. sombra-1 para cards, sombra-2 para toast e menus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="icones">
+    <div class="sec-head">
+      <p class="rotulo">Ícones</p>
+      <h2>Lucide, traço fino e arredondado</h2>
+      <p class="lead">Biblioteca gratuita <a href="https://lucide.dev" style="color:var(--accent)">lucide.dev</a> (licença ISC), traço 1,75, tamanho 20 ou 24 px. As pontas arredondadas combinam com a Fredoka. Ícone sempre acompanha texto, nunca substitui.</p>
+    </div>
+    <div class="vitrine">
+      <div class="icones">
+        <figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>pedir</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>rendimento</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>validade</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 10h18V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7" /> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21.29 14.7a2.43 2.43 0 0 0-2.65-.52c-.3.12-.57.3-.8.53l-.34.34-.35-.34a2.43 2.43 0 0 0-2.65-.53c-.3.12-.56.3-.79.53-.95.94-1 2.53.2 3.74L17.5 22l3.6-3.55c1.2-1.21 1.14-2.8.19-3.74Z" /> </svg>encomenda</figure>
+        <figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </svg>pronta entrega</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /> </svg>cardápio</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <rect x="3" y="8" width="18" height="4" rx="1" /> <path d="M12 8v13" /> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /> </svg>datas</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /> <path d="M6 17h12" /> </svg>produção</figure>
+        <figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>aviso</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg>sucesso</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg>buscar</figure><figure><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg>menu</figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="botoes">
+    <div class="sec-head">
+      <p class="rotulo">Componente</p>
+      <h2>Botões</h2>
+    </div>
+    <div class="comp">
+      <div class="vitrine">
+        <span class="rot">Hierarquia</span>
+        <div class="linha">
+          <button class="btn btn-primario" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>Pedir pelo WhatsApp</button>
+          <button class="btn btn-secundario" type="button">Ver ingredientes</button>
+          <button class="btn btn-texto" type="button">Ver cardápio</button>
+        </div>
+        <span class="rot">Estados</span>
+        <div class="linha">
+          <button class="btn btn-primario foco-demo" type="button">Com foco</button>
+          <button class="btn btn-primario" type="button" disabled>Esgotado</button>
+        </div>
+        <span class="rot">Grande, largura total (celular)</span>
+        <button class="btn btn-primario btn-grande btn-bloco" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>Enviar pedido pelo WhatsApp</button>
+      </div>
+      <ul class="regras">
+        <li><b>Primário (framboesa):</b> só um por área visível. No site, é sempre o pedido pelo WhatsApp. No painel, a ação principal da tela (“Salvar encomenda”).</li>
+        <li><b>Secundário (contorno):</b> ações de apoio, como ver detalhes ou filtrar.</li>
+        <li><b>Texto:</b> navegação e ações discretas.</li>
+        <li><b>Altura mínima 44 px</b> e texto de 16 px. Rótulo diz o que acontece: “Pedir pelo WhatsApp”, não “Clique aqui”.</li>
+        <li><b>Não usar o verde do WhatsApp.</b> O ícone de conversa e o texto já dizem para onde o botão leva. O verde brigaria com a paleta.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="selos">
+    <div class="sec-head">
+      <p class="rotulo">Componente</p>
+      <h2>Selos de disponibilidade e etiquetas</h2>
+      <p class="lead">Cada produto mostra um selo de disponibilidade (PUB-03) e as informações de rendimento e validade (PUB-02, PUB-04).</p>
+    </div>
+    <div class="comp">
+      <div class="vitrine">
+        <span class="rot">Disponibilidade (um por produto)</span>
+        <div class="linha"><span class="selo selo-pronta">Pronta entrega</span><span class="selo selo-encomenda">Só por encomenda</span><span class="selo selo-esgotado">Esgotado</span></div>
+        <span class="rot">Informações</span>
+        <div class="linha"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>Serve 8 pessoas</span><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Validade 3 dias</span><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </svg>Peça com [prazo]</span></div>
+        <span class="rot">Etiquetas de destaque (no máximo uma)</span>
+        <div class="linha"><span class="etq etq-novidade">Novidade</span><span class="etq etq-sazonal">Natal</span></div>
+      </div>
+      <ul class="regras">
+        <li><b>Cor e texto juntos:</b> o selo tem bolinha e palavra. Quem não distingue cores entende pelo texto.</li>
+        <li><b>Pronta entrega</b> em verde, <b>só por encomenda</b> em doce de leite, <b>esgotado</b> em neutro, com a foto acinzentada.</li>
+        <li><b>Novidade</b> é o único uso do doce de leite como fundo no site (regra dos 5%).</li>
+        <li>Prazos e validades dos exemplos dependem das pendências Q3 e Q6 do documento 04.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="produto">
+    <div class="sec-head">
+      <p class="rotulo">Componente principal</p>
+      <h2>Card de produto</h2>
+      <p class="lead">O coração do cardápio. Tudo o que o cliente pergunta no WhatsApp está no card: o que é, rendimento, validade, preço e como pedir. Preços entre colchetes serão preenchidos pelas sócias.</p>
+    </div>
+    <div class="vitrine">
+      <div class="cards">
+        <article class="card">
+          <div class="foto"><span class="selo selo-pronta">Pronta entrega</span><span class="ph">foto real</span></div>
+          <div class="corpo">
+            <h4>Palha italiana</h4>
+            <p class="desc">Brigadeiro com biscoito, cortado em quadradinhos. Sabores: [sabores].</p>
+            <div class="tags"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>1 unidade</span><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Validade 1 semana</span></div>
+            <div class="rodape-card"><span class="preco">R$ [preço] <small>/ unidade</small></span><div class="qtd" role="group" aria-label="Quantidade de palha italiana"><button type="button" aria-label="Diminuir" data-q="-1"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> </svg></button><output aria-live="polite">1</output><button type="button" aria-label="Aumentar" data-q="1"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></button></div></div>
+            <button class="btn btn-primario btn-bloco" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>Pedir pelo WhatsApp</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="foto uva"><span class="selo selo-encomenda">Só por encomenda</span><span class="ph">foto real</span></div>
+          <div class="corpo">
+            <h4>Bombom de uva</h4>
+            <p class="desc">Feito na hora da sua encomenda. [ingredientes]</p>
+            <div class="tags"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>[rendimento]</span><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Validade 3 dias</span><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </svg>Peça com [prazo]</span></div>
+            <div class="rodape-card"><span class="preco">R$ [preço] <small>/ unidade</small></span><div class="qtd" role="group" aria-label="Quantidade de bombom de uva"><button type="button" aria-label="Diminuir" data-q="-1"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> </svg></button><output aria-live="polite">6</output><button type="button" aria-label="Aumentar" data-q="1"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></button></div></div>
+            <button class="btn btn-primario btn-bloco" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>Pedir pelo WhatsApp</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="foto esgotado"><span class="selo selo-esgotado">Esgotado</span><span class="ph">foto real</span></div>
+          <div class="corpo">
+            <h4>Travessa de bombom</h4>
+            <p class="desc">Tamanho família, para dividir na ceia. [ingredientes]</p>
+            <div class="tags"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>Serve [número] pessoas</span><span class="tag"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>Validade [dias]</span></div>
+            <div class="rodape-card"><span class="preco">R$ [preço]</span></div>
+            <button class="btn btn-secundario btn-bloco" type="button">Perguntar quando volta</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <ul class="regras" style="display:grid;gap:8px;font-size:.92rem">
+      <li><b>Ordem fixa:</b> foto com selo, nome, descrição curta (até 2 linhas), rendimento e validade, preço e quantidade, botão.</li>
+      <li><b>Foto 4:3</b>, fundo claro, mesma luz das fotos do Instagram (documento 08). Sem foto, o card não vai ao ar.</li>
+      <li><b>Esgotado</b> continua no cardápio, com foto acinzentada e botão secundário. Mostra que o produto existe e gera conversa.</li>
+      <li><b>Grade:</b> 1 coluna no celular, 2 no tablet, 3 no computador.</li>
+    </ul>
+  </section>
+
+  <section id="estrutura">
+    <div class="sec-head">
+      <p class="rotulo">Componentes de página</p>
+      <h2>Cabeçalho, destaque, barra fixa e rodapé</h2>
+    </div>
+    <div class="vitrine">
+      <span class="rot">Cabeçalho</span>
+      <div class="site-header">
+        <img class="logo-g" src="marca/logo-principal.png" alt="Docê, doces caseiros"><img class="logo-p" src="marca/logo-reduzida.png" alt="Docê">
+        <nav aria-label="Exemplo de menu do site"><a href="#produto" aria-current="page">Cardápio</a><a href="#estrutura">Encomendas</a><a href="#estrutura">Sobre nós</a></nav>
+        <span class="menu" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></span>
+      </div>
+      <span class="rot">Destaque da página inicial (PUB-01, PUB-06)</span>
+      <div class="hero-site">
+        <span class="afeto">feito pra cê</span>
+        <h4>Doces caseiros feitos à mão, por encomenda</h4>
+        <p>Palha italiana, bombom de uva e travessas para a sua festa. Escolha no cardápio e peça pelo WhatsApp.</p>
+        <a class="btn btn-primario" href="#produto">Ver o cardápio</a>
+        <img class="coracoes" src="marca/simbolo-coracoes.png" alt="">
+      </div>
+      <span class="rot">Barra fixa no celular</span>
+      <div class="barra-fixa">
+        <div class="resumo"><b>3 itens escolhidos</b>Total estimado R$ [total]</div>
+        <button class="btn btn-primario" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>Enviar pedido</button>
+      </div>
+      <span class="rot">Rodapé</span>
+      <div class="site-footer">
+        <img src="marca/logo-branca.png" alt="Docê, doces caseiros">
+        <div><b>Pedidos pelo WhatsApp</b>(DDD) [número] · Retirada em [cidade], com horário combinado</div>
+        <div><b>Instagram</b>@[perfil]</div>
+      </div>
+    </div>
+    <ul class="regras" style="display:grid;gap:8px;font-size:.92rem">
+      <li><b>Cabeçalho:</b> logo principal com no mínimo 160 px de largura (manual da logo). No celular, menu em ícone e logo reduzida com pelo menos 80 px de largura.</li>
+      <li><b>Destaque:</b> fundo rosa névoa, uma palavra em Sacramento, título em Fredoka e um único botão.</li>
+      <li><b>Barra fixa:</b> aparece no celular quando o cliente escolhe quantidade em mais de um produto. Junta tudo numa única mensagem de WhatsApp. Fica para a segunda versão se o prazo apertar.</li>
+      <li><b>Rodapé:</b> o único bloco cacau do site, com logo branco.</li>
+    </ul>
+  </section>
+
+  <section id="whatsapp">
+    <div class="sec-head">
+      <p class="rotulo">Conversão</p>
+      <h2>A mensagem pronta do WhatsApp (PUB-05)</h2>
+      <p class="lead">O botão abre o WhatsApp das sócias com a mensagem já escrita. O cliente só aperta enviar, e a Isabela recebe o pedido organizado.</p>
+    </div>
+    <div class="comp">
+      <pre><code>Oi, Docê! Vi o cardápio no site e quero pedir:
+
+• 2x Palha italiana ([sabor])
+• 6x Bombom de uva
+
+Para retirar em: [data]
+Meu nome: [nome]</code></pre>
+      <pre><code>// Monta o link do botão
+const telefone = "55DDDNUMERO"; // só números
+const texto = [
+  "Oi, Docê! Vi o cardápio no site e quero pedir:",
+  "",
+  ...itens.map(i =&gt; `• ${i.qtd}x ${i.nome}`),
+  "",
+  "Para retirar em: ",
+  "Meu nome: "
+].join("\n");
+const link = `https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`;</code></pre>
+    </div>
+  </section>
+
+  <section id="painel">
+    <div class="sec-head">
+      <p class="rotulo">Painel administrativo</p>
+      <h2>Mesmos tokens, mais informação por tela</h2>
+      <p class="lead">O painel é usado pelas sócias no celular, na cozinha. Mesmas cores e fontes, sem letra cursiva, com campos grandes e status fáceis de ver.</p>
+    </div>
+    <div class="vitrine">
+      <span class="rot">Campos de formulário (ENC-01)</span>
+      <div class="form">
+        <div class="campo"><label for="ds-cliente">Nome do cliente</label><input id="ds-cliente" type="text" value="Maria Aparecida"><span class="ajuda">Como ela aparece no WhatsApp</span></div>
+        <div class="campo erro"><label for="ds-data">Data de retirada</label><input id="ds-data" type="text" placeholder="dd/mm/aaaa" aria-invalid="true" aria-describedby="ds-data-erro"><span class="ajuda" id="ds-data-erro"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Informe a data de retirada</span></div>
+        <div class="campo"><label for="ds-status">Status</label><select id="ds-status"><option>Recebida</option><option selected>Confirmada</option><option>Em produção</option><option>Pronta</option><option>Retirada</option><option>Cancelada</option></select></div>
+      </div>
+      <span class="rot">Status da encomenda (ENC-02)</span>
+      <div class="linha"><span class="status st-recebida">Recebida</span><span class="status st-confirmada">Confirmada</span><span class="status st-producao">Em produção</span><span class="status st-pronta">Pronta</span><span class="status st-retirada">Retirada</span><span class="status st-cancelada">Cancelada</span></div>
+      <span class="rot">Lista de encomendas (ENC-06)</span>
+      <div class="lista-enc">
+        <table>
+          <thead><tr><th>Retirada</th><th>Cliente</th><th>Itens</th><th>Status</th><th>Pagamento</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>sex 27/11<small>15h</small></td><td>Maria Aparecida</td><td>6 bombons de uva</td><td><span class="status st-producao">Em produção</span></td><td>Sinal pago</td><td class="valor">R$ [valor]</td></tr>
+            <tr><td>sáb 28/11<small>10h</small></td><td>João Pedro</td><td>1 travessa de bombom</td><td><span class="status st-confirmada">Confirmada</span></td><td>Pendente</td><td class="valor">R$ [valor]</td></tr>
+            <tr><td>sáb 28/11<small>16h</small></td><td>Ana Luiza</td><td>10 palhas italianas</td><td><span class="status st-pronta">Pronta</span></td><td>Pago</td><td class="valor">R$ [valor]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota" style="color:var(--cor-texto-suave)">Nomes e datas fictícios, só para mostrar o componente.</p>
+      <span class="rot">Alertas (EST-03)</span>
+      <div class="alerta al-aviso" role="status"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg><div><b>Leite condensado acabando</b>Restam 2 latas e o mínimo é 6. As encomendas da semana precisam de 5.</div><a href="#painel">Pôr na lista de compras</a></div>
+      <div class="alerta al-sucesso" role="status"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><div><b>Encomenda salva</b>A Maria Aparecida retira na sexta, 27/11, às 15h.</div></div>
+      <div class="alerta al-erro" role="alert"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg><div><b>Não foi possível salvar</b>Falta a data de retirada. Preencha o campo marcado e salve de novo.</div></div>
+      <span class="rot">Toast (confirmação rápida)</span>
+      <div class="toast" role="status"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg>Status mudou para “Pronta” <a href="#painel">Desfazer</a></div>
+      <span class="rot">Estado vazio</span>
+      <div class="vazio">
+        <img src="marca/simbolo-coracoes.png" alt="">
+        <b>Nenhuma encomenda nesta semana</b>
+        <p>Quando um pedido chegar pelo WhatsApp, registre aqui para calcular os ingredientes e acompanhar o preparo.</p>
+        <button class="btn btn-primario" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Nova encomenda</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="layout">
+    <div class="sec-head">
+      <p class="rotulo">Layout</p>
+      <h2>Grade e pontos de quebra</h2>
+    </div>
+    <div class="comp">
+      <div class="vitrine grid-demo">
+        <div><small>celular · até 599 px · 4 colunas · margem 16</small><div class="cols" style="grid-template-columns:repeat(4,1fr)"><i></i><i></i><i></i><i></i></div></div>
+        <div><small>tablet · 600 a 959 px · 8 colunas · margem 24</small><div class="cols" style="grid-template-columns:repeat(8,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div><small>computador · 960 px ou mais · 12 colunas · margem 32 · máx. 1120</small><div class="cols" style="grid-template-columns:repeat(12,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <ul class="regras">
+        <li><b>Conteúdo centralizado</b> em no máximo 1120 px. Texto corrido em no máximo 65 caracteres por linha.</li>
+        <li><b>Cards de produto:</b> 4 colunas no celular (1 card), 4 de 8 no tablet (2 cards), 4 de 12 no computador (3 cards).</li>
+        <li><b>Espaço entre cards:</b> 16 no celular, 24 a partir do tablet.</li>
+        <li><b>Página leve (PUB-07):</b> fotos em WebP, com no máximo 1200 px de largura e carregamento sob demanda.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="acessibilidade">
+    <div class="sec-head">
+      <p class="rotulo">Acessibilidade</p>
+      <h2>Para todo mundo conseguir pedir</h2>
+    </div>
+    <ul class="check">
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Contraste mínimo 4,5 para texto e 3 para bordas de controle. Os tokens já respeitam isso.</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Texto nunca menor que 16 px no corpo e 12 px em rótulo de caixa alta.</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Botões e itens clicáveis com pelo menos 44 × 44 px.</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Foco sempre visível: anel framboesa com 2 px de respiro em leite (<code>--anel-foco</code>).</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Status e disponibilidade com texto, nunca só com cor.</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Toda foto de produto com texto alternativo: “Palha italiana cortada em quadrados, sabor Ninho”.</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Campos com rótulo visível em cima, mensagem de erro que diz como corrigir.</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><span>Animações curtas (160 ms) e desligadas para quem pede menos movimento.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="rotulo">Para quem programa</p>
+      <h2>Como usar os tokens</h2>
+      <p class="lead">Importe <code>marca/tokens.css</code> antes de qualquer outro estilo e use só as variáveis <code>--cor-*</code>, <code>--texto-*</code>, <code>--esp-*</code> e <code>--raio-*</code> nos componentes.</p>
+    </div>
+    <pre><code>&lt;link rel="stylesheet" href="marca/tokens.css"&gt;
+
+.btn-primario {
+  min-height: var(--alvo-toque);
+  padding: 0 var(--esp-5);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-acao);
+  color: var(--cor-acao-texto);
+  font: var(--peso-forte) var(--texto-corpo) / 1 var(--fonte-texto);
+}
+.btn-primario:hover { background: var(--cor-acao-hover); }
+.btn-primario:focus-visible { outline: none; box-shadow: var(--anel-foco); }</code></pre>
+  </section>
+
+  <footer>
+    <p>Docê · doces caseiros. Design system do site, versão 1.0. Fonte dos tokens: <code>Docs/marca/tokens.css</code>. Requisitos citados (PUB, ENC, EST): documento 02. Decisões (D01): documento 04.</p>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.qtd').forEach(function (g) {
+    var out = g.querySelector('output');
+    g.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = Math.max(1, (parseInt(out.textContent, 10) || 1) + parseInt(b.getAttribute('data-q'), 10));
+        out.textContent = v;
+      });
+    });
+  });
+</script>
+

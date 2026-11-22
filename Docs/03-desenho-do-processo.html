@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desenho do processo: Docê · doces caseiros</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap">
+<style>
+  body { font-family: "Nunito", system-ui, sans-serif; margin: 0; padding: 24px; background: #FFF8F5; color: #4B2C26; }
+  h1, h2 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-weight: 600; }
+  h1 { color: #B53953; margin-top: 0; }
+  h2 { color: #8E2B42; margin-top: 40px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px rgb(75 44 38 / .06), 0 2px 8px rgb(75 44 38 / .06); overflow-x: auto; }
+  p.note { font-size: 14px; color: #7B4B3A; }
+</style>
+</head>
+<body>
+<h1>Desenho do processo: Docê · doces caseiros (As Is)</h1>
+<p class="note">Baseado na reunião de discovery de 20/11/2026. Itens em vermelho são dores atuais. Requer internet para carregar o Mermaid.</p>
+
+<h2>1. Visão geral (macroprocessos)</h2>
+<div class="card">
+<pre class="mermaid">
+flowchart LR
+  A[Planejamento<br/>meta semanal] --> B[Compra de insumos]
+  B --> C[Estoque]
+  C --> D[Produção]
+  D --> E[Venda / Encomenda]
+  E --> F[Retirada pelo cliente]
+  G[Divulgação<br/>Instagram e WhatsApp] --> E
+  E -. demanda .-> A
+  classDef dor fill:#FBE7E4,stroke:#B42318,color:#7A1A12;
+  class C dor;
+</pre>
+</div>
+
+<h2>2. Fluxo detalhado: planejamento, compra, estoque e produção</h2>
+<div class="card">
+<pre class="mermaid">
+flowchart TD
+  S([Início da semana]) --> P1[Define meta: ~20 palhas/semana,<br/>~12 bombons de uva/mês]
+  P1 --> Q{Há encomenda<br/>aberta?}
+  Q -- Sim --> P2[Soma a quantidade da encomenda]
+  Q -- Não --> P3[Usa a meta da semana]
+  P2 --> C1[Consulta anotações de<br/>ingredientes por doce]
+  P3 --> C1
+  C1 --> C2[Calcula à mão a quantidade<br/>de insumos]:::dor
+  C2 --> E1{Tem tudo<br/>em casa?}:::dor
+  E1 -- "Não sabe: sem controle de estoque" --> C3[Consulta preços anotados<br/>dos mercados]
+  C3 --> C4[Vai ao mercado e compra]
+  C4 --> E2[Guarda em casa<br/>sem registro]:::dor
+  E1 -- Sim --> PR1
+  E2 --> PR1[Prepara base de brigadeiro na panela]
+  PR1 --> PR2[Corta e finaliza]
+  PR2 --> PR3[Embala]
+  PR3 --> PR4[Limpa e arruma a cozinha]
+  PR4 --> F([Produto pronto])
+  classDef dor fill:#FBE7E4,stroke:#B42318,color:#7A1A12;
+</pre>
+</div>
+
+<h2>3. Fluxo de divulgação e encomenda</h2>
+<div class="card">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Cli as Cliente
+  participant Isa as Isabela / Gabriela
+  participant Mae as Mãe (ponto de venda)
+  Isa->>Cli: Divulga disponibilidade e novidades<br/>(Instagram, status, WhatsApp)
+  Cli->>Isa: Pergunta preço, ingredientes, quantidade (WhatsApp)
+  Note over Cli,Isa: Dor: sem cardápio e preços claros num lugar só
+  Isa->>Cli: Confirma o que consegue fazer e combina pagamento
+  Isa->>Isa: Calcula insumos, compra e produz
+  alt Encomenda
+    Cli->>Isa: Retira o pedido
+  else Venda no ponto fixo
+    Isa->>Mae: Envia unidades diariamente
+    Mae->>Cli: Vende no local
+  end
+</pre>
+</div>
+
+<h2>4. Processo desejado (To Be, resumo)</h2>
+<div class="card">
+<pre class="mermaid">
+flowchart LR
+  subgraph Publico[Área pública]
+    M[Cardápio digital<br/>foto, ingredientes, preço, rendimento]
+    W[Botão: pedir pelo WhatsApp]
+    M --> W
+  end
+  subgraph Admin[Painel administrativo]
+    EN[Encomendas<br/>status e pagamento]
+    CU[Receitas e custo]
+    ES[Estoque]
+    CP[Lista de compras]
+    RL[Relatório mensal]
+    EN --> CU
+    CU --> ES
+    ES --> CP
+    EN --> RL
+  end
+  W --> EN
+  IG[Link no Instagram] --> M
+</pre>
+</div>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "base", themeVariables: { primaryColor: "#FBEDF0", primaryBorderColor: "#B53953", primaryTextColor: "#4B2C26", lineColor: "#9F7377", fontFamily: "Nunito, system-ui, sans-serif" } });
+</script>
+</body>
+</html>

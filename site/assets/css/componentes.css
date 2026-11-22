@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Componentes do design system (Docs/09-design-system-site.html).
+   Usam apenas tokens semânticos de tokens.css.
+   ========================================================================== */
+
+/* ---------- Botões ---------- */
+.btn {
+  font-family: var(--fonte-texto); font-weight: var(--peso-forte); font-size: var(--texto-corpo); line-height: 1.2;
+  min-height: var(--alvo-toque); padding: 0 var(--esp-5); border-radius: var(--raio-pilula);
+  border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  cursor: pointer; text-decoration: none; text-align: center;
+  transition: background var(--duracao) var(--curva), color var(--duracao) var(--curva), border-color var(--duracao) var(--curva), transform var(--duracao) var(--curva);
+}
+.btn:active { transform: scale(.98); }
+.btn-primario { background: var(--cor-acao); color: var(--cor-acao-texto); }
+.btn-primario:hover { background: var(--cor-acao-hover); color: var(--cor-acao-texto); }
+.btn-secundario { background: transparent; color: var(--cor-marca); border-color: var(--cor-marca); }
+.btn-secundario:hover { background: var(--cor-fundo-destaque); color: var(--cor-marca-forte); border-color: var(--cor-marca-forte); }
+.btn-texto { background: transparent; color: var(--cor-marca); padding: 0 var(--esp-3); }
+.btn-texto:hover { color: var(--cor-marca-forte); text-decoration: underline; }
+.btn-claro { background: var(--doce-branco); color: var(--cor-marca-forte); }
+.btn-claro:hover { background: var(--doce-rosa-50); color: var(--cor-marca-forte); }
+.btn-grande { min-height: 52px; font-size: 1.0625rem; padding: 0 var(--esp-6); }
+.btn-pequeno { min-height: 36px; font-size: var(--texto-pequeno); padding: 0 var(--esp-4); }
+.btn-bloco { width: 100%; }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--doce-neutro-200); color: var(--cor-texto-desativado); border-color: transparent; cursor: not-allowed; transform: none; }
+.btn-icone { width: var(--alvo-toque); padding: 0; }
+
+/* ---------- Selos, etiquetas e informações ---------- */
+.selo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--texto-pequeno); font-weight: var(--peso-forte); line-height: 1; padding: 6px 12px; border-radius: var(--raio-pilula); white-space: nowrap; }
+.selo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.selo-pronta { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+.selo-encomenda { background: var(--cor-aviso-fundo); color: var(--cor-aviso); }
+.selo-esgotado, .selo-em-breve { background: var(--doce-neutro-200); color: var(--doce-neutro-700); }
+.etq { display: inline-block; font-size: var(--texto-legenda); font-weight: var(--peso-forte); letter-spacing: var(--espacamento-rotulo); text-transform: uppercase; padding: 4px 10px; border-radius: var(--raio-p); }
+.etq-novidade { background: var(--doce-doce-de-leite); color: var(--doce-cacau-800); }
+.etq-sazonal { background: var(--cor-marca-suave); color: var(--cor-marca-forte); }
+.info { display: inline-flex; align-items: center; gap: 6px; font-size: var(--texto-pequeno); font-weight: var(--peso-medio); color: var(--cor-texto-suave); }
+.info .ic { color: var(--doce-batedor-400); width: 18px; height: 18px; }
+.infos { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); }
+
+/* ---------- Preço ---------- */
+.preco { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.375rem; color: var(--cor-marca); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.preco small { font-family: var(--fonte-texto); font-size: var(--texto-pequeno); font-weight: var(--peso-medio); color: var(--cor-texto-suave); }
+
+/* ---------- Seletor de quantidade ---------- */
+.qtd { display: inline-flex; align-items: center; border: 1.5px solid var(--cor-borda-forte); border-radius: var(--raio-pilula); height: var(--alvo-toque); background: var(--cor-superficie); flex: 0 0 auto; }
+.qtd button { width: var(--alvo-toque); height: 100%; border: 0; background: transparent; color: var(--cor-marca); cursor: pointer; border-radius: var(--raio-pilula); display: grid; place-items: center; }
+.qtd button:disabled { color: var(--doce-neutro-300); cursor: not-allowed; }
+.qtd output, .qtd input { min-width: 2.4ch; width: 3.2ch; text-align: center; font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; border: 0; background: transparent; padding: 0; -moz-appearance: textfield; }
+.qtd input::-webkit-outer-spin-button, .qtd input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- Card de produto ---------- */
+.grade-produtos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); }
+@media (min-width: 600px) { .grade-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-5); } }
+@media (min-width: 960px) { .grade-produtos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { background: var(--cor-superficie); border-radius: var(--raio-m); box-shadow: var(--sombra-1); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.card-foto { position: relative; aspect-ratio: 4 / 3; background: var(--doce-rosa-50); overflow: hidden; }
+.card-foto img { width: 100%; height: 100%; object-fit: cover; }
+.card-foto .selo, .card-foto .etq { position: absolute; top: var(--esp-3); }
+.card-foto .selo { left: var(--esp-3); }
+.card-foto .etq { right: var(--esp-3); }
+.card.indisponivel .card-foto img { filter: grayscale(.7); opacity: .75; }
+.card-corpo { padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-3); flex: 1; }
+.card-corpo h3 { font-size: var(--texto-h3); }
+.card-resumo { font-size: var(--texto-pequeno); color: var(--cor-texto-suave); line-height: 1.5; }
+.card-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); flex-wrap: wrap; }
+.card-acoes { display: grid; gap: var(--esp-2); margin-top: auto; }
+.link-detalhes { background: none; border: 0; padding: 0; color: var(--cor-marca); font-weight: var(--peso-forte); font-size: var(--texto-pequeno); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+
+/* ---------- Campos ---------- */
+.campo { display: grid; gap: 6px; min-width: 0; }
+.campo label, .campo .label { font-weight: var(--peso-forte); font-size: var(--texto-pequeno); color: var(--cor-texto); }
+.campo input, .campo select, .campo textarea {
+  font-size: var(--texto-corpo); color: var(--cor-texto); background: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda-forte); border-radius: var(--raio-p); min-height: var(--alvo-toque); padding: 0 var(--esp-3); width: 100%;
+}
+.campo textarea { padding: var(--esp-2) var(--esp-3); min-height: 80px; resize: vertical; }
+.campo input::placeholder, .campo textarea::placeholder { color: var(--cor-texto-desativado); }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: none; border-color: var(--cor-foco); box-shadow: 0 0 0 3px var(--cor-marca-suave); border-radius: var(--raio-p); }
+.campo .ajuda { font-size: var(--texto-pequeno); color: var(--cor-texto-suave); }
+.campo.erro input, .campo.erro select { border-color: var(--cor-erro); }
+.campo.erro .ajuda { color: var(--cor-erro); font-weight: var(--peso-medio); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.chip { border: 1.5px solid var(--cor-borda-forte); background: var(--cor-superficie); color: var(--cor-texto); border-radius: var(--raio-pilula); min-height: 40px; padding: 0 var(--esp-4); font-weight: var(--peso-medio); font-size: var(--texto-pequeno); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--cor-marca); border-color: var(--cor-marca); color: var(--doce-branco); }
+
+/* ---------- Status de encomenda ---------- */
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--texto-pequeno); font-weight: var(--peso-forte); padding: 5px 12px; border-radius: var(--raio-pilula); white-space: nowrap; line-height: 1.2; }
+.st-recebida { background: var(--cor-info-fundo); color: var(--cor-info); }
+.st-confirmada { background: var(--doce-neutro-100); color: var(--doce-chocolate-600); }
+.st-producao { background: var(--cor-aviso-fundo); color: var(--cor-aviso); }
+.st-pronta { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+.st-retirada { background: var(--doce-neutro-200); color: var(--doce-neutro-700); }
+.st-cancelada { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+
+/* ---------- Alertas e toast ---------- */
+.alerta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--esp-3); align-items: start; padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-m); font-size: var(--texto-pequeno); }
+.alerta > .ic { width: 22px; height: 22px; margin-top: 2px; }
+.alerta b { display: block; font-size: var(--texto-corpo); color: var(--cor-texto); }
+.al-aviso { background: var(--cor-aviso-fundo); color: var(--cor-aviso); }
+.al-sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+.al-erro { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+.al-info { background: var(--cor-info-fundo); color: var(--cor-info); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--esp-5) + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  display: inline-flex; align-items: center; gap: var(--esp-3); background: var(--doce-cacau-800); color: var(--doce-branco);
+  border-radius: var(--raio-m); padding: var(--esp-3) var(--esp-4); box-shadow: var(--sombra-2); font-weight: var(--peso-medio); font-size: var(--texto-pequeno);
+  z-index: 80; transition: opacity var(--duracao) var(--curva), transform var(--duracao) var(--curva); max-width: calc(100% - 32px);
+}
+.toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+.toast .ic { color: #8CC7A6; }
+
+/* ---------- Modal e gaveta ---------- */
+.modal { border: 0; padding: 0; background: transparent; max-width: min(560px, calc(100% - 24px)); width: 100%; max-height: calc(100% - 24px); }
+.modal::backdrop { background: rgb(75 44 38 / .45); }
+.modal-caixa { background: var(--cor-superficie); border-radius: var(--raio-g); box-shadow: var(--sombra-2); overflow: auto; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; }
+.modal-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-4) var(--esp-4) var(--esp-2) var(--esp-5); }
+.modal-corpo { padding: 0 var(--esp-5) var(--esp-5); display: grid; gap: var(--esp-4); }
+.modal-fechar { width: var(--alvo-toque); height: var(--alvo-toque); border-radius: 50%; border: 0; background: var(--doce-neutro-100); color: var(--cor-texto); display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
+.modal-foto { aspect-ratio: 16 / 9; border-radius: var(--raio-m); overflow: hidden; background: var(--doce-rosa-50); }
+.modal-foto img { width: 100%; height: 100%; object-fit: cover; }
+.lista-def { display: grid; gap: var(--esp-3); margin: 0; }
+.lista-def div { display: grid; gap: 2px; }
+.lista-def dt { font-size: var(--texto-legenda); font-weight: var(--peso-forte); letter-spacing: var(--espacamento-rotulo); text-transform: uppercase; color: var(--cor-texto-suave); }
+.lista-def dd { margin: 0; }
+.mensagem-zap { background: #E7F6DC; color: #1F2D1F; border-radius: 14px 14px 14px 4px; padding: var(--esp-3) var(--esp-4); white-space: pre-wrap; font-size: var(--texto-pequeno); line-height: 1.5; }
+
+/* ---------- Estado vazio ---------- */
+.vazio { background: var(--cor-superficie); border: 1.5px dashed var(--cor-borda-forte); border-radius: var(--raio-g); padding: var(--esp-6) var(--esp-5); display: grid; justify-items: center; gap: var(--esp-3); text-align: center; }
+.vazio img { width: 64px; }
+.vazio b { font-family: var(--fonte-titulo); font-weight: 600; font-size: var(--texto-h3); }
+.vazio p { color: var(--cor-texto-suave); max-width: 36ch; font-size: var(--texto-pequeno); }

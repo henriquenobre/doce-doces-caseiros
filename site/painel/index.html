@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel · Docê</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/componentes.css">
+  <link rel="stylesheet" href="../assets/css/painel.css">
+</head>
+<body class="painel" data-raiz="../">
+
+  <!-- Entrada (no site real: login com e-mail e senha, GER-01) -->
+  <section class="entrada" id="entrada" hidden>
+    <div class="entrada-caixa">
+      <img src="../assets/img/logo-principal.png" alt="Docê, doces caseiros" width="1037" height="562">
+      <h1 style="font-size:var(--texto-h2)">Área das sócias</h1>
+      <p>Protótipo: escolha quem está entrando. No site real, cada uma entra com e-mail e senha, e as duas têm o mesmo acesso (D02).</p>
+      <button class="btn btn-primario btn-grande" type="button" data-entrar="Isabela">Entrar como Isabela</button>
+      <button class="btn btn-secundario btn-grande" type="button" data-entrar="Gabriela">Entrar como Gabriela</button>
+      <a class="btn btn-texto" href="../index.html"><i data-ic="arrow-left"></i>Voltar ao site</a>
+    </div>
+  </section>
+
+  <div class="app" id="app" hidden>
+    <nav class="app-nav" aria-label="Menu do painel">
+      <a class="marca-nav" href="#inicio" aria-label="Início do painel"><img src="../assets/img/logo-principal.png" alt="Docê" width="1037" height="562"></a>
+      <a href="#inicio" data-tela="inicio"><i data-ic="house"></i><span>Início</span></a>
+      <a href="#encomendas" data-tela="encomendas"><i data-ic="list-checks"></i><span>Encomendas</span></a>
+      <a href="#estoque" data-tela="estoque"><i data-ic="package"></i><span>Estoque</span></a>
+      <a href="#receitas" data-tela="receitas"><i data-ic="chef-hat"></i><span>Receitas</span></a>
+      <a href="#compras" data-tela="compras"><i data-ic="shopping-bag"></i><span>Compras</span></a>
+      <a class="so-desktop" href="#relatorios" data-tela="relatorios"><i data-ic="chart-column"></i><span>Relatórios</span></a>
+      <div class="rodape-nav">
+        <span>Entrou como <b data-usuaria></b></span>
+        <button class="btn btn-texto btn-pequeno" type="button" data-sair style="justify-self:start;padding:0"><i data-ic="log-out"></i>Sair</button>
+        <button class="btn btn-texto btn-pequeno" type="button" data-restaurar style="justify-self:start;padding:0">Restaurar dados de exemplo</button>
+        <a href="../index.html">Ver o site</a>
+      </div>
+    </nav>
+
+    <div>
+      <header class="app-topo">
+        <img src="../assets/img/logo-reduzida.png" alt="Docê" width="820" height="550">
+        <div class="usuaria"><span class="avatar" data-inicial></span><button class="btn btn-texto btn-pequeno" type="button" data-sair aria-label="Sair"><i data-ic="log-out"></i></button></div>
+      </header>
+      <main class="app-conteudo" id="tela" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/dados.js"></script>
+  <script src="../assets/js/icones.js"></script>
+  <script src="../assets/js/painel.js"></script>
+</body>
+</html>

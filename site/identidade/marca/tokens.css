@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Docê · doces caseiros: tokens de design do site e do painel
+   Fonte única de cores, tipografia, espaçamento e formas.
+   Documentação e exemplos: Docs/09-design-system-site.html
+   Versão 1.0 · 22/11/2026
+   ========================================================================== */
+
+/* Fontes (Google Fonts). Coloque no <head> do site:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap">
+*/
+
+:root {
+  /* ---------- 1. Cores primitivas (a paleta da marca) ---------- */
+  /* Rosas: vêm da letra "Docê" e dos corações em aquarela */
+  --doce-framboesa-700: #8E2B42; /* framboesa escura: hover, pressionado, texto sobre rosa */
+  --doce-framboesa-500: #B53953; /* framboesa: cor do logo, cor principal */
+  --doce-rosa-300:      #D4788F; /* rosa aquarela: corações, ilustração, nunca texto pequeno */
+  --doce-rosa-100:      #F5D3DB; /* rosa algodão-doce: fundos de destaque, chips */
+  --doce-rosa-50:       #FBEDF0; /* rosa névoa: fundos de seção */
+
+  /* Marrons: cacau e chocolate dos doces, batedor do logo */
+  --doce-cacau-800:     #4B2C26; /* cacau: texto principal, rodapé */
+  --doce-chocolate-600: #7B4B3A; /* chocolate ao leite: texto secundário, ícones */
+  --doce-batedor-400:   #9F7377; /* batedor (cor do batedor do logo): bordas, detalhes, texto grande */
+
+  /* Brancos */
+  --doce-branco:        #FFFFFF; /* cartões e superfícies */
+  --doce-leite:         #FFF8F5; /* fundo da página */
+
+  /* Destaque (usar pouco: até 5% da tela) */
+  --doce-doce-de-leite: #C9965F; /* selos, promoções; sempre com texto cacau */
+  --doce-doce-de-leite-100: #F8EBDA;
+  --doce-doce-de-leite-700: #8A5A24;
+
+  /* Neutros quentes (puxados para o marrom, nunca cinza puro) */
+  --doce-neutro-100: #F3ECEA;
+  --doce-neutro-200: #EDE6E4;
+  --doce-neutro-300: #D9CCC8;
+  --doce-neutro-600: #7A6662;
+  --doce-neutro-700: #5E4F4C;
+
+  /* Estados (não fazem parte da marca, só da interface) */
+  --doce-verde-700: #2F6B4F;  --doce-verde-100: #E6F0EA;
+  --doce-erro-700:  #B42318;  --doce-erro-100:  #FBE7E4;
+
+  /* ---------- 2. Tokens semânticos (use estes nos componentes) ---------- */
+  --cor-fundo:            var(--doce-leite);
+  --cor-fundo-destaque:   var(--doce-rosa-50);
+  --cor-superficie:       var(--doce-branco);
+  --cor-texto:            var(--doce-cacau-800);
+  --cor-texto-suave:      var(--doce-chocolate-600);
+  --cor-texto-desativado: var(--doce-neutro-600);
+  --cor-titulo:           var(--doce-cacau-800);
+  --cor-marca:            var(--doce-framboesa-500);
+  --cor-marca-forte:      var(--doce-framboesa-700);
+  --cor-marca-suave:      var(--doce-rosa-100);
+  --cor-borda:            var(--doce-rosa-100);
+  --cor-borda-forte:      var(--doce-batedor-400);
+  --cor-foco:             var(--doce-framboesa-500);
+
+  --cor-acao:             var(--doce-framboesa-500); /* botão principal */
+  --cor-acao-hover:       var(--doce-framboesa-700);
+  --cor-acao-texto:       var(--doce-branco);
+
+  --cor-sucesso:       var(--doce-verde-700);         --cor-sucesso-fundo: var(--doce-verde-100);
+  --cor-aviso:         var(--doce-doce-de-leite-700); --cor-aviso-fundo:   var(--doce-doce-de-leite-100);
+  --cor-erro:          var(--doce-erro-700);          --cor-erro-fundo:    var(--doce-erro-100);
+  --cor-info:          var(--doce-framboesa-700);     --cor-info-fundo:    var(--doce-rosa-50);
+
+  /* ---------- 3. Tipografia ---------- */
+  --fonte-titulo: "Fredoka", "Nunito", system-ui, sans-serif;     /* títulos, preços, botões grandes */
+  --fonte-texto:  "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; /* todo o resto */
+  --fonte-afeto:  "Sacramento", "Segoe Script", cursive;           /* 1 a 4 palavras afetivas, nunca frase longa */
+
+  /* Escala (celular primeiro; telas >= 960px usam os valores --lg) */
+  --texto-display: 2.25rem;  --texto-display-lg: 3rem;     /* 36 / 48 */
+  --texto-h1:      1.75rem;  --texto-h1-lg:      2.25rem;  /* 28 / 36 */
+  --texto-h2:      1.375rem; --texto-h2-lg:      1.75rem;  /* 22 / 28 */
+  --texto-h3:      1.125rem; --texto-h3-lg:      1.25rem;  /* 18 / 20 */
+  --texto-corpo:   1rem;                                   /* 16, nunca menor no celular */
+  --texto-pequeno: .875rem;                                /* 14 */
+  --texto-legenda: .75rem;                                 /* 12, só rótulos em caixa alta */
+  --entrelinha-titulo: 1.15;
+  --entrelinha-texto:  1.6;
+  --peso-normal: 400; --peso-medio: 600; --peso-forte: 800;
+  --espacamento-rotulo: .08em;
+
+  /* ---------- 4. Espaçamento (base 4px) ---------- */
+  --esp-1: 4px;  --esp-2: 8px;  --esp-3: 12px; --esp-4: 16px;
+  --esp-5: 24px; --esp-6: 32px; --esp-7: 48px; --esp-8: 64px;
+
+  /* ---------- 5. Formas ---------- */
+  --raio-p: 8px;      /* campos, chips quadrados */
+  --raio-m: 14px;     /* cartões */
+  --raio-g: 24px;     /* blocos de destaque, modais */
+  --raio-pilula: 999px; /* botões, chips de status */
+  --borda: 1px solid var(--cor-borda);
+
+  /* Sombras quentes (cacau transparente, nunca preto) */
+  --sombra-1: 0 1px 2px rgb(75 44 38 / .06), 0 2px 8px rgb(75 44 38 / .06);
+  --sombra-2: 0 4px 12px rgb(75 44 38 / .08), 0 12px 32px rgb(75 44 38 / .08);
+  --anel-foco: 0 0 0 3px var(--doce-leite), 0 0 0 5px var(--cor-foco);
+
+  /* ---------- 6. Layout ---------- */
+  --largura-max: 1120px;
+  --largura-texto: 65ch;
+  --margem-lateral: 16px;   /* 24px a partir de 600px, 32px a partir de 960px */
+  --alvo-toque: 44px;       /* altura mínima de qualquer botão ou item clicável */
+  --duracao: 160ms;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Pontos de quebra: 600px (tablet) e 960px (computador). */
+@media (min-width: 600px) { :root { --margem-lateral: 24px; } }
+@media (min-width: 960px) { :root { --margem-lateral: 32px; } }
