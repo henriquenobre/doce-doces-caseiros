@@ -56,7 +56,7 @@ Registro vivo de tudo que for descoberto e decidido nas conversas com Isabela e 
 - A14. A cor da letra "Docê" no arquivo final é `#B53953`, o "DOCES CASEIROS" é `#B94A63` e os corações vão de `#CC7087` a rosa claro. **[confirmado, medido na imagem]**
 - A15. O batedor do logo é um rosa amarronzado (`#9F7377`). Ele virou a cor "batedor" da paleta e faz a ponte entre o rosa e o marrom que a Isabela pediu. **[confirmado, medido na imagem]**
 - A16. O logo só existe como JPEG de WhatsApp (1600 px). Os PNGs transparentes de `marca/` foram recortados dele: bons para redes, site e adesivo pequeno, insuficientes para impressão grande. **[confirmado]**
-- A17. Tipografia, foto de perfil única, destaques do Instagram e a frase "feito à mão, feito pra cê" são propostas nossas. **[hipótese, validar com as sócias]**
+- A17. Tipografia, foto de perfil única, destaques do Instagram e a frase "feito à mão, feito pro cê" são propostas nossas. **[hipótese, validar com as sócias]**
 
 **Entregas:** documentos 05 (reescrito), 07, 08 e 09; pasta `marca/` com logos, selos, foto de perfil, capa do Facebook, 6 capas de destaque e `tokens.css`.
 
@@ -140,7 +140,7 @@ Registro vivo de tudo que for descoberto e decidido nas conversas com Isabela e 
 | Descrição e ingredientes de alfajor e bombom de uva | Isabela | Cardápio (produtos menos conhecidos) | Não solicitado ainda |
 
 ### 3.3 Próximos passos
-1. Apresentar a Isabela e a Gabriela os documentos 05, 07 e 08 e validar tons da paleta, fontes, foto de perfil e a frase "feito à mão, feito pra cê" (D07, D08, A17).
+1. Apresentar a Isabela e a Gabriela os documentos 05, 07 e 08 e validar tons da paleta, fontes, foto de perfil e a frase "feito à mão, feito pro cê" (D07, D08, A17).
 1a. Verificar @ do Instagram, domínio e INPI para "Docê" (Q1, Q2) e pedir o arquivo original do logo (A16).
 2. Receber o material de D04 e transformar em dados iniciais de ingredientes e receitas.
 3. Montar protótipo e validar com as duas, incluindo a ordem das fases.
