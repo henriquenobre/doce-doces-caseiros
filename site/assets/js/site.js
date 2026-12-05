@@ -38,7 +38,7 @@
       var faixa = document.createElement("div");
       faixa.className = "faixa-prototipo";
       var raiz = document.body.getAttribute("data-raiz") || "";
-      faixa.innerHTML = "Protótipo para validação. Preços, fotos e receitas são exemplos. <a href=\"" + raiz + "validacao.html\">Roteiro de validação</a> · <a href=\"" + raiz + "identidade/index.html\">Identidade visual</a>";
+      faixa.innerHTML = "Protótipo para validação. Palha italiana e bombom de uva têm foto e preço reais; o resto é exemplo.<a href=\"" + raiz + "validacao.html\">Roteiro de validação</a> · <a href=\"" + raiz + "plano-captacao.html\">Plano de captação</a> · <a href=\"" + raiz + "identidade/index.html\">Identidade visual</a>";
       document.body.insertBefore(faixa, document.body.firstChild);
     }
     var btn = $(".btn-menu"), menu = $("#menu-movel");
@@ -231,6 +231,11 @@
       var out = $("[data-qtd]", el);
       $$("[data-q]", el).forEach(function (b) {
         b.addEventListener("click", function () { out.textContent = Math.max(1, +out.textContent + +b.getAttribute("data-q")); });
+      });
+      var selFoto = $("[data-sabor]", el), imgFoto = $(".card-foto img", el);
+      if (selFoto && imgFoto && p.fotosSabor) selFoto.addEventListener("change", function () {
+        var f = p.fotosSabor[selFoto.value];
+        if (f) imgFoto.src = raizImg(f);
       });
       var add = $("[data-adicionar]", el);
       if (add) add.addEventListener("click", function () {

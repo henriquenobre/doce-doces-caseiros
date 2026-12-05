@@ -4,12 +4,17 @@
    Este arquivo faz o papel do banco de dados. A estrutura (campos e relações)
    é a proposta para o site definitivo; os VALORES são de exemplo.
 
-   O que é real (discovery de 20/11/2026, documento 01):
-     - produtos, validades (palha ~1 semana, bombom de uva até 3 dias),
-       bombom de uva só por encomenda, travessa de Natal, bombom de morango planejado.
+   O que é real:
+     - discovery de 20/11/2026 (documento 01): produtos, validades (palha ~1 semana,
+       bombom de uva até 3 dias), bombom de uva só por encomenda, travessa de Natal,
+       bombom de morango planejado.
+     - cardápio que as sócias usam hoje (enviado em 26/11/2026): as 4 palhas italianas
+       (brigadeiro, leite Ninho, leite Ninho com Oreo e paçoca) a R$ 5,00 cada e o
+       bombom de uva no pote a R$ 8,00, com as fotos reais.
    O que é exemplo (aguardando a Isabela, decisão D04 e pendências Q3, Q6):
-     - preços de venda, receitas e quantidades, preços de insumos, estoque,
-       encomendas e nomes de clientes, lista exata dos 4 sabores de palha.
+     - preços do alfajor e da travessa, receitas e quantidades, preços de insumos,
+       estoque, encomendas e nomes de clientes. Alfajor, travessa e bombom de morango
+       não estavam no cardápio atual nem nas fotos: seguem com ilustração provisória.
    ========================================================================== */
 window.DOCE_DADOS = {
 
@@ -20,11 +25,17 @@ window.DOCE_DADOS = {
     {
       id: "palha-italiana",
       nome: "Palha italiana",
-      resumo: "O nosso carro-chefe. Brigadeiro com biscoito, cortado em quadradinhos.",
+      resumo: "O nosso carro-chefe, em 4 sabores. Feita à mão e embalada uma a uma.",
       oQueE: "Doce mineiro de brigadeiro misturado com biscoito, firme para cortar em quadrados e finalizado no açúcar.",
       ingredientes: "Leite condensado, creme de leite, manteiga, chocolate em pó, biscoito de maisena e açúcar. Varia conforme o sabor.",
-      sabores: ["Brigadeiro tradicional", "Paçoca", "Leite Ninho", "Leite Ninho com óleo"],
-      preco: 7.0,
+      sabores: ["Brigadeiro", "Leite Ninho", "Leite Ninho com Oreo", "Paçoca"],
+      fotosSabor: {
+        "Brigadeiro": "assets/img/produtos/palha-brigadeiro.jpg",
+        "Leite Ninho": "assets/img/produtos/palha-leite-ninho.jpg",
+        "Leite Ninho com Oreo": "assets/img/produtos/palha-ninho-oreo.jpg",
+        "Paçoca": "assets/img/produtos/palha-pacoca.jpg"
+      },
+      preco: 5.0,
       unidadeVenda: "unidade",
       rendimento: "1 pedaço individual",
       validadeDias: 7,
@@ -33,25 +44,25 @@ window.DOCE_DADOS = {
       prazoEncomendaDias: 2,
       categorias: ["pronta", "encomenda"],
       destaque: true,
-      imagem: "assets/img/produtos/palha-italiana.svg"
+      imagem: "assets/img/produtos/palhas-4-sabores.jpg"
     },
     {
       id: "bombom-de-uva",
-      nome: "Bombom de uva",
+      nome: "Bombom de uva no pote",
       resumo: "Feito na hora da sua encomenda, para chegar fresquinho.",
-      oQueE: "Uma uva inteira envolvida em brigadeiro e coberta com chocolate. Por levar fruta fresca, dura pouco e só fazemos por encomenda.",
+      oQueE: "Camadas de uva, creme branco e brigadeiro de chocolate, servidas no potinho. Por levar fruta fresca, dura pouco e só fazemos por encomenda.",
       ingredientes: "Uva, leite condensado, creme de leite, manteiga e chocolate ao leite.",
       sabores: [],
-      preco: 6.0,
-      unidadeVenda: "unidade",
-      rendimento: "1 bombom",
+      preco: 8.0,
+      unidadeVenda: "pote",
+      rendimento: "1 pote individual",
       validadeDias: 3,
       conservacao: "Na geladeira. Consumir em até 3 dias.",
       disponibilidade: "encomenda",
       prazoEncomendaDias: 2,
       categorias: ["encomenda"],
       destaque: true,
-      imagem: "assets/img/produtos/bombom-de-uva.svg"
+      imagem: "assets/img/produtos/bombom-de-uva-pote.jpg"
     },
     {
       id: "alfajor",
@@ -170,18 +181,18 @@ window.DOCE_DADOS = {
   encomendas: [
     { id: "E-0012", cliente: "Maria Aparecida", contato: "(38) 9 0000-0001", retirada: "2026-11-27T15:00",
       itens: [{ produtoId: "bombom-de-uva", qtd: 12 }], descontoPct: 0,
-      pagamento: { status: "sinal", valorPago: 36 }, status: "producao", obs: "" },
+      pagamento: { status: "sinal", valorPago: 48 }, status: "producao", obs: "" },
     { id: "E-0013", cliente: "João Pedro", contato: "(38) 9 0000-0002", retirada: "2026-11-28T10:00",
       itens: [{ produtoId: "travessa-de-bombom", qtd: 1 }], descontoPct: 0,
       pagamento: { status: "pendente", valorPago: 0 }, status: "confirmada", obs: "Para o aniversário da mãe" },
     { id: "E-0014", cliente: "Ana Luiza", contato: "(38) 9 0000-0003", retirada: "2026-11-28T16:00",
       itens: [{ produtoId: "palha-italiana", sabor: "Leite Ninho", qtd: 10 }, { produtoId: "alfajor", qtd: 5 }], descontoPct: 0,
-      pagamento: { status: "pago", valorPago: 95 }, status: "pronta", obs: "" },
+      pagamento: { status: "pago", valorPago: 75 }, status: "pronta", obs: "" },
     { id: "E-0015", cliente: "Casamento Talita", contato: "(38) 9 0000-0004", retirada: "2026-12-12T09:00",
       itens: [{ produtoId: "palha-italiana", qtd: 150 }, { produtoId: "bombom-de-uva", qtd: 60 }], descontoPct: 10,
       pagamento: { status: "sinal", valorPago: 500 }, status: "recebida", obs: "Embalagem branca com fita framboesa" },
     { id: "E-0011", cliente: "Rafael Souza", contato: "(38) 9 0000-0005", retirada: "2026-11-21T11:00",
       itens: [{ produtoId: "palha-italiana", qtd: 6 }], descontoPct: 0,
-      pagamento: { status: "pago", valorPago: 42 }, status: "retirada", obs: "" }
+      pagamento: { status: "pago", valorPago: 30 }, status: "retirada", obs: "" }
   ]
 };

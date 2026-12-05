@@ -13,6 +13,7 @@ Protótipo navegável do site da **Docê · doces caseiros** (Montes Claros), fe
 | `encomendas.html` | Como encomendar, datas especiais, perguntas frequentes | PUB-04, PUB-06 |
 | `painel/index.html` | Área das sócias: encomendas com cálculo de valor, desconto, custo e margem; ingredientes necessários × estoque; estoque; receitas e custo; lista de compras | ENC, EST, REC, COM, GER-01 |
 | `validacao.html` | Roteiro com as perguntas para a conversa com as sócias, com anotações e botão para copiar as respostas | — |
+| `plano-captacao.html` | Plano de captação de clientes para encomendas, com peças de exemplo (divulgação e pós-venda) em `assets/img/plano/`. Rascunho para conversar com as sócias; tem dados pessoais (trabalho da mãe, padaria, curso), então decida antes de publicar | — |
 | `identidade/` | Os guias da marca: paleta (05), manual da logo (07), redes sociais (08), design system (09) e as imagens para baixar | — |
 
 A pasta `identidade/` é uma cópia dos documentos `Docs/05`, `07`, `08` e `09`, da imagem `Docs/06-variacoes-do-logo.png`, dos PDFs de `Docs/docs da marca/` (em `identidade/pdf/`) e de `Docs/marca/`. Esses documentos não têm dados pessoais nem a transcrição, por isso podem ficar públicos. Se um documento mudar em `Docs/`, copie de novo para cá.
@@ -57,7 +58,9 @@ Edite `assets/js/config.js`:
 
 **Real** (discovery de 20/11/2026): produtos, validades (palha cerca de 1 semana, bombom de uva até 3 dias), bombom de uva só por encomenda, travessa de Natal, bombom de morango planejado, retirada sem entrega, pedido e pagamento pelo WhatsApp (D01), duas sócias com o mesmo acesso (D02), tempos de produção.
 
-**Exemplo**, a substituir: preços de venda, os 4 sabores de palha (Q6), prazo mínimo (Q3), receitas e quantidades, preços de insumos, estoque, encomendas e nomes de clientes, fotos (as imagens em `assets/img/produtos/` são ilustrações; troque por fotos com o mesmo nome ou ajuste o campo `imagem`).
+**Real** (cardápio de 26/11/2026): os 4 sabores de palha e o preço da palha (R$ 5,00) e do bombom de uva no pote (R$ 8,00), com as fotos reais em `assets/img/produtos/*.jpg`.
+
+**Exemplo**, a substituir: preço do alfajor e da travessa, prazo mínimo (Q3), receitas e quantidades, preços de insumos, estoque, encomendas e nomes de clientes, e as fotos do alfajor, da travessa e do bombom de morango (as imagens `.svg` em `assets/img/produtos/` são ilustrações provisórias; troque por fotos ou ajuste o campo `imagem`).
 
 No painel, as mudanças ficam salvas só no navegador de quem está testando (`localStorage`). As datas das encomendas de exemplo são deslocadas para ficar em torno do dia em que o protótipo é aberto. O botão "Restaurar dados de exemplo" volta ao estado inicial.
 

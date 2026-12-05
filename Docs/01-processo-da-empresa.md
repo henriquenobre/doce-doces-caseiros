@@ -25,13 +25,13 @@ Doces Caseiros é uma doceria artesanal de duas sócias. Hoje a operação é fe
 | Alfajor de doce de leite | Mais fácil e rápido de fazer. Vende pouco porque o público não conhece o produto. |
 | Bombom de morango (planejado) | Ainda não está no cardápio. |
 
-Os sabores de palha italiana citados são brigadeiro tradicional, paçoca, leite Ninho e leite Ninho com óleo (tendência de mercado, também há referência a Nutella) **[confirmar a lista de 4 sabores]**.
+Os sabores de palha italiana citados são brigadeiro, paçoca, leite Ninho e leite Ninho com Oreo (lista confirmada pelo cardápio de 26/11/2026; o “óleo” da transcrição era Oreo) (tendência de mercado, também há referência a Nutella) **[confirmar a lista de 4 sabores]**.
 
 ### Volumes de referência (informados pela Isabela)
 
 - Palha italiana: cerca de **20 a 22 unidades por semana** **[confirmar o número exato]**.
 - Bombom de uva: cerca de **12 por mês**.
-- Dois "lotes" de brigadeiro de leite Ninho com óleo por mês vendem rápido.
+- Dois "lotes" de brigadeiro de leite Ninho com Oreo por mês vendem rápido.
 
 ---
 
@@ -96,7 +96,7 @@ Planejamento ──► Compras ──► Estoque ──► Produção ──► 
 | Item | Tempo |
 |---|---|
 | Lote semanal de 20 palhas italianas (preparo, corte, embalagem e limpeza) | até 4 horas |
-| Brigadeiro de leite Ninho com óleo | pouco mais de 1 hora (o que mais demora; massa mole, difícil de cortar e finalizar) |
+| Brigadeiro de leite Ninho com Oreo | pouco mais de 1 hora (o que mais demora; massa mole, difícil de cortar e finalizar) |
 | Brigadeiro tradicional | cerca de 40 min (o mais rápido; lote chega a cerca de 3 horas no total) |
 | Brigadeiro de paçoca | 30 a 40 min |
 | Bombom de uva | tempo parecido com o da palha italiana |
