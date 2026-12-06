@@ -38,7 +38,7 @@
       var faixa = document.createElement("div");
       faixa.className = "faixa-prototipo";
       var raiz = document.body.getAttribute("data-raiz") || "";
-      faixa.innerHTML = "Protótipo para validação. Palha italiana e bombom de uva têm foto e preço reais; o resto é exemplo.<a href=\"" + raiz + "validacao.html\">Roteiro de validação</a> · <a href=\"" + raiz + "plano-captacao.html\">Plano de captação</a> · <a href=\"" + raiz + "identidade/index.html\">Identidade visual</a>";
+      faixa.innerHTML = "Protótipo para validação. Palha italiana e bombom de uva têm foto e preço reais; o resto é exemplo.<a href=\"" + raiz + "validacao.html\">Roteiro de validação</a> · <a href=\"" + raiz + "plano-captacao.html\">Estratégia comercial</a> · <a href=\"" + raiz + "identidade/index.html\">Identidade visual</a>";
       document.body.insertBefore(faixa, document.body.firstChild);
     }
     var btn = $(".btn-menu"), menu = $("#menu-movel");

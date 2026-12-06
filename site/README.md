@@ -13,7 +13,7 @@ Protótipo navegável do site da **Docê · doces caseiros** (Montes Claros), fe
 | `encomendas.html` | Como encomendar, datas especiais, perguntas frequentes | PUB-04, PUB-06 |
 | `painel/index.html` | Área das sócias: encomendas com cálculo de valor, desconto, custo e margem; ingredientes necessários × estoque; estoque; receitas e custo; lista de compras | ENC, EST, REC, COM, GER-01 |
 | `validacao.html` | Roteiro com as perguntas para a conversa com as sócias, com anotações e botão para copiar as respostas | — |
-| `plano-captacao.html` | Plano de captação de clientes para encomendas, com peças de exemplo (divulgação e pós-venda) em `assets/img/plano/`. Rascunho para conversar com as sócias; tem dados pessoais (trabalho da mãe, padaria, curso), então decida antes de publicar | — |
+| `plano-captacao.html` | Estratégia comercial decidida na reunião de 05/12: a embalagem como canal de encomendas, kits de datas, textos do WhatsApp Business, estratégia do Instagram e plano da semana. Imagens em `assets/img/plano/`. Rascunho para conversar com as sócias; tem telefone comercial e @ do Instagram, então decida antes de publicar | — |
 | `identidade/` | Os guias da marca: paleta (05), manual da logo (07), redes sociais (08), design system (09) e as imagens para baixar | — |
 
 A pasta `identidade/` é uma cópia dos documentos `Docs/05`, `07`, `08` e `09`, da imagem `Docs/06-variacoes-do-logo.png`, dos PDFs de `Docs/docs da marca/` (em `identidade/pdf/`) e de `Docs/marca/`. Esses documentos não têm dados pessoais nem a transcrição, por isso podem ficar públicos. Se um documento mudar em `Docs/`, copie de novo para cá.

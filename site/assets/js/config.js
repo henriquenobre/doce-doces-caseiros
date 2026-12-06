@@ -9,9 +9,9 @@ window.DOCE_CONFIG = {
 
   // Número do WhatsApp só com dígitos: 55 + DDD + número. Ex.: "5538999998888".
   // Enquanto estiver vazio, o protótipo mostra a mensagem pronta mas não abre o WhatsApp.
-  whatsapp: "",
+  whatsapp: "5538984123508",
 
-  instagram: "", // ex.: "docedocescaseiros" (sem @). Pendente: verificar @ livre (04-achados, Q1).
+  instagram: "docescaseiros.s", // sem @
 
   // Regras de encomenda (pendências Q3 e Q4 do documento 04: valores de exemplo)
   prazoMinimoEncomendaDias: 2,

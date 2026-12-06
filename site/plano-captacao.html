@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Plano de captação de clientes · Docê</title>
-  <meta name="description" content="Como fazer mais gente encomendar na Docê: onde divulgar, peças de exemplo, pós-venda, calendário e metas.">
+  <title>Estratégia comercial · Docê</title>
+  <meta name="description" content="A embalagem como canal de vendas para fomentar encomendas: peças, kits de datas, WhatsApp Business, Instagram e plano da semana.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FFF8F5">
-  <meta property="og:title" content="Plano de captação de clientes · Docê">
-  <meta property="og:description" content="Doces feitos à mão, feitos pro cê. Plano para fazer mais gente encomendar.">
+  <meta property="og:title" content="Estratégia comercial · Docê">
+  <meta property="og:description" content="Doces feitos à mão, feitos pro cê. A embalagem chama para a encomenda.">
   <meta property="og:image" content="assets/img/redes/capa-facebook.png">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -66,9 +66,6 @@
       .plano .numero b { font-family: var(--fonte-titulo); font-weight: 600; font-size: 2.25rem; line-height: 1; color: var(--cor-marca); }
       .plano .numero span { font-size: var(--texto-pequeno); color: var(--cor-texto-suave); line-height: 1.4; }
       .plano .numero small { font-size: var(--texto-legenda); color: var(--doce-batedor-400); line-height: 1.35; margin-top: 2px; }
-      .plano .fontes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--texto-pequeno); color: var(--cor-texto-suave); }
-      .plano .fontes a { word-break: break-word; }
-      .plano h3.sub-mercado { font-size: 1.25rem; margin-top: var(--esp-4); }
       .plano .nota { background: var(--cor-aviso-fundo); border-radius: var(--raio-m); padding: var(--esp-4); font-size: var(--texto-pequeno); color: var(--cor-texto); line-height: 1.55; }
       .plano .nota b { color: var(--cor-aviso); }
       .plano .nota.info { background: var(--cor-info-fundo); }
@@ -88,7 +85,6 @@
       .plano figcaption b { color: var(--cor-texto); }
       .plano .fig-linha { display: grid; gap: var(--esp-4); align-items: start; }
       @media (min-width: 760px) { .plano .fig-linha.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plano .fig-linha.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-      .plano .fig-linha.estreita { max-width: 560px; }
       .plano .ambiente { display: grid; gap: var(--esp-4); background: var(--cor-superficie); border-radius: var(--raio-g); box-shadow: var(--sombra-1); padding: var(--esp-5); }
       .plano .ambiente-topo { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-3); align-items: center; }
       .plano .ambiente-topo h3 { font-size: 1.375rem; }
@@ -99,34 +95,47 @@
       .plano .indice { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-4); }
       .plano .indice a { text-decoration: none; background: var(--cor-superficie); border: 1.5px solid var(--cor-borda-forte); color: var(--cor-texto); border-radius: var(--raio-pilula); padding: 6px 14px; font-size: var(--texto-pequeno); font-weight: var(--peso-medio); }
       .plano .indice a:hover { border-color: var(--cor-marca); color: var(--cor-marca); }
-      .plano .semana td:first-child { white-space: nowrap; }
-      .plano .semana td:first-child small { display: block; font-weight: var(--peso-medio); color: var(--cor-texto-suave); }
-      .plano .sub { margin-top: var(--esp-6); }
       .plano .gap { display: grid; gap: var(--esp-5); }
       .plano .tag-quem { display: inline-block; font-size: var(--texto-legenda); font-weight: var(--peso-forte); background: var(--cor-marca-suave); color: var(--cor-marca-forte); border-radius: var(--raio-pilula); padding: 3px 10px; }
-      @media print { .topo, .rodape, .indice, .btn-menu { display: none !important; } .plano .rolagem { overflow: visible; box-shadow: none; } .plano table { min-width: 0; } }
+      .plano .suave { color: var(--cor-texto-suave); }
+      /* caminho do cliente */
+      .plano .caminho { display: grid; gap: var(--esp-3); }
+      @media (min-width: 860px) { .plano .caminho { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      .plano .passo { background: var(--cor-superficie); border-radius: var(--raio-m); box-shadow: var(--sombra-1); padding: var(--esp-4); display: grid; gap: 6px; align-content: start; position: relative; }
+      .plano .passo::before { content: attr(data-n); width: 34px; height: 34px; border-radius: 50%; background: var(--cor-marca); color: #fff; display: grid; place-items: center; font-family: var(--fonte-titulo); font-weight: 600; }
+      .plano .passo b { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.0625rem; color: var(--cor-texto); line-height: 1.15; }
+      .plano .passo span { font-size: var(--texto-pequeno); color: var(--cor-texto-suave); line-height: 1.4; }
+      /* mensagens para copiar */
+      .plano .msgs { display: grid; gap: var(--esp-3); }
+      @media (min-width: 860px) { .plano .msgs.duas { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+      .plano .msg { background: var(--cor-superficie); border-radius: var(--raio-m); box-shadow: var(--sombra-1); border-left: 5px solid var(--cor-marca); padding: var(--esp-4); display: grid; gap: var(--esp-2); }
+      .plano .msg-topo { display: flex; justify-content: space-between; gap: var(--esp-3); align-items: start; }
+      .plano .msg-topo b { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.0625rem; display: block; line-height: 1.2; }
+      .plano .msg-topo small { color: var(--cor-texto-suave); font-size: var(--texto-legenda); line-height: 1.35; display: block; margin-top: 2px; }
+      .plano .msg pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--fonte-texto); font-size: var(--texto-pequeno); line-height: 1.55; color: var(--cor-texto); background: var(--doce-rosa-50); border-radius: var(--raio-p); padding: 12px 14px; }
+      .plano .msg .btn { flex: none; }
+      .plano .atalho { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: .8125rem; background: var(--cor-marca-suave); color: var(--cor-marca-forte); border-radius: 6px; padding: 1px 7px; }
+      .plano .conta { display: grid; gap: var(--esp-3); }
+      @media print { .topo, .rodape, .indice, .btn-menu, .msg .btn { display: none !important; } .plano .rolagem { overflow: visible; box-shadow: none; } .plano table { min-width: 0; } }
     </style>
 
     <section class="cabeca-pagina">
       <div class="container plano">
-        <span class="rotulo">Plano de ação · captação de clientes para encomendas</span>
-        <h1>Como fazer mais gente encomendar na Docê</h1>
-        <p>Estratégia para o Natal e para os meses até o Dia da Mulher, com peças de exemplo para cada lugar onde vamos divulgar.</p>
-        <p class="texto-pequeno suave"><b>Para Isabela e Gabriela.</b> Proposta para conversarmos e ajustarmos juntos. Versão de 26 de novembro de 2026.</p>
+        <span class="rotulo">Estratégia comercial · decidida na reunião de 05/12</span>
+        <h1>A embalagem vira o nosso canal de vendas</h1>
+        <p>Cada doce que sai de casa leva junto o convite para encomendar. Este é o plano para colocar isso na rua: as peças, os kits de datas, as mensagens do WhatsApp Business e a rotina do Instagram.</p>
+        <p class="texto-pequeno suave"><b>Para Isabela e Gabriela.</b> Versão de 6 de dezembro de 2026, escrita a partir da conversa de 05/12. O que não fizer sentido na rotina de vocês sai do plano.</p>
         <nav class="indice" aria-label="Neste plano">
-          <a href="#mercado">Mercado</a>
-          <a href="#resumo">Resumo</a>
-          <a href="#ponto-de-partida">Ponto de partida</a>
-          <a href="#lugares">Onde divulgar</a>
-          <a href="#publicos">Públicos</a>
-          <a href="#ofertas">Ofertas</a>
-          <a href="#pecas">Peças</a>
+          <a href="#decisao">O que ficou decidido</a>
+          <a href="#caminho">Como funciona</a>
           <a href="#embalagem">Embalagem</a>
+          <a href="#conta">A conta</a>
+          <a href="#kits">Kits de datas</a>
+          <a href="#whatsapp">WhatsApp Business</a>
+          <a href="#instagram">Instagram</a>
           <a href="#pos-venda">Pós-venda</a>
-          <a href="#calendario">Calendário</a>
-          <a href="#natal">Natal semana a semana</a>
-          <a href="#depois">Depois do Natal</a>
-          <a href="#metas">Metas</a>
+          <a href="#semana">Semana a semana</a>
+          <a href="#metas">Como medir</a>
           <a href="#investimento">Investimento</a>
           <a href="#decidir">Para decidir</a>
         </nav>
@@ -136,542 +145,528 @@
     <section class="secao" style="padding-top:var(--esp-5)">
       <div class="container plano gap">
 
-        <!-- MERCADO -->
-        <section id="mercado" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Pesquisa de mercado</span><h2>O mercado de doces, no Brasil e em Montes Claros</h2>
-            <p>Pesquisa feita em 26/11/2026, em fontes públicas da internet. Cada número vem com a fonte e com o que ele mede. Quando o dado é de outra região ou a fonte original não é nomeada, isso está dito.</p></div>
-
-          <h3 class="sub-mercado">No Brasil: um mercado grande, que valoriza o artesanal</h3>
-          <div class="numeros">
-            <div class="numero"><b>R$ 21 bi</b><span>estimativa para 2026 de confeitaria e festas juntas, com alta de 26,3%</span><small>Giro News, 26/02/2026. A matéria não nomeia o estudo e não informa o período da alta.</small></div>
-            <div class="numero"><b>179 mil</b><span>padarias e confeitarias no país, cerca de 14,5% de todo o food service</span><small>O Hoje, 09/12/2025. Sem fonte nomeada. Soma padarias e confeitarias.</small></div>
-            <div class="numero"><b>R$ 1,2 bi</b><span>movimentados só pelo panetone entre nov/2024 e jan/2025, em quase 63% dos lares</span><small>ABIMAPI, citada pelo O Hoje. Alta de 29,6% em valor e 7,3% em volume.</small></div>
-            <div class="numero"><b>US$ 3,5 bi</b><span>confeitaria em geral em 2025, com previsão de US$ 4,8 bi em 2034</span><small>IMARC, consultoria. Inclui a indústria, então serve só como ordem de grandeza.</small></div>
-          </div>
-          <div class="bloco">
-            <h3>O que as matérias apontam como tendência</h3>
-            <ul class="lista">
-              <li><b>Doces artesanais e personalizados</b> aparecem como principais motores da demanda. A confeitaria deixou de ser “atividade complementar” e virou negócio principal para muita gente.</li>
-              <li><b>A venda acontece por encomenda,</b> por delivery, em eventos, em restaurantes e por parcerias comerciais.</li>
-              <li><b>As redes sociais empurram as encomendas.</b> Uma confeiteira de Belo Horizonte ouvida pelo O Hoje diz que elas ajudam a atrair clientes novos.</li>
-              <li><b>O Natal é a data mais forte do ano para doces.</b> O Hoje cita especialistas que dizem que 72% do consumo de panetone já acontece fora das ceias tradicionais. É um número sem fonte nomeada, então vale como sinal, não como medida.</li>
-            </ul>
-          </div>
-
-          <h3 class="sub-mercado">Quem vende e como: o retrato de quem faz doce em casa</h3>
-          <p class="suave">Não achamos esse retrato para Montes Claros. O estudo mais próximo é do Sebrae-SP, com 900 microempreendedores individuais de bolos, doces e salgados do estado de São Paulo, entrevistados em maio e divulgado em 12/12/2025 (Diário do Grande ABC). Usamos como referência, sabendo que é de outra região.</p>
-          <div class="numeros">
-            <div class="numero"><b>58%</b><span>produzem da própria casa</span><small>Só 22% têm loja de rua e 10% estão em quiosque ou shopping.</small></div>
-            <div class="numero"><b>40%</b><span>vendem por Instagram, Facebook e WhatsApp, à frente do ponto físico (23%)</span><small>Sebrae-SP, via Diário do Grande ABC.</small></div>
-            <div class="numero"><b>82%</b><span>vendem principalmente para pessoas próximas: vizinhos, amigos e família</span><small>Sebrae-SP, via Diário do Grande ABC.</small></div>
-            <div class="numero"><b>68%</b><span>têm ticket médio de até R$ 50 por cliente</span><small>A metade faz até 150 unidades por mês. Investimento inicial médio: R$ 5.345.</small></div>
-          </div>
-
-          <h3 class="sub-mercado">Em Montes Claros: uma cidade-polo com muito público</h3>
-          <div class="numeros">
-            <div class="numero"><b>414.240</b><span>habitantes, segundo o Censo 2022 do IBGE</span><small>Rádio Itatiaia, 03/07/2025. A cidade fica a 423 km de Belo Horizonte.</small></div>
-            <div class="numero"><b>289 boxes</b><span>no Mercado Municipal, com mais de 600 comerciantes</span><small>Rádio Itatiaia, 03/07/2025. Sem ano de referência.</small></div>
-            <div class="numero"><b>R$ 6,4 bi</b><span>de investimento anunciado em abril de 2025 pela Novo Nordisk para ampliar a produção na cidade</span><small>Rádio Itatiaia, 03/07/2025.</small></div>
-            <div class="numero"><b>~160</b><span>cursos de graduação e pós na Unimontes, além de um campus da UFMG</span><small>Rádio Itatiaia e Correio Braziliense, 2025.</small></div>
-          </div>
-          <div class="bloco">
-            <h3>O que dá para dizer sobre o mercado da cidade</h3>
-            <ul class="lista">
-              <li><b>Montes Claros é polo regional.</b> O Correio Braziliense (27/05/2025) descreve um comércio dinâmico, que atende “dezenas de municípios vizinhos”, com agronegócio, indústria de alimentos e de remédios, hospitais de referência e universidades. A matéria não cita fontes, então vale como retrato geral.</li>
-              <li><b>Há público universitário e de saúde,</b> o que combina com encomenda de presente, de confraternização e de agradecimento.</li>
-              <li><b>Existe um circuito de confeitaria na região.</b> A 3ª edição do evento Confeitar Norte de Minas aconteceu em Montes Claros em 22/10/2025, voltado a quem quer conquistar novos clientes (Sympla).</li>
-              <li><b>Quem vende alimento precisa seguir regras sanitárias.</b> Guias de boas práticas para confeitarias na cidade tomam como base a RDC 216/2004 da Anvisa, e a fiscalização é da vigilância sanitária municipal (BoaConta). Vale confirmar com a vigilância o que vale para a produção em casa e para a vitrine na padaria.</li>
-            </ul>
-          </div>
-          <div class="nota"><b>O que a pesquisa não encontrou:</b> um número público de quantas docerias e confeiteiras existem em Montes Claros, quanto elas faturam e quanto cobram. Esses dados não estão em fonte aberta que consegui acessar, e não vamos inventar. Para fechar essa lacuna sugerimos três passos baratos: (1) uma hora olhando Instagram e Google Maps para listar 10 concorrentes, os produtos e os preços; (2) pedir ao Sebrae-MG de Montes Claros e ao Portal do Empreendedor o número de MEIs de doces e bolos na cidade; (3) perguntar às clientes atuais onde mais compram doce.</div>
-
-          <div class="bloco">
-            <h3>O que isso significa para a Docê</h3>
-            <ul class="lista">
-              <li><b>Tem demanda por artesanal e por encomenda,</b> e é exatamente o que a Docê faz. O plano aposta nisso.</li>
-              <li><b>A concorrência é grande e mora no mesmo lugar:</b> mais da metade de quem faz doce o faz em casa e vende para gente próxima. Para se destacar, contam a marca, o cardápio claro com preço, a embalagem e o pós-venda.</li>
-              <li><b>Instagram e WhatsApp são o principal balcão.</b> Por isso o plano começa por eles, e a embalagem leva o QR do cardápio.</li>
-              <li><b>O ticket médio é baixo (até R$ 50 para a maioria).</b> Com a palha a R$ 5,00 e o bombom no pote a R$ 8,00, o pedido avulso é pequeno. A encomenda em quantidade, como o Kit Festa e a Caixa Presente, é o caminho para vender mais por cliente sem aumentar a rotina.</li>
-              <li><b>O Natal é a melhor prova.</b> A data movimenta o país inteiro e é onde o plano começa, com 29 dias pela frente.</li>
-              <li><b>A venda é, em boa parte, para pessoas próximas.</b> Isso favorece a ideia dos quatro lugares do dia a dia (padaria, curso, trabalho da mãe e frente da casa) e o pós-venda para fazer o círculo crescer por indicação.</li>
-            </ul>
-          </div>
-
-          <div class="bloco">
-            <h3>Fontes</h3>
-            <ol class="fontes">
-              <li>Giro News, “Mercado de confeitaria deve movimentar R$ 21 bilhões neste ano”, 26/02/2026: <a href="https://gironews.com/food-service/confeitaria-e-festas-devem-movimentar-r-21-bilhoes-neste-ano-aponta-levantamento/" target="_blank" rel="noopener">gironews.com</a></li>
-              <li>O Hoje, “Mercado de doces dispara no Natal e fortalece confeitarias e pequenas padarias”, 09/12/2025: <a href="https://ohoje.com/2025/12/09/mercado-de-doces/" target="_blank" rel="noopener">ohoje.com</a></li>
-              <li>Diário do Grande ABC, “Pesquisa revela que custo médio para começar na confeitaria em SP é de R$ 5,3 mil” (estudo do Sebrae-SP), 12/12/2025: <a href="https://www.dgabc.com.br/Noticia/4274181/pesquisa-revela-que-custo-medio-para-comecar-na-confeitaria-em-sp-e-de-r%24-5-3-mil" target="_blank" rel="noopener">dgabc.com.br</a></li>
-              <li>IMARC Group, mercado de confeitaria no Brasil: <a href="https://www.imarcgroup.com/report/pt-br/brazil-confectionery-market" target="_blank" rel="noopener">imarcgroup.com</a></li>
-              <li>Rádio Itatiaia, “Princesinha do Norte”, 03/07/2025 (dados do Censo 2022 do IBGE): <a href="https://www.itatiaia.com.br/montesclaros/princesinha-do-norte-neste-168-anos-conheca-mais-sobre-a-cidade-de-montes-claros/" target="_blank" rel="noopener">itatiaia.com.br</a></li>
-              <li>Correio Braziliense, “Essa cidade mineira combina economia forte, ensino e estrutura regional”, 27/05/2025: <a href="https://www.correiobraziliense.com.br/cbradar/essa-cidade-mineira-combina-economia-forte-ensino-e-estrutura-regional/" target="_blank" rel="noopener">correiobraziliense.com.br</a></li>
-              <li>Sympla, Confeitar Norte de Minas 2025: <a href="https://www.sympla.com.br/evento/confeitar-norte-de-minas-2025/2990445" target="_blank" rel="noopener">sympla.com.br</a></li>
-              <li>BoaConta, manual de boas práticas para confeitaria em Montes Claros: <a href="https://www.boaconta.com.br/manual-boas-praticas/confeitaria/montes-claros/" target="_blank" rel="noopener">boaconta.com.br</a></li>
-              <li>Para conferir os dados oficiais da cidade (população, PIB, renda): <a href="https://www.ibge.gov.br/cidades-e-estados/mg/3143302.html" target="_blank" rel="noopener">IBGE Cidades, Montes Claros</a></li>
-            </ol>
-          </div>
-        </section>
-
-        <!-- RESUMO -->
-        <section id="resumo" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Resumo</span><h2>A ideia em uma página</h2>
-            <p>A Isabela disse na conversa de 20/11 que quer vender mais por encomenda: produz a quantidade certa, combina o pagamento antes e não sobra doce. Este plano responde a uma pergunta só: de onde vão vir os novos clientes que encomendam?</p></div>
-          <div class="numeros">
-            <div class="numero"><b>29</b><span>dias até o Natal (hoje é 26/11)</span></div>
-            <div class="numero"><b>19</b><span>dias até fechar a lista de pedidos, por volta de 15/12</span></div>
-            <div class="numero"><b>4</b><span>lugares do dia a dia para começar: padaria, curso, trabalho da mãe e frente da casa</span></div>
-            <div class="numero"><b>5</b><span>ofertas de encomenda prontas para divulgar</span></div>
-          </div>
-          <div class="bloco">
-            <h3>A lógica em três passos</h3>
-            <ul class="lista">
-              <li><b>1. Facilitar o pedido.</b> Hoje o cliente fica em dúvida sobre preço, ingredientes e quantas pessoas o doce serve. Com um cardápio claro e um jeito simples de pedir, quem já quer comprar não desiste.</li>
-              <li><b>2. Chegar em quem já conhece vocês e em quem tem motivo para comprar.</b> Colegas, turma do curso, clientes da padaria, vizinhos. E quem precisa de doce em data certa: casamento, aniversário, fim de ano de empresa, presente.</li>
-              <li><b>3. Transformar cada cliente em indicação.</b> Em uma cidade onde a palha italiana já é conhecida, a recomendação de quem provou vale mais do que qualquer anúncio.</li>
-            </ul>
-          </div>
-          <div class="nota"><b>O limite é a produção, não a procura.</b> A Isabela leva até 4 horas para 20 palhas italianas (com preparo, embalagem e limpeza). Por isso o plano traz um teto de encomendas por semana e um prazo mínimo. Captar cliente que não conseguimos atender com qualidade faria mal à marca.</div>
-        </section>
-
-        <!-- PONTO DE PARTIDA -->
-        <section id="ponto-de-partida" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Ponto de partida</span><h2>O que a Docê já tem a favor</h2>
-            <p>Tudo abaixo vem da reunião de discovery, do que já foi construído no projeto e do que vocês contaram depois.</p></div>
-          <div class="rolagem"><table>
-            <thead><tr><th>O que temos</th><th>Por que ajuda a captar clientes</th></tr></thead>
-            <tbody>
-              <tr><td>Palha italiana conhecida em Montes Claros</td><td>A Isabela notou que basta dizer “palha italiana” para a pessoa se interessar. É o produto de porta de entrada.</td></tr>
-              <tr><td>Cardápio simples e fotos reais</td><td>Cinco itens com preço claro: quatro palhas italianas a R$ 5,00 e o bombom de uva no pote a R$ 8,00. Já tem foto de cada um, o que dá confiança e facilita decidir.</td></tr>
-              <tr><td>Padaria onde a Isabela trabalha</td><td>Lugar com movimento de gente todos os dias. Pode virar parceria e vitrine para os doces.</td></tr>
-              <tr><td>Curso da Gabriela, à noite, no shopping</td><td>Uma turma que convive com ela toda semana e já sabe que ela vende doce. Cada venda presencial pode virar cliente de pós-venda.</td></tr>
-              <tr><td>Trabalho da mãe</td><td>Os colegas procuram vocês porque sabem que vendem doce. É um público quente, que só precisa de um jeito fácil de pedir.</td></tr>
-              <tr><td>Frente da casa</td><td>Um ponto próprio, que trabalha o dia inteiro e não depende de ninguém. Hoje não diz que vocês aceitam encomenda.</td></tr>
-              <tr><td>Clientes recorrentes e contatos próximos</td><td>É a base mais quente. Quem já comprou tem mais chance de encomendar e de indicar.</td></tr>
-              <tr><td>Instagram dos doces, separado do pessoal</td><td>Já existe canal para mostrar produto e abrir encomendas.</td></tr>
-              <tr><td>Experiência com encomenda (casamento da Talita, Natal)</td><td>Já sabem calcular insumo e quanto fazer. Falta transformar isso em oferta repetível.</td></tr>
-              <tr><td>Identidade visual nova (logo de dois corações em linha, paleta, redes)</td><td>Material pronto para peças de divulgação com cara de marca profissional.</td></tr>
-              <tr><td>Protótipo do site com cardápio e pedido pelo WhatsApp</td><td>Responde à dúvida de preço e ingredientes e leva o cliente direto à conversa.</td></tr>
-            </tbody>
-          </table></div>
-          <div class="bloco">
-            <h3>O que está travando hoje</h3>
-            <ul class="lista">
-              <li><b>Divulgação sem rotina.</b> Postam quando sobra tempo, e às vezes o produto acaba antes de ser divulgado.</li>
-              <li><b>Doces menos conhecidos vendem pouco</b> (alfajor, bombom de uva), porque o cliente não entende o que são.</li>
-              <li><b>A venda na rua foi interrompida.</b> Fora do círculo próximo, pouca gente sabe que dá para encomendar.</li>
-              <li><b>Preço e ingredientes não estão em um lugar só.</b> Cada pedido vira uma conversa do zero.</li>
-              <li><b>Pedidos grandes com desconto</b> (por exemplo, 500 palhas) exigem saber custo e margem na hora, e hoje essa conta não está pronta.</li>
-            </ul>
-          </div>
-          <div class="nota info"><b>Conclusão:</b> o problema não é falta de produto bom. É que pouca gente fora do círculo próximo sabe que dá para encomendar, o que está disponível e quanto custa.</div>
-        </section>
-
-        <!-- LUGARES -->
-        <section id="lugares" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Onde divulgar</span><h2>Quatro lugares do dia a dia, cada um com o seu jeito</h2>
-            <p>Cada lugar tem regras diferentes, então cada um ganhou uma abordagem própria. Só a padaria aceita uma vitrine. No curso e no trabalho da mãe as pessoas já procuram vocês, então o trabalho é facilitar o pedido, sem expor nada no local.</p></div>
-
-          <article class="ambiente" id="padaria">
-            <div class="ambiente-topo"><span class="tag-quem">Isabela</span><h3>Padaria: parceria e vitrine</h3></div>
-            <div class="como">
-              <div>
-                <h4>Como funciona</h4>
-                <ul class="lista">
-                  <li>A padaria expõe de 2 a 3 produtos de pronta entrega, como a palha italiana, em um espaço do balcão ou da vitrine.</li>
-                  <li>Cada doce vai com etiqueta de preço, validade e QR do cardápio, e um expositor pequeno convida a encomendar para festas, presentes e Natal.</li>
-                  <li>Combinar com o dono um modelo simples: a padaria compra o lote, fica com uma comissão por unidade ou recebe em consignação.</li>
-                  <li>Começar pequeno: um sabor, poucas unidades e uma semana de teste. Se girar, aumenta.</li>
-                </ul>
-                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
-                <ul class="lista">
-                  <li>Conversar com o dono antes e confirmar as regras de venda de alimentos no local.</li>
-                  <li>Etiqueta em todos os doces: nome, ingredientes, validade e contato.</li>
-                  <li>Não misturar o trabalho da Isabela na padaria com a produção da Docê. Combinar horário e responsável pela reposição.</li>
-                </ul>
-              </div>
-              <figure><a href="assets/img/plano/vitrine-padaria.png" target="_blank" rel="noopener"><img src="assets/img/plano/vitrine-padaria.png" alt="Exemplo de vitrine na padaria, com os doces, preços e um expositor com QR" width="1440" height="1040" loading="lazy"></a>
-                <figcaption><b>Exemplo de vitrine.</b> Os doces com preço em cada prateleira e um expositor pequeno ao lado, com o QR do cardápio.</figcaption></figure>
-            </div>
-          </article>
-
-          <article class="ambiente" id="curso">
-            <div class="ambiente-topo"><span class="tag-quem">Gabriela</span><h3>Curso no shopping: pré-venda e pós-venda</h3></div>
-            <div class="como">
-              <div>
-                <h4>Como funciona</h4>
-                <ul class="lista">
-                  <li>Não é vitrine. A turma já sabe que a Gabriela vende doce, então basta uma mensagem simples no grupo ou no status.</li>
-                  <li>Pré-venda semanal: pedidos até quarta, retirada na quinta antes da aula. O pagamento por Pix fecha o pedido.</li>
-                  <li>Quem compra entra na lista de clientes. Com a permissão da pessoa, anota o WhatsApp para avisar quando o pedido estiver pronto.</li>
-                  <li>Essas vendas presenciais são o ponto de partida do pós-venda: mensagem no dia seguinte, pedido de foto e convite para indicar uma amiga (veja a seção Pós-venda).</li>
-                </ul>
-                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
-                <ul class="lista">
-                  <li>Ver com o curso se pode entregar no local. Se não puder, combinar a retirada na saída ou na porta.</li>
-                  <li>Respeitar o horário da aula: entregar no intervalo ou antes de começar.</li>
-                </ul>
-              </div>
-              <figure><a href="assets/img/plano/mensagens-curso-e-trabalho.png" target="_blank" rel="noopener"><img src="assets/img/plano/mensagens-curso-e-trabalho.png" alt="Exemplo de mensagens de WhatsApp para a turma do curso e para o grupo do trabalho da mãe" width="1380" height="1320" loading="lazy"></a>
-                <figcaption><b>Exemplo de mensagem para a turma</b> (à esquerda) e <b>cardápio para a mãe repassar</b> (à direita).</figcaption></figure>
-            </div>
-          </article>
-
-          <article class="ambiente" id="trabalho-mae">
-            <div class="ambiente-topo"><span class="tag-quem">Mãe</span><h3>Trabalho da mãe: facilitar o pedido</h3></div>
-            <div class="como">
-              <div>
-                <h4>Como funciona</h4>
-                <ul class="lista">
-                  <li>Sem vitrine, sem cartaz e sem divulgação no local. Os colegas já procuram vocês, então o plano é deixar o caminho curto.</li>
-                  <li>Um cardápio da semana, em imagem, pronto para a mãe mandar nos grupos e conversas dela. Quem quiser chama direto no WhatsApp.</li>
-                  <li>Encomendas de Natal e de festas entram no mesmo cardápio, com a data-limite no rodapé.</li>
-                  <li>A retirada continua combinada: na casa de vocês ou em um horário que a mãe combinar.</li>
-                </ul>
-                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
-                <ul class="lista">
-                  <li>A mãe só repassa a imagem. Não precisa anotar pedido, cobrar nem entregar nada no trabalho.</li>
-                  <li>Se algum dia ela quiser levar doces, combinar antes com o local.</li>
-                </ul>
-              </div>
-              <figure style="max-width:380px"><a href="assets/img/plano/cardapio-nova-marca.png" target="_blank" rel="noopener"><img src="assets/img/plano/cardapio-nova-marca.png" alt="Cardápio da Docê com a marca nova, as quatro palhas italianas a R$ 5 e o bombom de uva no pote a R$ 8" width="1080" height="1920" loading="lazy"></a>
-                <figcaption><b>Cardápio para a mãe repassar.</b> Mesmo cardápio que vocês usam hoje, com a marca nova, as fotos reais e os preços atuais.</figcaption></figure>
-            </div>
-          </article>
-
-          <article class="ambiente" id="frente-casa">
-            <div class="ambiente-topo"><span class="tag-quem">As duas</span><h3>Frente da casa: banner de encomendas</h3></div>
-            <div class="como">
-              <div>
-                <h4>Como funciona</h4>
-                <ul class="lista">
-                  <li>Um banner ou uma placa na frente da casa, dizendo que vocês fazem doces por encomenda. Trabalha o dia inteiro, sem dar trabalho.</li>
-                  <li>Texto curto, que se lê de longe: “doces feitos à mão”, “Encomendas de Natal, festas e presentes”, WhatsApp e QR do cardápio.</li>
-                  <li>Lona de 1 m por 50 cm presa no portão ou na grade, ou placa de PVC na parede. Pedir orçamento em duas gráficas.</li>
-                  <li>Para o resto do ano, trocar só uma faixa ou adesivo com a data da vez: Natal, Dia das Mães, Dia dos Namorados.</li>
-                </ul>
-                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
-                <ul class="lista">
-                  <li>Ver se há alguma regra do condomínio, da rua ou da prefeitura para colocar o banner.</li>
-                  <li>Pedir esta semana: gráfica costuma levar alguns dias para entregar.</li>
-                </ul>
-              </div>
-              <figure><a href="assets/img/plano/banner-frente-casa.png" target="_blank" rel="noopener"><img src="assets/img/plano/banner-frente-casa.png" alt="Exemplo de banner de encomendas na frente da casa, com texto, WhatsApp e QR do cardápio" width="1440" height="900" loading="lazy"></a>
-                <figcaption><b>Exemplo de banner.</b> O texto grande diz o que vocês vendem e como pedir. O QR leva ao cardápio.</figcaption></figure>
-            </div>
-          </article>
-
-          <div class="nota ok"><b>O que saiu do plano:</b> o cartaz no ponto de venda (“Faça sua encomenda para festas e presentes”). Não dá para colocar cartaz em nenhum desses lugares. No lugar dele ficam o cartão na embalagem e nos kits e o banner na frente da casa.</div>
-        </section>
-
-        <!-- PÚBLICOS -->
-        <section id="publicos" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Para quem vender</span><h2>Quatro públicos que encomendam</h2>
-            <p>Em vez de falar com “todo mundo”, o plano escolhe quem tem motivo claro para fazer uma encomenda. Os quatro lugares acima são o caminho até esses públicos.</p></div>
-          <div class="rolagem"><table>
-            <thead><tr><th>Público</th><th>Quando encomenda</th><th>O que oferecer</th><th>Como chegar</th></tr></thead>
-            <tbody>
-              <tr><td>1. Clientes atuais<br><small class="suave">Quem já compra palha, na padaria, no curso ou pelo WhatsApp</small></td><td>Datas comemorativas e quando quer presentear</td><td>Caixa Presente, Travessa de Natal, palha em quantidade maior</td><td>Lista de transmissão no WhatsApp, status e conversa direta</td></tr>
-              <tr><td>2. Quem comemora<br><small class="suave">Aniversário, casamento, chá de bebê, formatura, batizado</small></td><td>Com 1 a 3 semanas de antecedência</td><td>Kit Festa de palha italiana (25, 50 e 100 unidades) e lembrancinha</td><td>Indicação, Instagram com fotos de eventos, parceria com decoradoras e fotógrafas</td></tr>
-              <tr><td>3. Empresas e escritórios<br><small class="suave">Café da manhã, brinde de fim de ano, aniversariante do mês</small></td><td>Fim de ano, datas do setor, reuniões e confraternizações</td><td>Caixa corporativa com a identidade da empresa na etiqueta, entrega em quantidade fixa</td><td>Colegas do trabalho da mãe, contatos de RH e conhecidos</td></tr>
-              <tr><td>4. Quem presenteia<br><small class="suave">Dia das Mães, Namorados, agradecimento, visita ao hospital</small></td><td>Datas fixas do calendário</td><td>Caixinha de presente pronta, com cartão escrito à mão</td><td>Posts com contagem regressiva e abertura de agenda 3 semanas antes</td></tr>
-            </tbody>
-          </table></div>
-          <div class="nota"><b>Prioridade:</b> começar pelos públicos 1 e 2. Eles não exigem investimento e usam os contatos que já existem. O público 3 entra como piloto depois do Natal, quando a rotina de encomenda estiver redonda.</div>
-          <div class="nota info"><b>Para validar com vocês:</b> qual desses públicos tem mais chance em Montes Claros? Alguma amiga ou parente que organiza eventos ou trabalha em empresa grande pode ser a primeira porta.</div>
-        </section>
-
-        <!-- OFERTAS -->
-        <section id="ofertas" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">O que oferecer</span><h2>Ofertas de encomenda prontas</h2>
-            <p>Quando a oferta já está montada, o cliente decide mais rápido e a Isabela não precisa montar proposta a cada conversa.</p></div>
-          <div class="rolagem"><table>
-            <thead><tr><th>Oferta</th><th>O que é</th><th>Para quem</th><th>Observação</th></tr></thead>
-            <tbody>
-              <tr><td>Kit Festa</td><td>Palha italiana em 25, 50 ou 100 unidades, em sabores à escolha</td><td>Aniversário, casamento, chá</td><td>É o carro-chefe da encomenda. O desconto por quantidade só pode ser definido com o custo na mão.</td></tr>
-              <tr><td>Caixa Presente</td><td>Caixinha com 6 ou 9 doces variados, cartão e laço</td><td>Presente, Dia das Mães, Namorados</td><td>Ajuda a apresentar alfajor e bombom a quem ainda não conhece.</td></tr>
-              <tr><td>Travessa de Natal</td><td>Sobremesa de travessa, tamanho família</td><td>Ceia e almoço de Natal</td><td>Já está no cardápio do protótipo. Deve ter data-limite de pedido.</td></tr>
-              <tr><td>Caixa Corporativa</td><td>Quantidade fixa para escritórios, com etiqueta da empresa</td><td>Empresas e profissionais</td><td>Piloto depois do Natal. Pede nota ou combinação de pagamento à parte.</td></tr>
-              <tr><td>Bombom de uva sob encomenda</td><td>Feito para o dia, validade de até 3 dias</td><td>Qualquer data</td><td>Mantém a decisão da Isabela de só produzir sob pedido, sem perda.</td></tr>
-            </tbody>
-          </table></div>
-          <div class="bloco">
-            <h3>Regras que dão segurança para os dois lados</h3>
-            <ul class="lista">
-              <li><b>Prazo mínimo:</b> 2 a 3 dias para pedidos pequenos e 7 dias para kits grandes. (No protótipo está 2 dias; falta a Isabela confirmar.)</li>
-              <li><b>Sinal para reservar a data</b> (sugestão: 50%), com o restante na retirada. Evita desistência e já cobre os insumos.</li>
-              <li><b>Teto semanal de encomendas,</b> definido pela capacidade das duas. Quando a agenda enche, avisar “agenda fechada até dia X”. Isso passa organização e ainda cria urgência.</li>
-              <li><b>Retirada combinada</b> (como é hoje). Entrega fica fora do plano por enquanto.</li>
-              <li><b>Preço e ingredientes sempre visíveis</b> no cardápio, com quantas pessoas cada porção serve.</li>
-            </ul>
-          </div>
-          <div class="nota"><b>Pendente:</b> a palha italiana (R$ 5,00 cada, nos 4 sabores) e o bombom de uva no pote (R$ 8,00) já estão com os preços do cardápio que vocês usam hoje. Os preços dos kits e das outras ofertas ainda são exemplos. Elas só podem ser divulgadas depois que a Isabela mandar as anotações de ingredientes e preços dos mercados, para calcularmos custo e margem de cada kit.</div>
-        </section>
-
-        <!-- PEÇAS -->
-        <section id="pecas" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Como divulgar</span><h2>Peças de divulgação: WhatsApp e Instagram</h2>
-            <p>Tudo cabe na rotina de duas pessoas que também cozinham. Nenhuma ação depende de verba.</p></div>
+        <!-- DECISÃO -->
+        <section id="decisao" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">O que ficou decidido</span><h2>Vender mais é chamar quem já compra para encomendar</h2>
+            <p>O site fica para depois. Agora o foco é um só: fazer mais gente encomendar, sem aumentar o estoque e sem aumentar a rotina.</p></div>
           <div class="grade2">
             <div class="bloco">
-              <h3>WhatsApp organizado</h3>
+              <h3>Encomenda, não estoque</h3>
               <ul class="lista">
-                <li>Usar o WhatsApp Business (gratuito): catálogo com os produtos, mensagem de boas-vindas e resposta rápida com o cardápio.</li>
-                <li>Criar uma lista de transmissão com clientes que já compraram, para avisar de datas e agenda aberta.</li>
-                <li>Status 3 vezes por semana: bastidor, produto e aviso de agenda.</li>
+                <li>Só se produz o que já foi vendido: produção puxada pelo pedido.</li>
+                <li>A encomenda traz o dinheiro antes: metade para reservar a data e metade na retirada. Já dá para comprar os ingredientes.</li>
+                <li>Um pedido grande vale muitas vendas avulsas. Cem palhas, a R$ 5,00, são R$ 500,00.</li>
               </ul>
             </div>
             <div class="bloco">
-              <h3>Instagram com rotina</h3>
+              <h3>A embalagem fala com o cliente</h3>
               <ul class="lista">
-                <li>3 posts por semana: 1 de produto (o que é, ingredientes, quantas pessoas serve), 1 de bastidor e 1 de encomenda ou depoimento.</li>
-                <li>Usar os destaques já desenhados: Cardápio, Como pedir, Encomendas, Datas especiais.</li>
-                <li>Um post dedicado ao alfajor e outro ao bombom de uva, explicando o que são, como a Isabela já quer.</li>
+                <li>Muita gente que compra a palha nem sabe que a Docê faz encomenda. Ninguém contou. <b>O óbvio precisa ser dito.</b></li>
+                <li>Adesivo, cartão e sacola levam uma chamada clara: “Peça sua encomenda”.</li>
+                <li>Quem já comprou lembra de vocês na hora de uma festa e indica para os outros.</li>
+              </ul>
+            </div>
+            <div class="bloco">
+              <h3>Kits só para puxar encomenda</h3>
+              <ul class="lista">
+                <li>Kits simples nas datas comemorativas, feitos só com o que vocês já produzem.</li>
+                <li>Poucas unidades, sem estoque parado. A caixinha leva o cartão com QR e telefone.</li>
+                <li>Quem compra o kit conhece a Docê e pode encomendar a próxima festa.</li>
+              </ul>
+            </div>
+            <div class="bloco">
+              <h3>WhatsApp primeiro, Instagram de apoio</h3>
+              <ul class="lista">
+                <li>O público de vocês se sente mais à vontade pedindo no WhatsApp. O QR da embalagem abre a conversa direto.</li>
+                <li>O Instagram mostra o trabalho, dá confiança e aparece como @ no papel.</li>
+                <li>Tudo é testado por um mês, e o resultado decide o que continua.</li>
               </ul>
             </div>
           </div>
-          <div class="fig-linha dois">
-            <figure><a href="assets/img/plano/abertura-natal-feed.png" target="_blank" rel="noopener"><img src="assets/img/plano/abertura-natal-feed.png" alt="Exemplo de post de abertura de encomendas de Natal" width="1080" height="1350" loading="lazy"></a>
-              <figcaption><b>Exemplo de post de abertura.</b> Mostra as três ofertas de Natal, a data-limite e o WhatsApp. Serve para o feed, o status e os grupos.</figcaption></figure>
-            <figure><a href="assets/img/plano/contagem-regressiva-story.png" target="_blank" rel="noopener"><img src="assets/img/plano/contagem-regressiva-story.png" alt="Exemplo de story de contagem regressiva para fechar a agenda de Natal" width="1080" height="1920" loading="lazy"></a>
-              <figcaption><b>Exemplo de story de contagem regressiva</b>, para a semana de 07 a 13/12. Mostra quantas vagas ainda restam e cria urgência.</figcaption></figure>
+          <div class="nota info"><b>Fica de fora por enquanto:</b> site completo, vitrine ou venda em locais de trabalho e estudo, anúncios pagos e entrega. O canal que já funciona é o dia a dia da mãe e o boca a boca, e a embalagem vem para fortalecer os dois.</div>
+        </section>
+
+        <!-- CAMINHO -->
+        <section id="caminho" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">Como funciona</span><h2>O caminho do cliente, da palha à encomenda</h2>
+            <p>Cada etapa é simples e já existe. A estratégia é ligar as cinco.</p></div>
+          <div class="caminho">
+            <div class="passo" data-n="1"><b>Compra um doce</b><span>Palha ou bombom, pela mãe, por indicação ou direto com vocês.</span></div>
+            <div class="passo" data-n="2"><b>Lê a embalagem</b><span>“Gostou? Peça sua encomenda.” Aniversário, presente, Natal.</span></div>
+            <div class="passo" data-n="3"><b>Escaneia o QR</b><span>Abre uma conversa no WhatsApp da Docê, já escrita: “Quero o cardápio”.</span></div>
+            <div class="passo" data-n="4"><b>O WhatsApp responde</b><span>A saudação sai sozinha e o cardápio vai com um toque. Ninguém espera.</span></div>
+            <div class="passo" data-n="5"><b>Encomenda</b><span>Combina quantidade e data. Metade para reservar, metade na retirada.</span></div>
+          </div>
+          <div class="grade2">
+            <div class="bloco"><h3>Por que o QR leva ao WhatsApp</h3><p>Boa parte de quem compra é mais velha: sabe que o Instagram existe, mas não pede por ele. No WhatsApp é fácil, e a pessoa conversa com a Isabela ou a Gabriela mesmo. Quem tem vergonha de perguntar preço também ganha: o cardápio chega antes de qualquer conversa. O @ do Instagram fica no papel, para quem quiser seguir.</p></div>
+            <div class="bloco"><h3>Em toda venda, falar</h3><p>Além do papel, cada venda vira uma chance de dizer em voz alta: “a gente também faz encomenda”. Quanto mais vezes a pessoa ouve, mais fica na cabeça. Quando alguém perguntar “conhece quem faça doce para festa?”, vai lembrar da Docê.</p></div>
           </div>
         </section>
 
         <!-- EMBALAGEM -->
         <section id="embalagem" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Embalagem e kits</span><h2>O que vai junto com o doce</h2>
-            <p>Como não dá para ter cartaz nos lugares, a embalagem faz esse papel. Cada doce que sai de casa leva o jeito de encomendar junto.</p></div>
+          <div class="cabecalho-secao"><span class="rotulo">Embalagem</span><h2>As peças que vão com o doce</h2>
+            <p>Cada peça tem um tamanho e um lugar. Todas têm a mesma regra: <b>uma chamada só</b> (“Peça sua encomenda”), o logo menor do que a mensagem, o telefone, o @ e o QR que abre o WhatsApp.</p></div>
+
+          <article class="ambiente" id="adesivo">
+            <div class="ambiente-topo"><span class="tag-quem">Começa já</span><h3>Adesivo de 5 × 4,5 cm em cada doce</h3></div>
+            <div class="como">
+              <div>
+                <h4>Como funciona</h4>
+                <ul class="lista">
+                  <li>É do tamanho da palha italiana. Cola na embalagem de cada palha, de cada bombom no pote e nos kits.</li>
+                  <li>A mensagem vem primeiro: “gostou? peça sua encomenda”. O logo ficou pequeno, no canto.</li>
+                  <li>O QR abre a conversa no WhatsApp da Docê já com a frase “Quero o cardápio”.</li>
+                  <li>Dá para imprimir em casa em papel adesivo (folha A4 com 24) ou levar o PDF à gráfica.</li>
+                </ul>
+                <p style="margin-top:var(--esp-3)"><a class="btn btn-secundario btn-pequeno" href="identidade/marca/embalagem/adesivo-encomenda-whatsapp-5x4-5cm.pdf" download>PDF para a gráfica</a> <a class="btn btn-texto btn-pequeno" href="identidade/marca/embalagem/adesivos-encomenda-folha-a4.pdf" download>Folha A4 com 24</a></p>
+                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
+                <ul class="lista">
+                  <li>Teste o QR com o celular antes de imprimir muitas folhas.</li>
+                  <li>Nas épocas de data, troque a mensagem (veja a tabela mais abaixo).</li>
+                </ul>
+              </div>
+              <figure><a href="identidade/marca/embalagem/adesivo-encomenda-whatsapp-5x4-5cm.png" target="_blank" rel="noopener" style="background:#F5D3DB;padding:var(--esp-5)"><img src="identidade/marca/embalagem/adesivo-encomenda-whatsapp-5x4-5cm.png" alt="Adesivo de 5 por 4,5 centímetros com a frase Peça sua encomenda, QR do WhatsApp, telefone e Instagram" width="1200" height="1080" loading="lazy" style="max-width:360px;margin-inline:auto"></a>
+                <figcaption><b>Adesivo de embalagem, 5 × 4,5 cm.</b> Em tamanho real cabe na palma da mão.</figcaption></figure>
+            </div>
+          </article>
+
+          <article class="ambiente" id="cartao">
+            <div class="ambiente-topo"><span class="tag-quem">Dentro da encomenda</span><h3>Cartão de 9 × 5 cm: frente e verso</h3></div>
+            <div class="como">
+              <div>
+                <h4>Como funciona</h4>
+                <ul class="lista">
+                  <li>Frente: “Peça sua encomenda”, QR, telefone e @. Verso: agradecimento e convite para indicar.</li>
+                  <li>Vai grampeado na sacolinha ou solto dentro da sacola, em <b>toda encomenda e toda venda</b>.</li>
+                  <li>Na encomenda de 10 palhas desta semana, o cartão vai em todas as sacolas, como combinado.</li>
+                  <li>Serve também como cartão de visita: tem versão própria, com o logo grande.</li>
+                </ul>
+                <p style="margin-top:var(--esp-3)"><a class="btn btn-secundario btn-pequeno" href="identidade/marca/embalagem/cartao-encomenda-9x5cm.pdf" download>PDF do cartão</a> <a class="btn btn-texto btn-pequeno" href="identidade/marca/embalagem/cartao-de-visita-9x5cm.pdf" download>Cartão de visita</a></p>
+                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
+                <ul class="lista">
+                  <li>O prêmio da indicação (“desconto na próxima encomenda”) precisa ser confirmado. Veja “Para decidir”.</li>
+                </ul>
+              </div>
+              <figure><a href="identidade/marca/embalagem/cartao-encomenda-frente-verso.png" target="_blank" rel="noopener"><img src="identidade/marca/embalagem/cartao-encomenda-frente-verso.png" alt="Cartão de encomenda, frente com QR e telefone e verso com agradecimento" width="1240" height="460" loading="lazy"></a>
+                <figcaption><b>Cartão, frente e verso.</b> Impressão simples, em papel mais firme, e pronto.</figcaption></figure>
+            </div>
+          </article>
+
+          <article class="ambiente" id="sacola">
+            <div class="ambiente-topo"><span class="tag-quem">A sacola é um banner</span><h3>Sacola: usar o espaço grande</h3></div>
+            <div class="como">
+              <div>
+                <h4>Como funciona</h4>
+                <ul class="lista">
+                  <li><b>Agora:</b> gastar as sacolinhas que vocês já têm, com o cartão grampeado. Não compensa comprar outras só por isso.</li>
+                  <li><b>Na próxima compra:</b> pedir sacolas já impressas, com a arte ao lado, em uma tiragem só. Fica pronto para todas as vendas.</li>
+                  <li>A sacola é grande: serve como um banner que vai para a casa do cliente. Cabe a mensagem, o QR, o telefone e o @.</li>
+                  <li>Para fechar a arte, é só medir a área livre da sacola (largura e altura) e mandar.</li>
+                </ul>
+                <p style="margin-top:var(--esp-3)"><a class="btn btn-secundario btn-pequeno" href="identidade/marca/embalagem/arte-sacola-modelo.png" download>Arte da sacola (modelo)</a></p>
+              </div>
+              <figure><a href="assets/img/plano/sacola-encomenda.png" target="_blank" rel="noopener"><img src="assets/img/plano/sacola-encomenda.png" alt="Exemplo de sacola com a arte de encomendas e um cartão ao lado" width="1440" height="1100" loading="lazy"></a>
+                <figcaption><b>Exemplo de sacola.</b> A arte é um modelo: o tamanho final depende da sacola que vocês escolherem.</figcaption></figure>
+            </div>
+          </article>
+
+          <article class="ambiente" id="expositor">
+            <div class="ambiente-topo"><span class="tag-quem">Casamentos e festas</span><h3>Expositor de mesa</h3></div>
+            <div class="como">
+              <div>
+                <h4>Como funciona</h4>
+                <ul class="lista">
+                  <li>Em encomenda grande (100 palhas, por exemplo), não dá para colar um papel em cada doce. O expositor entra no lugar: um cartão em pé na mesa dos doces.</li>
+                  <li>Quem pergunta “de onde vem esse doce?” escaneia na hora. Casamento, aniversário e festa de empresa são ótimos para isso.</li>
+                  <li>Formato de 10 × 15 cm, impresso em papel firme e dobrado, ou em um suporte pequeno de acrílico.</li>
+                </ul>
+                <p style="margin-top:var(--esp-3)"><a class="btn btn-secundario btn-pequeno" href="identidade/marca/embalagem/expositor-mesa-10x15cm.pdf" download>PDF do expositor</a></p>
+                <h4 style="margin-top:var(--esp-4)">Cuidados</h4>
+                <ul class="lista">
+                  <li>Perguntar ao cliente se pode colocar o expositor. Alguns já têm decoração fechada.</li>
+                </ul>
+              </div>
+              <figure><a href="assets/img/plano/expositor-mesa.png" target="_blank" rel="noopener"><img src="assets/img/plano/expositor-mesa.png" alt="Expositor de mesa em pé, com foto das palhas, chamada para encomendar, QR e telefone" width="1440" height="1000" loading="lazy"></a>
+                <figcaption><b>Exemplo de expositor.</b> Uma peça para deixar na mesa dos doces.</figcaption></figure>
+            </div>
+          </article>
+
+          <div class="bloco">
+            <h3>A mensagem muda com a época</h3>
+            <p>No resto do ano, o adesivo chama para encomendar em geral. Perto das datas, ele passa a falar da data. A estrutura é a mesma, só o texto muda.</p>
+          </div>
+          <div class="rolagem"><table>
+            <thead><tr><th>Época</th><th>Mensagem no adesivo e no cartão</th><th>Quando trocar</th></tr></thead>
+            <tbody>
+              <tr><td>O ano todo</td><td>“Gostou? Peça sua encomenda: aniversário, presente, Natal e lembrancinha.”</td><td>Padrão</td></tr>
+              <tr><td>Natal · 25/12</td><td>“Encomendas de Natal até 15/12. Escaneie e peça o cardápio.”</td><td>Agora</td></tr>
+              <tr><td>Dia da Mulher · 08/03/2027</td><td>“Presenteie com doce feito à mão. Encomendas até 03/03.”</td><td>15/02</td></tr>
+              <tr><td>Páscoa · 28/03/2027</td><td>Proposta a definir. A Isabela decide se entra.</td><td>01/03</td></tr>
+              <tr><td>Dia das Mães · 09/05/2027</td><td>“Surpreenda sua mãe. Caixinha de presente com cartão. Até 02/05.”</td><td>12/04</td></tr>
+              <tr><td>Dia dos Namorados · 12/06/2027</td><td>“Kit para dois, com preço de Namorados. Até 05/06.”</td><td>17/05</td></tr>
+              <tr><td>Dia dos Pais · 08/08/2027</td><td>“Doce para o seu pai. Até 01/08.”</td><td>12/07</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- A CONTA -->
+        <section id="conta" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">Quanto custa e se compensa</span><h2>A conta da embalagem</h2>
+            <p>A embalagem custa um pouco do lucro de cada doce. Ela se paga quando gera uma encomenda. Os números abaixo são os que apareceram na reunião, e a Isabela confirma.</p></div>
+          <div class="numeros">
+            <div class="numero"><b>R$ 5,00</b><span>preço da palha italiana</span><small>Manter por enquanto.</small></div>
+            <div class="numero"><b>~ R$ 2,50</b><span>lucro por palha, mais ou menos</span><small>Estimativa dita na reunião.</small></div>
+            <div class="numero"><b>~ R$ 0,50</b><span>custo de imprimir o adesivo, por doce</span><small>O lucro cai para uns R$ 2,00.</small></div>
+            <div class="numero"><b>R$ 500</b><span>uma encomenda de 100 palhas</span><small>Lucro de cerca de R$ 250.</small></div>
+          </div>
+          <div class="bloco conta">
+            <h3>Fazendo a conta</h3>
+            <ul class="lista">
+              <li>Se saírem 20 palhas por semana, o adesivo custa cerca de <b>R$ 10 por semana</b>.</li>
+              <li>Uma única encomenda de 100 palhas deixa cerca de <b>R$ 250 de lucro</b>. É o suficiente para pagar uns <b>6 meses</b> de adesivos.</li>
+              <li>Na encomenda grande não vai adesivo em cada doce. Vão o cartão e o expositor, que custam bem menos.</li>
+            </ul>
+          </div>
           <div class="grade2">
+            <div class="bloco"><h3>Não é hora de subir o preço</h3><p>O lucro por doce cai um pouco, mas o objetivo é outro: trazer pedidos grandes. Antes de mexer no preço, vale pesquisar quanto outras docerias da cidade cobram. Se estiverem mais caras, dá para acompanhar o mercado, e a qualidade de vocês sustenta isso.</p></div>
+            <div class="bloco"><h3>Teste de um mês</h3><p>De 07/12 a 07/01, todo doce sai com o adesivo. No fim do mês, olhar três coisas: quantas conversas vieram pelo QR, quantas viraram encomenda e quanto custou. Se nenhuma encomenda veio, o problema pode ser o texto ou a oferta, e a gente muda e testa de novo. Se vieram, a embalagem fica e a sacola impressa entra.</p></div>
+          </div>
+        </section>
+
+        <!-- KITS -->
+        <section id="kits" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">Kits de datas comemorativas</span><h2>Kits simples que levam à encomenda</h2>
+            <p>O kit não é o negócio, é a porta de entrada. Quem compra uma caixinha de Natal fica com o telefone da Docê em casa e pode encomendar a festa de janeiro.</p></div>
+          <div class="fig-linha dois">
+            <figure><a href="assets/img/plano/kit-natal-saquinho.png" target="_blank" rel="noopener"><img src="assets/img/plano/kit-natal-saquinho.png" alt="Saquinho transparente com mini alfajores e cartão de Feliz Natal, frente e verso" width="1500" height="900" loading="lazy"></a>
+              <figcaption><b>Kit de Natal.</b> Saquinho transparente com mini alfajores (a foto é de um saquinho com 3), cartão “Feliz Natal” e, no verso, o convite para encomendar.</figcaption></figure>
             <div class="bloco">
-              <h3>Cartão pequeno em cada embalagem</h3>
+              <h3>Como montar o kit</h3>
               <ul class="lista">
-                <li>Frente: logo, a frase “feito à mão, feito pro cê” e o QR do cardápio.</li>
-                <li>Verso: agradecimento e o convite de indicação (“você e quem indicar ganham 1 alfajor na próxima encomenda”).</li>
-                <li>Serve para os doces da padaria, do curso, da casa e das encomendas.</li>
+                <li>Só produtos que vocês já fazem, em saquinho ou caixinha transparente que já usam. Sem comprar pelúcia nem enfeite caro.</li>
+                <li>Um cartão simples com a mensagem da data e, atrás, QR, telefone e @.</li>
+                <li>Poucas unidades, para ver como funciona. Não fazer um estoque grande.</li>
+                <li>Divulgar para quem já compra: “agora no Natal temos este kitzinho”.</li>
+                <li><b>Nunca dar o doce de brinde.</b> Quando o produto vira brinde, perde valor na cabeça do cliente.</li>
+              </ul>
+              <p><a class="btn btn-secundario btn-pequeno" href="identidade/marca/embalagem/cartao-kit-natal-9x5cm.pdf" download>PDF do cartão de Natal</a></p>
+            </div>
+          </div>
+          <div class="rolagem"><table>
+            <thead><tr><th>Kit</th><th>O que é</th><th>Preço</th><th>Observação</th></tr></thead>
+            <tbody>
+              <tr><td>Caixinha de Natal</td><td>4 mini alfajores em saquinho ou caixa transparente, com o cartão “Feliz Natal”</td><td>R$ 20 (exemplo)</td><td>Foi o exemplo da reunião. Confirmar custo e preço.</td></tr>
+              <tr><td>Amigo doce simples</td><td>Um doce ou dois, embalados com cartão</td><td>Até R$ 10 (exemplo)</td><td>Para amigo oculto e lembrança barata.</td></tr>
+              <tr><td>Amigo doce de empresa</td><td>Caixinha maior, com mistura de doces</td><td>Até R$ 50 (exemplo)</td><td>Para confraternização de empresa. Combinar pelo WhatsApp.</td></tr>
+              <tr><td>Travessa de Natal</td><td>Sobremesa de travessa, tamanho família</td><td>A definir</td><td>A Gabriela notou que a sobremesa chama mais gente neste Natal do que o kit pequeno do ano passado.</td></tr>
+              <tr><td>Namorados, Mães e Pais</td><td>Caixinha de presente com cartão da data</td><td>Preço da data</td><td>Entra só se a Isabela quiser. Veja o calendário acima.</td></tr>
+            </tbody>
+          </table></div>
+          <div class="nota"><b>Atenção ao Natal:</b> as encomendas fecham por volta de 15/12. Se o kit for entrar neste ano, ele precisa estar definido e embalado até o fim desta semana. Se não der tempo, fica para o Dia da Mulher.</div>
+        </section>
+
+        <!-- WHATSAPP -->
+        <section id="whatsapp" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">WhatsApp Business · (38) 98412-3508</span><h2>Mensagens automáticas e respostas prontas</h2>
+            <p>O WhatsApp Business é gratuito e já resolve o que a gente combinou: cardápio sem ficar mandando toda hora, resposta para quem tem vergonha de perguntar preço e um jeito organizado de receber a encomenda.</p></div>
+          <div class="fig-linha dois">
+            <figure><a href="assets/img/plano/whatsapp-mensagem-automatica.png" target="_blank" rel="noopener"><img src="assets/img/plano/whatsapp-mensagem-automatica.png" alt="Exemplo de conversa no WhatsApp: o cliente pede o cardápio, recebe a saudação automática, o cardápio e as perguntas da encomenda" width="1080" height="1500" loading="lazy"></a>
+              <figcaption><b>Como fica para o cliente.</b> Ele escaneia o QR, a conversa abre já escrita, e a saudação e o cardápio chegam logo.</figcaption></figure>
+            <div class="bloco">
+              <h3>Para configurar</h3>
+              <ul class="lista">
+                <li>Ativar o WhatsApp Business no número comercial (38) 98412-3508. O chip precisa estar com crédito para receber o código.</li>
+                <li><b>Perfil:</b> nome “Docê · doces caseiros”, foto com o logo, descrição curta, cidade e horário.</li>
+                <li><b>Catálogo:</b> cada doce com foto, nome e preço. O cliente abre pelo nome da Docê no topo da conversa.</li>
+                <li><b>Mensagem de saudação:</b> sai sozinha para quem escreve pela primeira vez. Use o texto 1.</li>
+                <li><b>Mensagem de ausência:</b> avisa quando vocês estão ocupadas ou fora do horário. Use o texto 4.</li>
+                <li><b>Respostas rápidas:</b> digite <span class="atalho">/cardapio</span> ou <span class="atalho">/encomenda</span> na conversa e o texto inteiro aparece. É onde entram os textos 2 e 3.</li>
+                <li><b>Etiquetas:</b> “novo”, “orçamento”, “reservado”, “pago”, “entregue”. Ajudam a não perder pedido.</li>
               </ul>
             </div>
+          </div>
+          <div class="nota info"><b>O que é automático e o que é com um toque.</b> A saudação e a ausência saem sozinhas. O cardápio e as perguntas da encomenda saem com um toque, pela resposta rápida. Já poupa o trabalho de escrever tudo de novo, e não precisa de nenhuma ferramenta extra. Troque o que está entre [colchetes] antes de salvar.</div>
+
+          <h3 style="font-size:1.25rem;margin-top:var(--esp-4)">Para o cliente chegar e pedir</h3>
+          <div class="msgs duas">
+            <div class="msg"><div class="msg-topo"><div><b>1. Saudação</b><small>Configurar em Mensagem de saudação. Sai sozinha.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m1">Copiar</button></div>
+<pre id="m1">Oi! Que bom ter você por aqui 💗
+Aqui é a Docê, doces caseiros feitos à mão em Montes Claros.
+
+Já te mando o cardápio. Se for encomenda para aniversário, presente, Natal ou festa, me conta o que você precisa e para qual dia. 🍬</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>2. Cardápio</b><small>Resposta rápida <span class="atalho">/cardapio</span>. Anexe a imagem do cardápio.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m2">Copiar</button></div>
+<pre id="m2">Esse é o nosso cardápio 👇
+Palha italiana (brigadeiro, leite ninho, leite ninho com Oreo e paçoca): R$ 5,00 cada
+Bombom de uva no pote: R$ 8,00 (feito sob encomenda)
+
+Para encomendar é só me dizer o que você quer, quantos e para qual dia. 💗</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>3. Montar a encomenda</b><small>Resposta rápida <span class="atalho">/encomenda</span></small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m3">Copiar</button></div>
+<pre id="m3">Vamos montar a sua encomenda! Me conta:
+1) O que você quer e quantos de cada
+2) Para qual dia (e se é aniversário, presente ou festa)
+3) Se vai retirar com a gente
+
+Com isso já te passo o valor e a data certinha. 🍬</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>4. Ausência</b><small>Configurar em Mensagem de ausência.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m4">Copiar</button></div>
+<pre id="m4">Oi! Recebi a sua mensagem 💗
+Agora estamos fora do horário, mas respondemos [dias e horário de atendimento].
+
+Se for encomenda, já deixe aqui o que você quer, quantos e para qual dia, que eu te retorno com o valor.</pre></div>
+          </div>
+
+          <h3 style="font-size:1.25rem;margin-top:var(--esp-4)">Para fechar e entregar a encomenda</h3>
+          <div class="msgs duas">
+            <div class="msg"><div class="msg-topo"><div><b>5. Confirmação e sinal</b><small>Depois que combinaram quantidade, valor e dia.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m5">Copiar</button></div>
+<pre id="m5">Combinado, [nome]! Sua encomenda:
+• [quantidade e doces]
+• Retirada: [dia] às [hora]
+• Valor: R$ [valor]
+
+Para reservar a data, preciso de metade do valor (R$ [sinal]) por Pix. Chave: [chave Pix]. O restante você acerta na retirada. Assim que o Pix cair, eu confirmo aqui 💗</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>6. Pedido grande</b><small>Para festa, casamento e empresa.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m6">Copiar</button></div>
+<pre id="m6">Que legal! Para [quantidade] precisamos de [prazo] de antecedência.
+Me diz os sabores e o dia da retirada, que eu te passo o valor ainda hoje. Se quiser, também levamos um expositor com o nosso contato para a mesa dos doces. 🍬</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>7. Lembrete de retirada</b><small>Na véspera.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m7">Copiar</button></div>
+<pre id="m7">Oi, [nome]! Passando para lembrar que a sua encomenda fica pronta [amanhã, dia e hora].
+Retirada em [endereço ou bairro]. Se tiver qualquer imprevisto, é só me avisar 💗</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>8. Só retirada</b><small>Para quem pergunta se entrega.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m8">Copiar</button></div>
+<pre id="m8">Por enquanto trabalhamos só com retirada, combinada por aqui, em [bairro]. A gente combina o dia e o horário que ficar melhor para você 💗</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>9. Agenda fechada</b><small>Quando a data já está cheia ou passou do prazo.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m9">Copiar</button></div>
+<pre id="m9">Oi, [nome]! Obrigada por pensar na Docê 💗
+As encomendas para [Natal] fecharam em [15/12] e a nossa agenda está cheia. Posso te atender para [próxima data]? Se quiser, te aviso assim que abrirmos de novo.</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>10. Quem pediu o cardápio e sumiu</b><small>Dois dias depois, uma vez só.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m10">Copiar</button></div>
+<pre id="m10">Oi, [nome]! Vi que você pediu o nosso cardápio. Ficou alguma dúvida? Se você estiver pensando em alguma data especial, me conta que eu te ajudo a montar 💗</pre></div>
+          </div>
+
+          <h3 style="font-size:1.25rem;margin-top:var(--esp-4)">Para depois da entrega</h3>
+          <div class="msgs duas">
+            <div class="msg"><div class="msg-topo"><div><b>11. Pós-venda</b><small>No dia seguinte à entrega ou à compra.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m11">Copiar</button></div>
+<pre id="m11">Oi, [nome]! Tudo bem? Passando para saber o que você achou dos doces 🍬 Foi tudo como você queria?</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>12. Gostou: foto e indicação</b><small>Quando a pessoa responde bem.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="m12">Copiar</button></div>
+<pre id="m12">Que bom que gostou! 💗
+Se tiver uma foto, eu adoraria ver. Posso repostar nos stories, se você deixar?
+
+E lembra: a gente também faz encomenda para aniversário, presente e Natal. Se alguém perguntar, pode indicar a Docê! [Quem indica e quem é indicada ganham desconto na próxima encomenda.]</pre></div>
+          </div>
+        </section>
+
+        <!-- INSTAGRAM -->
+        <section id="instagram" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">Instagram · @docescaseiros.s</span><h2>O Instagram mostra o trabalho e leva à conversa</h2>
+            <p>Hoje o Instagram ajuda: tem gente que manda mensagem perguntando preço e encomenda. Falta uma rotina e um caminho claro até o WhatsApp. Quem decide o que funciona são as encomendas que chegam, não as curtidas.</p></div>
+
+          <div class="fig-linha dois">
+            <figure><a href="assets/img/plano/ig-bio-perfil.png" target="_blank" rel="noopener"><img src="assets/img/plano/ig-bio-perfil.png" alt="Exemplo de perfil do Instagram com foto, nome, bio, link do WhatsApp e destaques numerados" width="1240" height="1350" loading="lazy"></a>
+              <figcaption><b>1. Perfil que explica o negócio.</b> Foto, nome, bio com “encomendas”, link do WhatsApp e destaques. Na hora, quem entra entende o que vocês fazem.</figcaption></figure>
             <div class="bloco">
-              <h3>Etiqueta nos kits</h3>
+              <h3>Texto da bio e do link</h3>
               <ul class="lista">
-                <li>Selo redondo da marca no centro da caixa e uma etiqueta com o nome do kit, a data de preparo e a validade.</li>
-                <li>Ajuda a apresentar o produto, aumenta o valor percebido e deixa a embalagem com cara de marca.</li>
-                <li>Começar com poucas unidades, até validar o modelo.</li>
+                <li>O link da bio é o do WhatsApp: <b>wa.me/5538984123508</b>. Para abrir já com “Quero o cardápio”, use o endereço do QR: <b>wa.me/5538984123508?text=Quero%20o%20card%C3%A1pio</b>.</li>
+                <li>Os destaques já estão desenhados na página de identidade visual: Cardápio, Como pedir, Encomendas, Datas especiais e Bastidores.</li>
+                <li>Marcar a localização Montes Claros em todo post.</li>
               </ul>
+              <div class="msg" style="border-left-color:var(--doce-doce-de-leite)"><div class="msg-topo"><div><b>Bio</b><small>Quatro linhas curtas.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="bio">Copiar</button></div>
+<pre id="bio">Doces feitos à mão, feitos pro cê 💗
+📍 Montes Claros · MG
+🎂 Encomendas para festas, presentes e Natal
+👇 Peça o cardápio no WhatsApp</pre></div>
             </div>
+          </div>
+
+          <div class="bloco">
+            <h3>2. Rotina da semana: 3 posts e 3 stories</h3>
+            <p>O tempo das duas é curto, então a rotina é pequena e repetível. Segunda, quarta e sexta, sempre com a mesma chamada no final: “Chame no WhatsApp”.</p>
+          </div>
+          <div class="rolagem"><table>
+            <thead><tr><th>Dia</th><th>Post</th><th>O que mostrar</th><th>Chamada</th></tr></thead>
+            <tbody>
+              <tr><td>Segunda</td><td>Produto</td><td>Foto de um doce: o que é, de que é feito, tamanho. Alfajor e bombom de uva merecem um post cada, porque ainda são pouco conhecidos.</td><td>“Também fazemos em quantidade, para sua festa.”</td></tr>
+              <tr><td>Quarta</td><td>Encomenda</td><td>Como encomendar, o kit da data, a contagem regressiva ou uma encomenda entregue.</td><td>“Chame no WhatsApp.”</td></tr>
+              <tr><td>Sexta</td><td>Prova social ou bastidor</td><td>Cliente com o doce (com autorização), um print de elogio ou a produção do dia.</td><td>“Quer o seu? Peça sua encomenda.”</td></tr>
+              <tr><td>Stories<br><small class="suave">3 vezes por semana</small></td><td>Dia a dia</td><td>Bastidor, enquete (“qual sabor?”), contagem regressiva, repost de clientes e o link do cardápio.</td><td>Link para o WhatsApp.</td></tr>
+            </tbody>
+          </table></div>
+          <div class="fig-linha dois">
+            <figure><a href="assets/img/plano/ig-post-encomendas.png" target="_blank" rel="noopener"><img src="assets/img/plano/ig-post-encomendas.png" alt="Post do Instagram: Aqui também tem encomenda, com foto das palhas e telefone" width="1080" height="1350" loading="lazy"></a>
+              <figcaption><b>Post de encomenda (quarta).</b> Diz em uma frase que a Docê faz encomenda, para quem e como chamar.</figcaption></figure>
+            <figure><a href="assets/img/plano/ig-post-como-encomendar.png" target="_blank" rel="noopener"><img src="assets/img/plano/ig-post-como-encomendar.png" alt="Post do Instagram: Como encomendar em três passos" width="1080" height="1350" loading="lazy"></a>
+              <figcaption><b>Post “Como encomendar”.</b> Três passos curtos. Vale fixar no topo do perfil.</figcaption></figure>
           </div>
           <div class="fig-linha dois">
-            <figure><a href="assets/img/plano/cartao-embalagem.png" target="_blank" rel="noopener"><img src="assets/img/plano/cartao-embalagem.png" alt="Exemplo de cartão de embalagem, frente e verso, com QR do cardápio e convite de indicação" width="1200" height="720" loading="lazy"></a>
-              <figcaption><b>Exemplo de cartão, frente e verso.</b> O QR é só uma amostra. Na versão final entra o do cardápio.</figcaption></figure>
-            <figure><a href="assets/img/plano/etiqueta-caixa-presente.png" target="_blank" rel="noopener"><img src="assets/img/plano/etiqueta-caixa-presente.png" alt="Exemplo de Caixa Presente com selo redondo e etiqueta com data e validade" width="1200" height="900" loading="lazy"></a>
-              <figcaption><b>Exemplo de Caixa Presente</b> com o selo da marca e a etiqueta de data e validade.</figcaption></figure>
+            <figure style="max-width:420px"><a href="assets/img/plano/ig-story-cardapio.png" target="_blank" rel="noopener"><img src="assets/img/plano/ig-story-cardapio.png" alt="Story do Instagram: quer ver o cardápio, com o cardápio no celular e o prazo de Natal" width="1080" height="1920" loading="lazy"></a>
+              <figcaption><b>Story com o link do cardápio.</b> Troque a data conforme a época. No Instagram, coloque o botão de link por cima.</figcaption></figure>
+            <figure style="max-width:420px"><a href="assets/img/plano/cardapio-whatsapp.png" target="_blank" rel="noopener"><img src="assets/img/plano/cardapio-whatsapp.png" alt="Cardápio da Docê com as palhas italianas a R$ 5, o bombom de uva a R$ 8, telefone e Instagram" width="1080" height="1920" loading="lazy"></a>
+              <figcaption><b>Cardápio.</b> A mesma imagem vale para o WhatsApp, o story e o destaque “Cardápio”.</figcaption></figure>
           </div>
+
+          <h3 style="font-size:1.25rem;margin-top:var(--esp-4)">Legendas prontas</h3>
+          <div class="msgs duas">
+            <div class="msg"><div class="msg-topo"><div><b>Post de encomenda</b><small>Para a quarta-feira.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="l1">Copiar</button></div>
+<pre id="l1">Você já provou a nossa palha italiana? 🍬
+Além dos doces do dia a dia, a gente faz encomenda para aniversário, presente, lembrancinha e Natal, na quantidade que você precisar.
+
+Chame no WhatsApp: (38) 98412-3508 (link na bio)
+📍 Montes Claros · MG
+#montesclaros #docescaseiros #palhaitaliana #encomendas #docesmontesclaros</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>Como encomendar</b><small>Para fixar no perfil.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="l2">Copiar</button></div>
+<pre id="l2">Encomendar é simples 💗
+1) Escolha no cardápio
+2) Chame no WhatsApp (38) 98412-3508 e diga o que quer, quantos e para qual dia
+3) Reserve a data com metade do valor e retire no dia combinado
+
+Link na bio.</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>Contagem regressiva</b><small>Para a semana antes de fechar a agenda.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="l3">Copiar</button></div>
+<pre id="l3">Faltam [X] dias para fechar as encomendas de [Natal]! 🎄
+Quem pediu primeiro garantiu a data. Chame no WhatsApp: (38) 98412-3508 (link na bio).</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>Quem provou</b><small>Com a autorização da cliente.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="l4">Copiar</button></div>
+<pre id="l4">“[comentário da cliente]” 💗
+Obrigada, [nome], por escolher a Docê! Quer fazer a sua encomenda também? Chame no WhatsApp (38) 98412-3508.</pre></div>
+          </div>
+
+          <h3 style="font-size:1.25rem;margin-top:var(--esp-4)">3. Mensagem ativa: 10 seguidores por dia</h3>
+          <div class="fig-linha dois">
+            <figure><a href="assets/img/plano/ig-mensagem-direct.png" target="_blank" rel="noopener"><img src="assets/img/plano/ig-mensagem-direct.png" alt="Exemplo de mensagem no Direct do Instagram convidando um seguidor a conhecer as encomendas" width="1080" height="1350" loading="lazy"></a>
+              <figcaption><b>Mensagem no Direct.</b> Um texto curto, com o nome da pessoa e o link do WhatsApp.</figcaption></figure>
+            <div class="bloco">
+              <h3>Como fazer</h3>
+              <ul class="lista">
+                <li>Deixar o texto copiado. Todo dia, mandar para <b>10 pessoas</b> que já seguem a Docê, trocando só o nome.</li>
+                <li>Muita gente seguiu uma vez e nunca mais viu um post. A mensagem faz a pessoa voltar ao perfil e saber que existe encomenda.</li>
+                <li>Mandar poucas por dia. O Instagram não gosta de conta que manda muita mensagem de uma vez.</li>
+                <li>Anotar quem respondeu e quem pediu cardápio. É assim que a gente enxerga o resultado.</li>
+                <li>Para quem já comprou, usar o texto de recompra, mais pessoal.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="msgs duas">
+            <div class="msg"><div class="msg-topo"><div><b>Convite para seguidores</b><small>Texto principal.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="d1">Copiar</button></div>
+<pre id="d1">Oi, [nome]! Tudo bem? Aqui é a [Gabriela], da Docê 💗
+Como você já nos segue, queria te contar que, além dos doces do dia a dia, a gente faz encomendas para aniversário, presente e Natal.
+Quer ver o cardápio? É só chamar aqui: wa.me/5538984123508?text=Quero%20o%20card%C3%A1pio</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>Perto de uma data</b><small>Com contagem regressiva.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="d2">Copiar</button></div>
+<pre id="d2">Oi, [nome]! Faltam [X] dias para fechar as encomendas de [Natal] aqui na Docê 🎄
+Se você pensa em doce para a ceia, o amigo oculto ou a família, me chama que eu te mando o cardápio: wa.me/5538984123508?text=Quero%20o%20card%C3%A1pio</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>Quem já comprou</b><small>Recompra e indicação.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="d3">Copiar</button></div>
+<pre id="d3">Oi, [nome]! Faz um tempinho que você provou os nossos doces 🍬 Tem alguma data especial chegando? A gente faz encomenda na quantidade que você precisar: wa.me/5538984123508?text=Quero%20o%20card%C3%A1pio</pre></div>
+            <div class="msg"><div class="msg-topo"><div><b>Resposta a quem respondeu</b><small>Para dar sequência.</small></div><button class="btn btn-secundario btn-pequeno" type="button" data-copiar="d4">Copiar</button></div>
+<pre id="d4">Que bom! 💗 Pode chamar no WhatsApp (38) 98412-3508 que lá eu te mando o cardápio e a gente combina tudo. Qualquer dúvida é só falar 🍬</pre></div>
+          </div>
+          <div class="nota"><b>Regra de ouro:</b> toda estratégia precisa de um número. No Instagram, o número é “quantas conversas e encomendas vieram dele”. Em toda encomenda, pergunte “como você conheceu a Docê?” e anote.</div>
         </section>
 
         <!-- PÓS-VENDA -->
         <section id="pos-venda" class="pilha">
           <div class="cabecalho-secao"><span class="rotulo">Pós-venda e indicação</span><h2>Transformar cada venda em um cliente que volta</h2>
-            <p>Vale para toda venda, mas é nas vendas presenciais (padaria, curso, casa) que ele mais ajuda, porque a pessoa já conhece vocês e é fácil pedir o contato.</p></div>
-          <div class="fig-linha dois">
-            <figure><a href="assets/img/plano/pos-venda-whatsapp.png" target="_blank" rel="noopener"><img src="assets/img/plano/pos-venda-whatsapp.png" alt="Linha do tempo do pós-venda e exemplo de conversa de WhatsApp no dia seguinte à entrega" width="1180" height="1400" loading="lazy"></a>
-              <figcaption><b>Exemplo de pós-venda.</b> Quatro momentos simples e uma conversa de exemplo, curta e sem pressão.</figcaption></figure>
-            <figure><a href="assets/img/plano/quem-provou.png" target="_blank" rel="noopener"><img src="assets/img/plano/quem-provou.png" alt="Exemplo de post Quem provou, com o comentário de uma cliente" width="1080" height="1350" loading="lazy"></a>
-              <figcaption><b>Exemplo de post “Quem provou”.</b> O texto entre colchetes é o espaço do comentário real da cliente, usado só com autorização.</figcaption></figure>
-          </div>
+            <p>Depois de toda venda, uma mensagem curta. Quem comprou pela primeira vez é quem mais precisa dela.</p></div>
           <div class="grade2">
-            <div class="bloco">
-              <h3>Indicação premiada</h3>
+            <div class="bloco"><h3>O que fazer</h3>
               <ul class="lista">
-                <li>Mensagem pronta no pós-venda: “Gostou? Indique uma amiga.”</li>
-                <li>Quem indica e a indicada ganham algo simples: 1 alfajor de brinde na próxima encomenda.</li>
-                <li>Anotar quem indicou quem em uma lista simples.</li>
-              </ul>
-            </div>
-            <div class="bloco">
-              <h3>Prova social</h3>
+                <li>No dia seguinte, perguntar o que a pessoa achou (texto 11).</li>
+                <li>Se gostou, pedir uma foto e lembrar que a Docê faz encomenda (texto 12).</li>
+                <li>Repostar nos stories o que a cliente mandar, com autorização. É a melhor prova de qualidade.</li>
+                <li>Guardar os prints de elogio para virar post “Quem provou”.</li>
+              </ul></div>
+            <div class="bloco"><h3>Indicação, sem dar o doce de brinde</h3>
               <ul class="lista">
-                <li>Pedir foto e um comentário de cada cliente de encomenda, sempre com autorização.</li>
-                <li>Guardar prints de elogios no WhatsApp para virar post e o destaque “Quem provou”.</li>
-                <li>Fotografar cada encomenda entregue, com a embalagem da Docê.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="bloco">
-            <h3>Parcerias locais</h3>
-            <ul class="lista">
-              <li>Decoradoras de festa, fotógrafas, cerimonialistas, buffets pequenos e lojas de presente, além da padaria.</li>
-              <li>Oferecer amostra e deixar cartão. Combinar indicação mútua, sem comissão no começo.</li>
-              <li>Meta simples: 5 conversas com parceiras no primeiro mês.</li>
-            </ul>
+                <li>Quem indica e quem é indicada ganham um benefício na próxima encomenda. Como o doce de brinde perde valor, o melhor é um <b>desconto</b>.</li>
+                <li>Anotar quem indicou quem, em uma lista simples.</li>
+                <li>O valor do desconto precisa caber na margem. Veja “Para decidir”.</li>
+              </ul></div>
           </div>
         </section>
 
-        <!-- CALENDÁRIO -->
-        <section id="calendario" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Calendário comercial</span><h2>Datas para abrir encomendas</h2>
-            <p>Cada data tem uma abertura de agenda (quando começar a divulgar) e um fechamento (último dia para pedir).</p></div>
+        <!-- SEMANA A SEMANA -->
+        <section id="semana" class="pilha">
+          <div class="cabecalho-secao"><span class="rotulo">Plano de ação</span><h2>Da semana de 07/12 até o fim de dezembro</h2>
+            <p>O que cabe nos dias que faltam para as encomendas de Natal, sem atrapalhar os estudos. O que não der, sai.</p></div>
           <div class="rolagem"><table>
-            <thead><tr><th>Data</th><th>Abrir divulgação</th><th>Fechar pedidos</th><th>Oferta principal</th></tr></thead>
+            <thead><tr><th>Quando</th><th>O que fazer</th><th>Quem</th></tr></thead>
             <tbody>
-              <tr><td>Natal · 25/12/2026</td><td>26/11 (agora)</td><td>Cerca de 15/12</td><td>Travessa de Natal, Caixa Presente, Kit Festa de confraternização</td></tr>
-              <tr><td>Ano Novo · 31/12/2026</td><td>05/12</td><td>Cerca de 22/12</td><td>Caixa Presente e Kit Festa de 25 e 50</td></tr>
-              <tr><td>Carnaval · fev/2027</td><td>Janeiro</td><td>1 semana antes</td><td>Kit Festa e palha em quantidade (opcional, conforme a energia das sócias)</td></tr>
-              <tr><td>Dia da Mulher · 08/03/2027</td><td>15/02</td><td>03/03</td><td>Caixa Presente, Caixa Corporativa para empresas</td></tr>
-              <tr><td>Páscoa · 28/03/2027</td><td>01/03</td><td>20/03</td><td>Proposta nova a definir (ex.: ovo de colher ou bombom). A Isabela decide se entra.</td></tr>
-              <tr><td>Dia das Mães · 09/05/2027</td><td>12/04</td><td>02/05</td><td>Caixa Presente com cartão. A data de maior potencial para presente.</td></tr>
-              <tr><td>Dia dos Namorados · 12/06/2027</td><td>17/05</td><td>05/06</td><td>Caixa Presente para dois, palha com recado personalizado</td></tr>
-              <tr><td>Dia dos Pais · 08/08/2027</td><td>12/07</td><td>01/08</td><td>Caixa com palha de paçoca e de brigadeiro</td></tr>
+              <tr><td>Seg · 07/12</td><td><ul><li>Imprimir os adesivos (folha A4 com 24) e colar em todos os doces da semana.</li><li>Ativar o WhatsApp Business no número comercial e configurar a saudação e as respostas rápidas (textos 1 a 4).</li><li>Medir a área livre das sacolas que vocês usam.</li></ul></td><td>Gabriela e Isabela</td></tr>
+              <tr><td>Ter · 08/12</td><td><ul><li>Atualizar a bio do Instagram: texto novo e link do WhatsApp.</li><li>Começar as mensagens ativas: 10 por dia.</li><li>Imprimir os cartões de 9 × 5 cm.</li></ul></td><td>Gabriela</td></tr>
+              <tr><td>Qua · 09/12</td><td><ul><li>Entregar a encomenda de 10 palhas, com adesivo e cartão em todas as sacolas.</li><li>Pedir uma foto e um comentário da cliente, com autorização.</li></ul></td><td>As duas</td></tr>
+              <tr><td>Qui e sex · 10 e 11/12</td><td><ul><li>Publicar o post “Aqui também tem encomenda” e o story do cardápio.</li><li>Mandar o pós-venda da encomenda de quarta.</li><li>Decidir se o kit de Natal entra neste ano.</li></ul></td><td>Gabriela (posts), Isabela (kit)</td></tr>
+              <tr><td>Fim de semana · 12 e 13/12</td><td><ul><li>Se o kit entrar: montar poucas caixinhas, com o cartão de Natal.</li><li>Story de contagem regressiva: “faltam 2 dias”.</li></ul></td><td>As duas</td></tr>
+              <tr><td>Seg e ter · 14 e 15/12</td><td><ul><li>Último lembrete: “hoje é o último dia para encomendar o Natal”.</li><li>Fechar a lista, confirmar o sinal de cada pedido e calcular os ingredientes.</li></ul></td><td>Isabela (lista e compras)</td></tr>
+              <tr><td>16 a 25/12</td><td><ul><li>Produzir e entregar. Em toda entrega, o cartão de agradecimento.</li><li>Pós-venda no dia seguinte a cada retirada.</li></ul></td><td>As duas</td></tr>
+              <tr><td>26 a 31/12</td><td><ul><li>Balanço de Natal: quantas encomendas, de onde vieram, o que vendeu mais.</li><li>Agradecer cada cliente e convidar para a próxima data.</li></ul></td><td>As duas, com o Henrique</td></tr>
+              <tr><td>07/01/2027</td><td><ul><li>Fim do teste de um mês: olhar os números e decidir o que muda (sacola impressa, novo texto, novos kits).</li></ul></td><td>As duas, com o Henrique</td></tr>
             </tbody>
           </table></div>
-          <p class="texto-pequeno suave">As datas de Carnaval e Páscoa merecem uma decisão das duas: só entram se cabem na rotina. Melhor poucas datas bem atendidas do que todas ao mesmo tempo.</p>
-          <div class="nota"><b>Atenção ao tempo.</b> Hoje é 26/11. Faltam 29 dias para o Natal e 19 dias para fechar a lista de pedidos (15/12). Por isso o plano começa agora, com ações simples que não dependem do site estar pronto. O que depende de gráfica (banner, cartões e etiquetas) precisa ser pedido ainda esta semana.</div>
-        </section>
-
-        <!-- NATAL -->
-        <section id="natal" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Sprint de Natal · 26/11 a 31/12</span><h2>Natal semana a semana</h2>
-            <p>Primeira prova do plano. Foco em usar o que já existe e medir o que funciona. A semana 1 tem só 4 dias, por isso é a mais curta e a mais importante.</p></div>
-          <div class="rolagem"><table class="semana">
-            <thead><tr><th>Semana</th><th>O que fazer</th><th>Quem</th></tr></thead>
-            <tbody>
-              <tr><td>1<small>26 a 29/11</small></td><td><ul>
-                <li>Fechar a oferta de Natal: preços, quantidade máxima e data-limite.</li>
-                <li>Pedir à gráfica o banner da frente da casa, os cartões com QR e as etiquetas.</li>
-                <li>Organizar o WhatsApp Business: catálogo, mensagem de boas-vindas e lista de transmissão.</li>
-                <li>Conversar com o dono da padaria sobre a parceria e a vitrine.</li>
-                <li>Publicar a primeira peça de abertura de agenda de Natal (feed e status).</li>
-                <li>Enviar mensagem pessoal aos 20 melhores clientes.</li></ul></td><td>Isabela e Gabriela (Henrique ajuda com as peças)</td></tr>
-              <tr><td>2<small>30/11 a 06/12</small></td><td><ul>
-                <li>3 posts de produto: palha em cada sabor, alfajor e bombom de uva explicados.</li>
-                <li>Primeira pré-venda no curso e cardápio da semana para a mãe repassar.</li>
-                <li>Colocar os doces na vitrine da padaria, com poucas unidades, se o dono topar.</li>
-                <li>Instalar o banner na frente da casa e colocar o cartão com QR nas embalagens.</li>
-                <li>Conversar com 3 parceiras locais (decoradora, buffet, loja de presente) levando amostra.</li>
-                <li>Publicar o cardápio (site simples) se já estiver validado.</li></ul></td><td>Gabriela (conteúdo e curso), Isabela (amostras e padaria)</td></tr>
-              <tr><td>3<small>07 a 13/12</small></td><td><ul>
-                <li>Contagem regressiva: “faltam X dias para fechar a agenda de Natal”.</li>
-                <li>Mostrar pedidos fechados (quantas vagas restam).</li>
-                <li>Lembrar quem perguntou e não fechou.</li>
-                <li>Segunda pré-venda no curso e primeiras mensagens de pós-venda.</li></ul></td><td>As duas</td></tr>
-              <tr><td>4<small>14 a 20/12</small></td><td><ul>
-                <li>Fechar a lista de pedidos em 15/12 e confirmar o sinal de cada um.</li>
-                <li>Calcular insumos e fazer a compra.</li>
-                <li>Produzir e fotografar cada encomenda.</li>
-                <li>Pedir depoimento na entrega.</li></ul></td><td>Isabela (produção), Gabriela (fotos e mensagens)</td></tr>
-              <tr><td>5<small>21 a 25/12</small></td><td><ul>
-                <li>Produção final e retiradas, com o cartão de agradecimento em cada embalagem.</li>
-                <li>Mensagem de pós-venda no dia seguinte a cada entrega.</li></ul></td><td>As duas</td></tr>
-              <tr><td>Depois<small>26 a 31/12</small></td><td><ul>
-                <li>Balanço de Natal: quantas encomendas, de quem vieram, o que vendeu mais, o que deu trabalho.</li>
-                <li>Agradecer cada cliente e convidar para a próxima data.</li></ul></td><td>As duas, com o Henrique</td></tr>
-            </tbody>
-          </table></div>
-        </section>
-
-        <!-- DEPOIS -->
-        <section id="depois" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Depois do Natal</span><h2>De dezembro ao Dia da Mulher</h2>
-            <p>Depois da prova do Natal, a ideia é transformar o que funcionou em rotina.</p></div>
-          <div class="rolagem"><table>
-            <thead><tr><th>Período</th><th>Foco</th><th>Ações principais</th></tr></thead>
-            <tbody>
-              <tr><td>Dezembro<br><small class="suave">Natal e Ano Novo</small></td><td>Prova: validar a oferta e o processo de encomenda</td><td>Executar o sprint de Natal. Registrar cada pedido (quem, quanto, de onde veio).</td></tr>
-              <tr><td>Janeiro<br><small class="suave">Organizar</small></td><td>Consolidar: aprender com o Natal</td><td>Ajustar preços e kits. Montar a sequência de posts fixa (3 por semana). Criar o programa de indicação. Decidir se a vitrine da padaria e a pré-venda do curso continuam. Pedir o arquivo original do logo para impressão de cartões e etiquetas.</td></tr>
-              <tr><td>Fevereiro<br><small class="suave">Empresas</small></td><td>Ampliar: abrir o público corporativo</td><td>Lançar a Caixa Corporativa como piloto. Fazer 5 contatos com empresas (RH, escritórios, clínicas). Abrir agenda do Dia da Mulher.</td></tr>
-              <tr><td>Março<br><small class="suave">Ritmo próprio</small></td><td>Repetir: transformar encomenda em hábito</td><td>Dia da Mulher e Páscoa (se entrar). Reunião de balanço do período, com números. Decidir o que continua, o que muda e o que para.</td></tr>
-            </tbody>
-          </table></div>
-          <div class="bloco">
-            <h3>Como isso conversa com o resto do projeto</h3>
-            <ul class="lista">
-              <li><b>Cardápio e botão de WhatsApp (protótipo do site):</b> são a vitrine usada em todas as ações.</li>
-              <li><b>Custo e margem por produto:</b> permitem dar desconto em kit grande sem perder dinheiro.</li>
-              <li><b>Registro de encomendas no painel:</b> mostra quem comprou, quando e quanto, e serve de base para lembrar o cliente na próxima data.</li>
-              <li><b>Estoque e lista de compras:</b> evitam faltar ingrediente justamente nos dias de mais pedidos.</li>
-            </ul>
-          </div>
+          <div class="nota ok"><b>O que o Henrique faz:</b> as artes e os arquivos prontos para imprimir (já estão na página de identidade visual), os textos, o ajuste das peças depois de cada reunião e o balanço do teste.</div>
         </section>
 
         <!-- METAS -->
         <section id="metas" class="pilha">
-          <div class="cabecalho-secao"><span class="rotulo">Metas e acompanhamento</span><h2>Como saber se está funcionando</h2>
-            <p>As metas abaixo são sugestões para começarmos a conversa. Ainda não temos o histórico de vendas, então a primeira rodada serve também para descobrir o ponto de partida real.</p></div>
+          <div class="cabecalho-secao"><span class="rotulo">Como medir</span><h2>Como saber se a embalagem está funcionando</h2>
+            <p>As metas são sugestões para começar a conversa. Ainda não há histórico, então o primeiro mês serve para descobrir o ponto de partida.</p></div>
           <div class="rolagem"><table>
             <thead><tr><th>Indicador</th><th>Como medir</th><th>Meta sugerida (a ajustar)</th></tr></thead>
             <tbody>
-              <tr><td>Encomendas fechadas no Natal</td><td>Contagem de pedidos com sinal pago</td><td>8 a 10 encomendas</td></tr>
-              <tr><td>Novos clientes (que nunca compraram)</td><td>Perguntar “como conheceu a Docê?” em cada pedido</td><td>Pelo menos metade das encomendas de Natal</td></tr>
-              <tr><td>Pedidos por lugar</td><td>Anotar se veio da padaria, do curso, do trabalho da mãe, da frente da casa, do Instagram ou de indicação</td><td>Descobrir qual lugar traz mais pedido até o fim de janeiro</td></tr>
-              <tr><td>Clientes que receberam o pós-venda</td><td>Lista de quem recebeu a mensagem do dia seguinte</td><td>Todas as encomendas e as vendas presenciais com contato anotado</td></tr>
-              <tr><td>Pedidos vindos de indicação</td><td>Registrar quem indicou</td><td>3 no primeiro mês do programa</td></tr>
+              <tr><td>Doces com adesivo</td><td>Contar quantos saíram por semana</td><td>100% dos que saem de casa</td></tr>
+              <tr><td>Conversas vindas do QR</td><td>Mensagens “Quero o cardápio” no WhatsApp Business</td><td>Saber o ponto de partida no 1º mês</td></tr>
+              <tr><td>Encomendas vindas da embalagem</td><td>Perguntar “como conheceu a Docê?” em cada pedido</td><td>Pelo menos 1 no primeiro mês</td></tr>
+              <tr><td>Encomendas de Natal</td><td>Pedidos com sinal pago</td><td>8 a 10</td></tr>
               <tr><td>Encomendas por mês depois do Natal</td><td>Lista de pedidos do mês</td><td>4 por mês até março</td></tr>
-              <tr><td>Parcerias locais ativas</td><td>Parceiras que indicaram ao menos 1 cliente</td><td>3 até março</td></tr>
-              <tr><td>Sobra de produto</td><td>O que não vendeu depois da encomenda, na vitrine e no curso</td><td>Perto de zero nos produtos sob pedido</td></tr>
-              <tr><td>Posts e status publicados</td><td>Calendário de conteúdo</td><td>3 posts por semana e status 3 vezes</td></tr>
+              <tr><td>Mensagens ativas no Instagram</td><td>Contar enviadas, respondidas e viradas em pedido</td><td>10 por dia; ver quantas respondem</td></tr>
+              <tr><td>Posts e stories</td><td>Calendário de conteúdo</td><td>3 posts e 3 stories por semana</td></tr>
+              <tr><td>Pós-venda enviado</td><td>Lista de quem recebeu a mensagem do dia seguinte</td><td>Todas as encomendas</td></tr>
+              <tr><td>Sobra de produto</td><td>O que não vendeu depois da encomenda</td><td>Perto de zero</td></tr>
             </tbody>
           </table></div>
           <div class="grade2">
-            <div class="bloco"><h3>A pergunta mais valiosa</h3><p>Em toda encomenda, perguntar “como você conheceu a Docê?” e anotar a resposta. Depois de algumas semanas, isso mostra de onde vem o cliente e onde vale gastar energia. É o dado mais importante deste plano e não custa nada.</p></div>
-            <div class="bloco"><h3>Reunião de balanço</h3><p>Sugestão: 20 minutos, a cada duas semanas, com as duas e o Henrique. Três perguntas: o que trouxe pedido? o que deu trabalho? o que vamos mudar nas próximas duas semanas?</p></div>
+            <div class="bloco"><h3>A pergunta mais valiosa</h3><p>Em toda encomenda, perguntar “como você conheceu a Docê?” e anotar. Depois de algumas semanas, isso mostra de onde vem o cliente e onde vale gastar energia. É o dado mais importante e não custa nada.</p></div>
+            <div class="bloco"><h3>Reunião de balanço</h3><p>Vinte minutos a cada duas semanas, com as duas e o Henrique. Três perguntas: o que trouxe pedido? O que deu trabalho? O que vamos mudar nas próximas duas semanas? A Isabela cuida dos números e a Gabriela, do contato com as pessoas.</p></div>
           </div>
-          <div class="nota info"><b>Exemplo de conta (com o preço do cardápio de hoje):</b> uma encomenda de 100 palhas italianas a R$ 5,00 a unidade dá R$ 500,00. A venda média é de 20 palhas por semana, ou R$ 100,00, então uma única encomenda assim equivale a cinco semanas de venda avulsa. Por isso a encomenda em quantidade é o melhor caminho para crescer sem aumentar a rotina. O desconto para quantidade e o preço dos kits ainda serão definidos com o custo na mão.</div>
         </section>
 
         <!-- INVESTIMENTO -->
         <section id="investimento" class="pilha">
           <div class="cabecalho-secao"><span class="rotulo">Investimento</span><h2>O que custa colocar em prática</h2>
-            <p>O plano foi pensado para começar com pouco dinheiro. Os valores abaixo são estimativas para vocês ajustarem.</p></div>
+            <p>Começa com pouco dinheiro. Os valores são estimativas para vocês ajustarem.</p></div>
           <div class="rolagem"><table>
             <thead><tr><th>Item</th><th>Para que serve</th><th>Custo estimado</th></tr></thead>
             <tbody>
-              <tr><td>WhatsApp Business</td><td>Catálogo, respostas rápidas, lista de transmissão</td><td>Gratuito</td></tr>
-              <tr><td>Canva e peças da marca (já prontas)</td><td>Posts, status, destaques</td><td>Gratuito</td></tr>
-              <tr><td>Cartões e adesivos com QR</td><td>Levar o cliente ao cardápio e ao WhatsApp</td><td>R$ 60 a R$ 150 para a primeira tiragem</td></tr>
-              <tr><td>Banner ou placa para a frente da casa</td><td>Avisar que vocês fazem doces por encomenda</td><td>A orçar. Pedir preço em duas gráficas, com o tamanho já definido</td></tr>
-              <tr><td>Etiquetas dos doces da padaria e dos kits</td><td>Preço, validade, ingredientes e apresentação</td><td>A orçar, junto com os cartões. Começar com poucas unidades</td></tr>
-              <tr><td>Embalagem para a Caixa Presente</td><td>Apresentação e valor percebido</td><td>Depende do modelo. Começar com poucas unidades</td></tr>
-              <tr><td>Amostras para parceiras</td><td>Primeira impressão</td><td>Algumas unidades de produção normal (ex.: 10 a 15)</td></tr>
-              <tr><td>Brinde da indicação (alfajor)</td><td>Programa de indicação</td><td>Custo de insumo por alfajor, só quando houver indicação</td></tr>
-              <tr><td>Impulsionamento no Instagram (opcional)</td><td>Alcançar quem ainda não conhece</td><td>R$ 5 a R$ 10 por dia, só se o orgânico não bastar</td></tr>
+              <tr><td>WhatsApp Business</td><td>Catálogo, saudação, respostas rápidas e etiquetas</td><td>Gratuito</td></tr>
+              <tr><td>Instagram, artes e destaques</td><td>Posts, stories e perfil</td><td>Gratuito. As artes já estão prontas</td></tr>
+              <tr><td>Adesivos e cartões</td><td>Chamada para encomenda em cada doce e em cada sacola</td><td>R$ 60 a R$ 150 na primeira tiragem. Cerca de R$ 0,50 por doce</td></tr>
+              <tr><td>Sacolas já impressas</td><td>Usar a sacola como banner, depois do teste</td><td>A orçar, com a medida da sacola. Só quando acabar o estoque atual</td></tr>
+              <tr><td>Expositor de mesa</td><td>Eventos e encomendas grandes</td><td>A orçar. Começar com papel firme impresso, sem suporte</td></tr>
+              <tr><td>Embalagem dos kits</td><td>Saquinho ou caixinha transparente, fita e cartão</td><td>Usar o que já têm. Comprar só para poucas unidades</td></tr>
+              <tr><td>Etiquetas de validade</td><td>Data de preparo e validade, com a marca</td><td>Folha A4 pronta para imprimir</td></tr>
             </tbody>
           </table></div>
           <div class="bloco">
             <h3>Em tempo, quanto vai levar</h3>
             <ul class="lista">
-              <li><b>Preparação inicial (semana 1):</b> cerca de 4 a 6 horas somando as duas, mais a conversa com a padaria.</li>
-              <li><b>Rotina semanal:</b> cerca de 2 a 3 horas para posts, status, mensagens, fotos e pós-venda. Pode ser dividida entre Isabela e Gabriela.</li>
-              <li><b>O que o Henrique assume:</b> peças de divulgação, texto do cardápio, organização da lista de pedidos e o balanço.</li>
+              <li><b>Preparação (esta semana):</b> cerca de 3 a 4 horas somando as duas: imprimir, colar e configurar o WhatsApp Business.</li>
+              <li><b>Rotina semanal:</b> cerca de 2 a 3 horas para os 3 posts, os stories, as 10 mensagens por dia (poucos minutos) e o pós-venda.</li>
             </ul>
           </div>
-          <div class="nota"><b>Não faremos agora:</b> entrega, anúncios pagos fixos, venda em marketplace e cartaz nos lugares do dia a dia. Entrega, anúncios e marketplace exigem estoque pronto, estrutura e verba, e conflitam com a decisão de produzir sob encomenda. O cartaz não cabe em nenhum desses lugares.</div>
         </section>
 
         <!-- DECIDIR -->
         <section id="decidir" class="pilha">
           <div class="cabecalho-secao"><span class="rotulo">Próximos passos</span><h2>O que precisamos decidir juntos</h2>
-            <p>Para colocar o plano na rua ainda esta semana, precisamos destas respostas.</p></div>
+            <p>Para começar na segunda-feira, precisamos destas respostas.</p></div>
           <div class="rolagem"><table>
             <thead><tr><th>#</th><th>Decisão ou material</th><th>Quem</th><th>Para quê</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>Quantas encomendas por semana cabem na rotina, e qual o maior pedido que aceitam</td><td>Isabela e Gabriela</td><td>Definir o teto e o prazo</td></tr>
-              <tr><td>2</td><td>Prazo mínimo e regra de sinal (50% para reservar a data?)</td><td>Isabela</td><td>Segurança para os dois lados</td></tr>
-              <tr><td>3</td><td>Preços dos kits e das outras ofertas, e anotações de ingredientes por doce (palha e bombom de uva já têm preço no cardápio)</td><td>Isabela</td><td>Calcular custo, margem e desconto dos kits</td></tr>
-              <tr><td>4</td><td>Quais ofertas entram no Natal: Kit Festa, Caixa Presente, Travessa?</td><td>As duas</td><td>Montar a divulgação</td></tr>
-              <tr><td>5</td><td>Conversar com o dono da padaria: o modelo de parceria (compra, consignação ou comissão), as regras da vitrine e a validade dos doces</td><td>Isabela</td><td>Abrir a vitrine na semana 2</td></tr>
-              <tr><td>6</td><td>Confirmar se pode entregar os pedidos no curso, e em qual horário</td><td>Gabriela</td><td>Montar a pré-venda da turma</td></tr>
-              <tr><td>7</td><td>Combinar com a mãe como ela quer repassar o cardápio e a retirada dos pedidos</td><td>As duas</td><td>Atender o trabalho da mãe sem expor nada no local</td></tr>
-              <tr><td>8</td><td>Onde colocar o banner na frente da casa, tamanho e se há alguma regra para instalar</td><td>As duas</td><td>Pedir o banner à gráfica ainda esta semana</td></tr>
-              <tr><td>9</td><td>Papéis: quem cuida do Instagram, do WhatsApp, das fotos e do pós-venda</td><td>As duas</td><td>Rotina sem sobrecarga</td></tr>
-              <tr><td>10</td><td>Fotos que faltam: alfajor, travessa, Caixa Presente e kits (a palha em cada sabor e o bombom de uva no pote já temos)</td><td>As duas</td><td>Cardápio, posts e vitrine</td></tr>
-              <tr><td>11</td><td>WhatsApp e @ do Instagram definitivos para a nova marca</td><td>As duas</td><td>Cartões, QR, banner e cardápio</td></tr>
-              <tr><td>12</td><td>Quais datas de 2027 querem trabalhar (Carnaval, Páscoa?)</td><td>As duas</td><td>Calendário realista</td></tr>
+              <tr><td>1</td><td>Onde imprimir o adesivo: em casa (papel adesivo) ou na gráfica</td><td>Gabriela</td><td>Colar a partir de segunda</td></tr>
+              <tr><td>2</td><td>Medidas da sacola: largura e altura da área livre, de cada tamanho que usam</td><td>As duas</td><td>Fechar a arte da sacola</td></tr>
+              <tr><td>3</td><td>WhatsApp Business ativado no (38) 98412-3508 (recarregar o chip, se for o caso)</td><td>Gabriela</td><td>O QR só funciona com o número ativo</td></tr>
+              <tr><td>4</td><td>Benefício da indicação: qual desconto cabe na margem? (sem dar o doce de brinde)</td><td>Isabela</td><td>Texto do verso do cartão e mensagem 12</td></tr>
+              <tr><td>5</td><td>Prazo mínimo e regra de sinal (metade para reservar a data?)</td><td>Isabela</td><td>Mensagens 5 e 6 e post “Como encomendar”</td></tr>
+              <tr><td>6</td><td>Kit de Natal entra neste ano? Conteúdo, preço e quantidade</td><td>As duas</td><td>Definir até 11/12</td></tr>
+              <tr><td>7</td><td>Preço: manter R$ 5,00 e pesquisar o que outras docerias cobram</td><td>Isabela</td><td>Saber se há espaço depois do teste</td></tr>
+              <tr><td>8</td><td>Quem cuida do quê: Instagram, WhatsApp, fotos e pós-venda</td><td>As duas</td><td>Rotina sem sobrecarga</td></tr>
+              <tr><td>9</td><td>Chave Pix e endereço ou bairro de retirada para as mensagens</td><td>Isabela</td><td>Mensagens 5, 7 e 8</td></tr>
+              <tr><td>10</td><td>Fotos que faltam: alfajor, travessa e kits (palha e bombom já temos)</td><td>As duas</td><td>Posts, catálogo e cardápio</td></tr>
+              <tr><td>11</td><td>Datas de 2027 que querem trabalhar (Páscoa entra?)</td><td>As duas</td><td>Calendário realista</td></tr>
             </tbody>
           </table></div>
-          <div class="bloco">
-            <h3>Se vocês toparem, o primeiro passo</h3>
-            <p>Uma conversa de 30 minutos para responder as perguntas acima. Em seguida, o Henrique prepara as peças de abertura de agenda de Natal, o cartão da embalagem, o banner e a mensagem para os 20 melhores clientes, e vocês publicam ainda na semana 1.</p>
-          </div>
-          <div class="nota info"><b>Este documento é uma proposta, não uma decisão fechada.</b> As metas, os preços e as datas são pontos de partida. O que vocês disserem que não cabe na rotina sai do plano. As imagens são exemplos de como as peças podem ficar: textos, preços e contatos entre colchetes serão preenchidos depois.</div>
+          <div class="nota info"><b>Este documento é uma proposta.</b> As metas, os preços e as datas são pontos de partida. As imagens são exemplos de como as peças ficam: o que estiver entre [colchetes] nos textos é preenchido por vocês. Todos os arquivos para imprimir estão na página de <a href="identidade/index.html">identidade visual</a>.</div>
         </section>
 
       </div>
@@ -691,5 +686,24 @@
   <script src="assets/js/dados.js"></script>
   <script src="assets/js/icones.js"></script>
   <script src="assets/js/site.js"></script>
+  <script>
+    /* Botões "Copiar": copiam o texto da caixa ao lado */
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-copiar]");
+      if (!b) return;
+      var el = document.getElementById(b.getAttribute("data-copiar"));
+      var texto = el.innerText.trim();
+      function ok() { var antes = b.textContent; b.textContent = "Copiado!"; setTimeout(function () { b.textContent = antes; }, 1600); }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(ok);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (x) { /* sem permissão */ }
+        document.body.removeChild(ta);
+      }
+    });
+  </script>
 </body>
 </html>
